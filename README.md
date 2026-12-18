@@ -137,5 +137,4 @@ python3 experiments/src/openloop-matrix/make_figures.py \
 ```
 
 Untuk melihat analisis 170 run lewat Jupyter Notebook:
-* **Laporan Sintesis 170 Run:** [`experiments/notebooks/analisa-final.md`](./experiments/notebooks/analisa-final.md)
 * **Panduan Dataset & Eksperimen:** [`experiments/README.md`](./experiments/README.md) · [`experiments/results/README.md`](./experiments/results/README.md) · [`experiments/notebooks/README.md`](./experiments/notebooks/README.md)
