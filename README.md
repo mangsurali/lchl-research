@@ -10,7 +10,7 @@ Isinya mencakup konfigurasi Kind 4-node, 7 komponen microservices, bottleneck-aw
 
 * **RQ1:** Di mana latensi menumpuk saat trafik melonjak (flash-crowd surge), dan mengapa autoscaling berbasis CPU (Kubernetes HPA) gagal menanganinya?
 * **RQ2:** Bagaimana pengaruh ukuran connection pool PgBouncer, admission control, dan jumlah replika terhadap row-lock waiting, goodput, dan tail latency saat bottleneck terjadi di satu hot row?
-* **RQ3:** Apakah bottleneck-aware tiered escalation meningkatkan goodput dan menekan tail latency dibanding static deployment (`B0`), CPU HPA (`B1`), dan desain paralel lama (`P0`), serta tier mana yang paling berpengaruh?
+* **RQ3:** Apakah bottleneck-aware tiered escalation meningkatkan goodput dan menekan tail latency dibanding static deployment (`B0`), dan desain paralel lama (`P0`), serta tier mana yang paling berpengaruh?
 
 ---
 
