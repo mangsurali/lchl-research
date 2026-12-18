@@ -41,11 +41,11 @@
 ## 3. Interpretasi Root Cause & Efektivitas Orchestrator
 
 ### Temuan Kunci Ablasi ACID (`openloop-acid-ablation`):
-1. **Bukti Kritis `A3-no-tier4` (Scaling Tanpa Admission Control = Kolaps):** Meskipun `app-backend` naik ke `8 pod` dan `T2:pool-resize` berjalan, tanpa Tier 4 sistem ambruk dengan **`37.553` HTTP `5xx`**, **`16.542` timeouts**, goodput terendah (**`2.000`**), dan `p95 = 4.452 ms`. Ini membuktikan secara kausal bahwa pada beban *row-lock bound*, **Tier 4 adalah komponen paling menentukan stabilitas**.
-2. **Kontribusi Tier 2 (`A1-no-tier2`) & Tier 3 (`A2-no-tier3`):**
-   - Menghapus Tier 2 (`A1`) menggandakan `HTTP 5xx` dari `2.443` (`P1`) menjadi **`5.125`** (`+110%`).
-   - Menghapus Tier 3 (`A2`) melonjakkan `HTTP 5xx` menjadi **`17.661`** (**7,2× lebih buruk dari `P1`**) dan menurunkan goodput dari `6.154` → `4.986` (`-19%`).
-3. **Temuan Ilmiah Berharga — Mengapa `A4-tier4-only` Unggul di ACID Murni (`8.986` Goodput, `0` 5xx, `p95 = 1.799 ms`):**
-   - Berdasarkan inspeksi `decisions.jsonl` (Fig 09), pada **`A4-tier4-only`** tidak ada jendela tunggu (*grace window*) untuk T1–T3 sehingga `T4:engage` langsung melindungi PostgreSQL dari awal hingga akhir *Super-Spike* (`0` HTTP `5xx` di seluruh 5 repetisi!).
-   - Sebaliknya, pada **`P1-orch-tiered`**, interaksi `T1:scale-out` dengan `T4:release` (pada detik ke-82 ketika `edge_p95_ms` sesaat turun ke 21 ms karena shedding aktif) menyebabkan **pelepasan shedding prematur (*premature release*)** di tengah *Super-Spike*, memicu semburan `2.443` HTTP `5xx`.
-   - **Rekomendasi Riset Lanjutan:** Pada bottleneck `db-lock` murni, kondisi *release* Tier 4 wajib memeriksa *arrival rate* + *lock pressure* (histeresis anti-flapping) agar `P1` menyamai stabilitas `0` 5xx milik `A4` sambil tetap memiliki kapasitas scaling untuk beban non-lock.
+1. **Dampak tanpa Tier 4 (`A3-no-tier4`):** Meskipun `app-backend` naik ke `8 pod` dan `T2:pool-resize` berjalan, tanpa Tier 4 sistem menghasilkan `37.553` HTTP `5xx`, `16.542` timeout, goodput terendah (`2.000`), dan `p95 = 4.452 ms`. Untuk beban row-lock bound, Tier 4 adalah komponen yang paling menentukan stabilitas.
+2. **Kontribusi Tier 2 (`A1-no-tier2`) dan Tier 3 (`A2-no-tier3`):**
+   - Menghapus Tier 2 (`A1`) menaikkan `HTTP 5xx` dari `2.443` (`P1`) menjadi `5.125` (`+110%`).
+   - Menghapus Tier 3 (`A2`) menaikkan `HTTP 5xx` menjadi `17.661` (7,2× lebih tinggi dari `P1`) dan menurunkan goodput dari `6.154` ke `4.986` (`-19%`).
+3. **Mengapa `A4-tier4-only` unggul di ACID murni (`8.986` goodput, `0` 5xx, `p95 = 1.799 ms`):**
+   - Dari log `decisions.jsonl` (Fig 09), `A4-tier4-only` tidak memiliki grace window untuk T1–T3, sehingga `T4:engage` langsung menahan beban ke PostgreSQL dari awal sampai akhir Super-Spike (`0` HTTP `5xx` di semua 5 repetisi).
+   - Pada `P1-orch-tiered`, interaksi `T1:scale-out` dengan `T4:release` (di detik ke-82 saat `edge_p95_ms` sempat turun ke 21 ms karena shedding aktif) melepas shedding terlalu cepat di tengah Super-Spike, sehingga muncul `2.443` HTTP `5xx`.
+   - **Saran perbaikan:** Untuk bottleneck `db-lock` murni, syarat pelepasan Tier 4 perlu mengecek arrival rate dan lock pressure (histeresis anti-flapping) agar `P1` bisa mencapai `0` 5xx seperti `A4` sambil tetap bisa melakukan scaling untuk beban lain.

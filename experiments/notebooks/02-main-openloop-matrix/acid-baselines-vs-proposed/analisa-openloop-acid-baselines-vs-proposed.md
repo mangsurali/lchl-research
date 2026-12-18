@@ -35,11 +35,11 @@
 ## 3. Interpretasi Root Cause & Efektivitas Orchestrator
 
 ### Temuan Kunci (`openloop-acid-baselines-vs-proposed`):
-1. **Bukti Empiris Definitif *HPA CPU Blind Spot* (`B1-hpa-cpu`):** Sepanjang 5 repetisi (5 × 57.275 request), `B1-hpa-cpu` **tidak pernah menaikkan replika `app-backend` di atas 2 pod (`BE_max = 2`)** karena goroutine Go tertahan pada *row-lock* PostgreSQL sehingga CPU tetap rendah. Akibatnya, `B1-hpa-cpu` kolaps identik dengan `B0-static` (~40.958 HTTP `5xx`, goodput hanya `3,9%`, `p95 = 4.732 ms`).
-2. **Keunggulan `P1-orch-tiered` atas `B0`, `B1`, dan `P0-orch-legacy`:**
-   - **Goodput:** `P1` mencapai **`6.154` transaksi dalam SLO** (**2,67× `B0-static`**, **2,74× `B1-hpa-cpu`**, dan **2,56× `P0-orch-legacy`**!).
-   - **Transaksi Sukses (`2xx`):** `P1` mencapai **`7.934`** (vs `3.666` di `B0` dan `4.694` di `P0`).
-   - **Latensi `2xx`:** `p50` turun dari `961,9 ms` (`P0`) menjadi **`413,5 ms`** (`P1`, `-57%`), dan `p95` turun dari `4.650 ms` (`B0`) / `4.212 ms` (`P0`) menjadi **`2.990 ms`** (`P1`).
-   - **Reduksi `HTTP 5xx`:** Turun **-93,9%** dibanding `B0` (`39.902` → `2.443`), meski `P0` punya `5xx ≈ 3` karena `P0` menyalakan shedding jauh lebih agresif dengan mengorbankan >2× goodput.
-3. **Root Cause SQL (`pg_stat_statements`):** Query `UPDATE products SET stock_quantity = stock_quantity - $2, version = version + $3 WHERE id = $1 ...` menyerap **>99,7% total waktu eksekusi database** (mean ~430 ms/call, 0 disk block read → murni *row-level lock wait*).
-4. **Catatan Validitas Generator:** `P0` memiliki `p99_send_lag = 2,6 ms`, `P1` `88,9 ms` (`3,59% >= 50ms`), sementara pada `B0`/`B1` yang kolaps 40k `5xx` lag lebih tinggi akibat ribuan koneksi in-flight.
+1. **HPA berbasis CPU tidak bereaksi (`B1-hpa-cpu`):** Di semua 5 repetisi (5 × 57.275 request), `B1-hpa-cpu` tidak pernah menaikkan replika `app-backend` di atas 2 pod (`BE_max = 2`). Goroutine Go menunggu row-lock PostgreSQL sehingga pemakaian CPU tetap rendah. Hasilnya sama buruknya dengan `B0-static` (~40.958 HTTP `5xx`, goodput `3,9%`, `p95 = 4.732 ms`).
+2. **Perbandingan `P1-orch-tiered` terhadap `B0`, `B1`, dan `P0-orch-legacy`:**
+   - **Goodput:** `P1` mencapai `6.154` transaksi dalam SLO (2,67× `B0-static`, 2,74× `B1-hpa-cpu`, dan 2,56× `P0-orch-legacy`).
+   - **Transaksi sukses (`2xx`):** `P1` mencapai `7.934` (vs `3.666` di `B0` dan `4.694` di `P0`).
+   - **Latensi `2xx`:** `p50` turun dari `961,9 ms` (`P0`) menjadi `413,5 ms` (`P1`, `-57%`), dan `p95` turun dari `4.650 ms` (`B0`) / `4.212 ms` (`P0`) menjadi `2.990 ms` (`P1`).
+   - **Penurunan `HTTP 5xx`:** Turun -93,9% dibanding `B0` (`39.902` → `2.443`). `P0` hanya mencatat `5xx ≈ 3`, tetapi shedding-nya jauh lebih agresif sehingga goodput-nya >2× lebih rendah daripada `P1`.
+3. **Penyebab di SQL (`pg_stat_statements`):** Query `UPDATE products SET stock_quantity = stock_quantity - $2, version = version + $3 WHERE id = $1 ...` mengambil >99,7% total waktu eksekusi database (rata-rata ~430 ms/call, 0 disk block read), yang menunjukkan waktu habis untuk menunggu row-level lock.
+4. **Catatan akurasi generator:** `p99_send_lag` pada `P0` adalah `2,6 ms` dan pada `P1` `88,9 ms` (`3,59% >= 50ms`). Pada `B0` dan `B1`, lag lebih tinggi karena 40k error `5xx` dan ribuan koneksi yang tertahan.

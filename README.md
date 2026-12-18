@@ -1,23 +1,23 @@
 # Reproducibility Package: Surge Bottleneck Characterization & Tiered Admission Control for Kubernetes Microservices
 
-Repositori **`clean-project/`** ini merupakan paket reproduksibilitas mandiri (*self-contained*) yang diselaraskan penuh dengan paper ***Low CPU, High Latency: An Empirical Characterization of Surge Bottlenecks and Tiered Admission Control for Kubernetes Microservices***.
+Repositori `lchl-research` berisi kode, konfigurasi cluster, dataset, dan skrip untuk mereproduksi hasil eksperimen pada paper *Low CPU, High Latency: An Empirical Characterization of Surge Bottlenecks and Tiered Admission Control for Kubernetes Microservices*.
 
-Seluruh konfigurasi kluster Kind 4-node, kode aplikasi 7 komponen, *bottleneck-aware tiered orchestrator* (Go, MAPE-K), harness eksperimen, dataset aktual (**170 run**: 90 run pilot *closed-loop* + 80 run matriks *open-loop*), skrip reproduksi tabel/grafik paper, dan 7 Jupyter Notebook analisis tersusun rapi dalam 3 direktori utama.
+Isinya mencakup konfigurasi Kind 4-node, 7 komponen microservices, bottleneck-aware tiered orchestrator (Go, MAPE-K), harness pengujian, 170 run dataset hasil eksperimen (90 run pilot closed-loop dan 80 run matriks open-loop), skrip pembuat tabel/grafik paper, dan 7 Jupyter Notebook analisis. Semuanya dibagi ke dalam 3 direktori utama.
 
 ---
 
 ## 1. Pertanyaan Penelitian (Selaras Paper Section I)
 
-* **RQ1:** Di mana latensi menumpuk selama lonjakan (*flash-crowd surge*), dan mengapa *CPU-based autoscaling* (Kubernetes HPA) gagal menanganinya?
-* **RQ2:** Bagaimana hubungan ukuran *connection pool* PgBouncer, *admission control*, dan jumlah replika terhadap *row-lock waiting*, *goodput*, dan *tail latency* ketika bottleneck berada pada satu *hot row*?
-* **RQ3:** Apakah eskalasi bertingkat (*bottleneck-aware tiered escalation*) meningkatkan *goodput* dan *tail latency* dibandingkan *static deployment* (`B0`), CPU HPA (`B1`), dan desain paralel lama (`P0`), serta tier mana yang benar-benar berkontribusi?
+* **RQ1:** Di mana latensi menumpuk saat trafik melonjak (flash-crowd surge), dan mengapa autoscaling berbasis CPU (Kubernetes HPA) gagal menanganinya?
+* **RQ2:** Bagaimana pengaruh ukuran connection pool PgBouncer, admission control, dan jumlah replika terhadap row-lock waiting, goodput, dan tail latency saat bottleneck terjadi di satu hot row?
+* **RQ3:** Apakah bottleneck-aware tiered escalation meningkatkan goodput dan menekan tail latency dibanding static deployment (`B0`), CPU HPA (`B1`), dan desain paralel lama (`P0`), serta tier mana yang paling berpengaruh?
 
 ---
 
 ## 2. Struktur Direktori
 
 ```text
-clean-project/
+lchl-research/
 ├── README.md                                  # Panduan utama & quickstart end-to-end
 ├── .gitignore
 ├── environment/                               # [1] Setup infrastruktur kluster Kind 4-node
@@ -70,12 +70,12 @@ clean-project/
 
 ## 3. Ringkasan Environment & Spesifikasi Testbed Aktual
 
-Eksperimen 170 run pada repositori ini dijalankan pada topologi **kluster Kind 4-node (1 `control-plane` + 3 `worker`)** dengan mesin klien *load generator* terpisah:
+Seluruh 170 run eksperimen dijalankan pada cluster Kind 4-node (1 `control-plane` + 3 `worker`) dengan mesin load generator terpisah:
 
 | Komponen | Lingkungan Aktual Penelitian | Rujukan |
 |---|---|---|
-| **Host Kluster Kind** | Linux `6.1`, **4 vCPU**, **15,6 GiB RAM** (`Debian 13`) — 4 node container Kind (`1 control-plane + 3 worker`) | [`environment/README.md`](./environment/README.md) |
-| **Kubernetes & Runtime** | Kubernetes **`v1.37.0`**, `containerd://2.3` (syarat Tier 3 *in-place resize*: K8s **$\ge 1.33$**) | [`environment/kind-cluster-config.yaml`](./environment/kind-cluster-config.yaml) |
+| **Host Kluster Kind** | Linux `6.1`, 4 vCPU, 15,6 GiB RAM (`Debian 13`) — 4 node container Kind (`1 control-plane + 3 worker`) | [`environment/README.md`](./environment/README.md) |
+| **Kubernetes & Runtime** | Kubernetes `v1.37.0`, `containerd://2.3` (syarat Tier 3 in-place resize: K8s $\ge 1.33$) | [`environment/kind-cluster-config.yaml`](./environment/kind-cluster-config.yaml) |
 | **Cluster Add-ons** | NGINX Ingress (Kind), `kube-prometheus-stack` (`monitoring`), Linkerd + Viz, `metrics-server` | [`environment/scripts/setup-all.sh`](./environment/scripts/setup-all.sh) |
 | **Klien Load Generator** | Mesin terpisah 8-core (WSL2), Python `3.10`, `aiohttp 3.12`, SSH tunnel API `:16443` | [`experiments/src/loadgen/client-tuning.sh`](./experiments/src/loadgen/client-tuning.sh) |
 
@@ -97,10 +97,10 @@ cd experiments/src
 HOST_IP=$HOST_IP CLUSTER_NAME=$CLUSTER_NAME PGBOUNCER_POOL=25 ./deploy/deploy.sh
 HOST_IP=$HOST_IP ./deploy/test.sh
 ```
-Seluruh 10 endpoint pada `deploy/test.sh` harus berstatus `PASS`. Lihat detail arsitektur di [`app-architecture/README.md`](./app-architecture/README.md).
+Semua 10 endpoint pada `deploy/test.sh` harus berstatus `PASS`. Detail arsitektur ada di [`app-architecture/README.md`](./app-architecture/README.md).
 
 ### Langkah 3 — Menjalankan Eksperimen Open-Loop Matrix (di Mesin Klien)
-Pasang dependensi Python (`pip install -r experiments/src/requirements-loadgen.txt`), jalankan *smoke test* (±10 menit), lalu eksekusi matriks 80 run (8 konfigurasi × 2 skenario × 5 repetisi):
+Pasang dependensi Python (`pip install -r experiments/src/requirements-loadgen.txt`), jalankan smoke test (±10 menit), lalu jalankan matriks penuh 80 run (8 konfigurasi × 2 skenario × 5 repetisi):
 ```bash
 cd experiments/src
 
@@ -120,7 +120,7 @@ HOST_IP=$HOST_IP REPS=5 MATRIX_ID=matrix-$(date +%Y%m%d) \
 
 ## 5. Reproduksi Langsung Tabel & 5 Grafik Paper (Tanpa Cluster)
 
-Seluruh angka **Table VIII–IX**, uji permutasi + Cliff's $\delta$ (`tests.csv`), korelasi Spearman *tie-adjusted*, serta **5 grafik PDF paper (Fig. 2–6)** dapat diregenerasi langsung dari dataset arsip [`experiments/results/02-main-openloop-matrix/`](./experiments/results/02-main-openloop-matrix/):
+Angka Table VIII–IX, uji permutasi dan Cliff's $\delta$ (`tests.csv`), korelasi Spearman tie-adjusted, serta 5 grafik PDF paper (Fig. 2–6) bisa dibuat ulang langsung dari dataset di [`experiments/results/02-main-openloop-matrix/`](./experiments/results/02-main-openloop-matrix/):
 
 ```bash
 # 1. Regenerasi runs.csv, summary.csv/md, tests.csv (termasuk P1 vs A1-A4), & table_results.tex
@@ -136,9 +136,9 @@ python3 experiments/src/openloop-matrix/make_figures.py \
   /tmp/paper-repro/figures
 ```
 
-Untuk audit interaktif 170 run melalui Jupyter Notebook:
-* **Laporan Sintesis 170 Run (Sinkron Paper):** [`experiments/notebooks/analisa-final.md`](./experiments/notebooks/analisa-final.md)
+Untuk melihat analisis 170 run lewat Jupyter Notebook:
+* **Laporan Sintesis 170 Run:** [`experiments/notebooks/analisa-final.md`](./experiments/notebooks/analisa-final.md)
 * **Panduan Dataset & Eksperimen:** [`experiments/README.md`](./experiments/README.md) · [`experiments/results/README.md`](./experiments/results/README.md) · [`experiments/notebooks/README.md`](./experiments/notebooks/README.md)
 
 > [!NOTE]
-> **Catatan Publikasi Git / Arsip Data:** Direktori `experiments/results/` berisi 170 run lengkap (~815 MB, file terbesar `4,86 MB`). Untuk publikasi ke GitHub, gunakan **Git LFS** (`git lfs track "experiments/results/**/requests.csv"`) atau arsipkan `results/` ke Zenodo/OSF sambil menyimpan kode `environment/`, `app-architecture/`, `experiments/src/`, dan `experiments/notebooks/` di Git.
+> Direktori `experiments/results/` berisi 170 run lengkap (~815 MB, file terbesar `4,86 MB`). Untuk publikasi ke GitHub, pakai Git LFS (`git lfs track "experiments/results/**/requests.csv"`) atau unggah arsip `results/` ke Zenodo/OSF, sementara kode di `environment/`, `app-architecture/`, `experiments/src/`, dan `experiments/notebooks/` tetap disimpan di Git.

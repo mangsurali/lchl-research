@@ -1,6 +1,6 @@
 # Laporan Analisa Final — Baseline-0 (PgBouncer `default_pool_size = 25`, N=10 Repetisi)
 
-> Sumber data: `experiments/results/01-pilot-closed-loop/baseline-pool-25/` (30 run: 3 skenario × 10 repetisi, generator *closed-loop* v2 dari klien remote, 2 pod `app-backend`, 2 pod `app-worker`, **PgBouncer `default_pool_size = 25`**).
+> Sumber data: `experiments/results/01-pilot-closed-loop/baseline-pool-25/` (30 run: 3 skenario × 10 repetisi, generator closed-loop v2 dari klien remote, 2 pod `app-backend`, 2 pod `app-worker`, PgBouncer `default_pool_size = 25`).
 
 ## 1. Ringkasan Kuantitatif `baseline-0` (Mean ± SD, N=10)
 
@@ -20,11 +20,11 @@
 
 ## 3. Diagnosis Root Cause & Makna Ilmiah
 
-1. **ACID-Order — Bottleneck Ganda (PgBouncer Pool Exhaustion + PostgreSQL Row-Lock):**
-   - Dengan `pool_size = 25`, PgBouncer langsung jenuh pada fase spike dengan rata-rata puncak **44,2 klien menunggu** dan **`avg_wait_time` menembus 25,9 detik**, sementara `pg_lock_waiting_sessions` terkunci pada plafon **24 sesi** (`pool_size - 1`).
-   - Dampaknya: `p50 = 2.333,6 ms`, **`p95 = 4.164,7 ms`**, `p99 = 4.683,1 ms`, `95` request gagal/timeout, dan throughput injeksi tertahan di hanya **7.996 req** — padahal CPU `app-backend` hanya **95,7 mc** (<20% limit 500m).
-   - **Perbandingan terhadap `baseline` (`pool_size = 100`):** Memperbesar pool dari 25 ke 100 secara statistik signifikan ($p = 0.0002$) menurunkan `p95` sebesar **-33,1%** (`4.164,7 → 2.786,2 ms`), menaikkan *sent* **+54,8%** (`7.996 → 12.374`), dan **mengeliminasi antrean PgBouncer (`44,2 → 0`)**. **Namun bottleneck segera berpindah (*migrated*) ke lapisan berikutnya: `pg_lock_waiting_sessions` melonjak 2× lipat (`24 → 49` sesi)** sehingga `p95` tetap jauh di atas SLO (`2.786 ms`). Ini memvalidasi secara empiris mengapa **Tier 2 (PgBouncer tuning)** bermanfaat besar namun **tetap membutuhkan Tier 4 (Admission Control)**.
+1. **ACID-Order — Antrean PgBouncer dan Row-Lock PostgreSQL:**
+   - Dengan `pool_size = 25`, PgBouncer langsung penuh saat spike. Puncak rata-ratanya mencapai 44,2 klien menunggu dengan `avg_wait_time` hingga 25,9 detik, sementara `pg_lock_waiting_sessions` tertahan di 24 sesi (`pool_size - 1`).
+   - Akibatnya, `p50 = 2.333,6 ms`, `p95 = 4.164,7 ms`, `p99 = 4.683,1 ms`, 95 request gagal/timeout, dan total request terkirim hanya 7.996. Padahal CPU `app-backend` hanya 95,7 mc (<20% dari limit 500m).
+   - **Perbandingan dengan `baseline` (`pool_size = 100`):** Menaikkan pool dari 25 ke 100 menurunkan `p95` sebesar -33,1% (`4.164,7 → 2.786,2 ms`, $p = 0.0002$), menaikkan jumlah request terkirim +54,8% (`7.996 → 12.374`), dan menghilangkan antrean PgBouncer (`44,2 → 0`). Namun bottleneck langsung berpindah ke PostgreSQL: `pg_lock_waiting_sessions` naik 2× lipat (`24 → 49` sesi) sehingga `p95` tetap jauh di atas SLO (`2.786 ms`). Hasil ini menunjukkan Tier 2 (tuning PgBouncer) membantu, tetapi tetap butuh Tier 4 (admission control).
 2. **Async-Order:**
-   - Sukses **100%** (`46.664 ± 3.839` req), `p50 = 254,8 ms`, `p95 = 518,0 ± 93,4 ms`, `pgb_wait = 0`, tetapi **`redis_stream_backlog_length` menumpuk hingga 310.069 pesan** pada 2 pod `app-worker`.
+   - Sukses 100% (`46.664 ± 3.839` req), `p50 = 254,8 ms`, `p95 = 518,0 ± 93,4 ms`, `pgb_wait = 0`. Namun `redis_stream_backlog_length` menumpuk hingga 310.069 pesan pada 2 pod `app-worker`.
 3. **Sync-Order:**
-   - Mengalami *collision collapse* lebih parah: **97,5% ditolak (`51.172` HTTP 409 Conflict)**, hanya **2,5%** (`1.318` order) yang berhasil.
+   - Terjadi tabrakan lock parah: 97,5% ditolak (`51.172` HTTP 409 Conflict), hanya 2,5% (`1.318` order) yang berhasil.

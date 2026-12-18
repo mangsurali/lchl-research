@@ -41,9 +41,9 @@
 ## 3. Interpretasi Root Cause & Efektivitas Orchestrator
 
 ### Temuan Kunci Ablasi Async (`openloop-async-ablation`):
-1. **Performa Tertinggi Dicapai `A2-no-tier3` (`47.865` sukses / `83,6%`, `44.310` goodput / `77,4%`, `p95 = 1.948 ms`, `5xx = 2.135`):**
-   - Pada `A2-no-tier3`, **`app-backend` sempat ter-scale ke 4 pod** dan **`app-worker` ke 10 pod** tanpa terganggu oleh deteksi/grace window Tier 3 (PostgreSQL vertical scale-up), sehingga 4 dari 5 repetisi mencatat **`0` HTTP `5xx`**!
-2. **`A1-no-tier2` Berada di Posisi Kedua (`44.160` sukses, `41.346` goodput, `p50 = 84,5 ms`):**
-   - Karena `app-worker` memproses batch transaksi secara terkendali, beban koneksi PgBouncer di Async jauh lebih ringan dibanding ACID sehingga menonaktifkan Tier 2 tidak berdampak destruktif.
-3. **Dampak Ketiadaan Tier 4 (`A3-no-tier4`):** `p95` melonjak paling tinggi (`3.466 ms`), goodput anjlok ke `29.146` (`50,9%`), dan `5xx` + `timeout` mencapai `19.144` request.
-4. **Implikasi Desain Orchestrator v4:** Studi ablasi Async mengonfirmasi bahwa (a) **Tier 3 DB vertical scaling tidak boleh memblokir scaling `app-backend`** pada jalur *decoupled async*, dan (b) kombinasi **Tier 1 independen (`app-backend` + `app-worker`) + Tier 4 protektif** adalah konfigurasi optimal untuk beban streaming asinkron.
+1. **Hasil tertinggi pada `A2-no-tier3` (`47.865` sukses / `83,6%`, `44.310` goodput / `77,4%`, `p95 = 1.948 ms`, `5xx = 2.135`):**
+   - Pada `A2-no-tier3`, `app-backend` sempat naik ke 4 pod dan `app-worker` ke 10 pod tanpa tertahan oleh grace window Tier 3 (vertical scale-up PostgreSQL). 4 dari 5 repetisi mencatat `0` HTTP `5xx`.
+2. **`A1-no-tier2` di posisi kedua (`44.160` sukses, `41.346` goodput, `p50 = 84,5 ms`):**
+   - Karena `app-worker` memproses transaksi per batch, beban koneksi ke PgBouncer di Async jauh lebih ringan dibanding ACID. Menonaktifkan Tier 2 tidak menyebabkan penurunan besar.
+3. **Dampak tanpa Tier 4 (`A3-no-tier4`):** `p95` naik paling tinggi (`3.466 ms`), goodput turun ke `29.146` (`50,9%`), dan gabungan `5xx` + `timeout` mencapai `19.144` request.
+4. **Catatan desain Orchestrator v4:** Studi ablasi Async menunjukkan dua hal: (a) Tier 3 vertical scaling DB tidak boleh menghambat scaling `app-backend` pada jalur asinkron yang terpisah, dan (b) kombinasi Tier 1 independen (`app-backend` + `app-worker`) bersama Tier 4 protektif memberi hasil paling baik untuk beban streaming asinkron.

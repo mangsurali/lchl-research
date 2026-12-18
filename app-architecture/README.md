@@ -1,6 +1,6 @@
 # Arsitektur Aplikasi Microservices Benchmark & Holistic Orchestrator (`app-architecture/`)
 
-Direktori ini memuat seluruh kode sumber arsitektur aplikasi microservices multi-tier, **Holistic Adaptive Cloud Orchestrator**, konfigurasi *Docker Compose*, dan **satu sumber kebenaran (*single source of truth*) manifest Kubernetes aplikasi** untuk lingkungan kluster Kind 4-node ([`../environment/`](../environment/)) pada namespace `benchmark-env`.
+Direktori ini berisi kode aplikasi microservices multi-tier, Holistic Adaptive Cloud Orchestrator, konfigurasi Docker Compose, dan manifest Kubernetes untuk cluster Kind 4-node ([`../environment/`](../environment/)) di namespace `benchmark-env`.
 
 ---
 
@@ -60,7 +60,7 @@ flowchart TD
     PgBouncer --> Postgres
 ```
 
-Spesifikasi rinci arsitektur **MAPE-K** dan eskalasi **Tier 1–4** tersedia di [docs/orchestrator-architecture.md](./docs/orchestrator-architecture.md).
+Detail arsitektur MAPE-K dan eskalasi Tier 1–4 ada di [docs/orchestrator-architecture.md](./docs/orchestrator-architecture.md).
 
 ---
 
@@ -68,13 +68,13 @@ Spesifikasi rinci arsitektur **MAPE-K** dan eskalasi **Tier 1–4** tersedia di 
 
 | Direktori | Bahasa / Stack | Peran dalam Penelitian |
 |---|---|---|
-| [`backend/`](./backend/) | Go 1.22+ | Core REST API dengan 9 endpoint heterogen (Ultra-Light, Cache-Aside, Multi-Table ACID, Hot-SKU Pessimistic Lock, Async Redis Stream, PBKDF2 CPU-Bound, Heavy Analytics I/O). |
-| [`worker/`](./worker/) | Go 1.22+ | Consumer group `benchmark_group` yang membaca Redis Stream `stream:orders:process` secara batch (`COUNT 20`) dan melakukan commit transaksi `SELECT ... FOR UPDATE` ke PostgreSQL melalui PgBouncer. |
-| [`orchestrator/`](./orchestrator/) | Go 1.22+ | **Holistic Adaptive Cloud Orchestrator**: reverse proxy admission control + loop kendali MAPE-K setiap 2 detik (mode `passthrough`, `parallel`, `tiered`) dengan logging JSON (`DECISION {...}`) dan ekspor metrik Prometheus. |
-| [`frontend/`](./frontend/) | Next.js 14 (TypeScript) | Dashboard interaktif untuk inspeksi endpoint, parameter beban, dan pemantauan metrik real-time. |
-| [`autoscaler/`](./autoscaler/) | Go 1.22+ | Prototipe historis *latency-based horizontal autoscaler* (disertakan secara opsional di `k8s/optional/latency-autoscaler.yaml`). |
-| [`k8s/`](./k8s/) | Kubernetes YAML | Manifest aplikasi terkonsolidasi `00` s.d. `11` + `optional/`, skema inisialisasi DB (`database/init.sql`), dan realm Keycloak (`keycloak/benchmark-realm.json`). *(Konfigurasi kluster Kind 4-node berada di [`../environment/kind-cluster-config.yaml`](../environment/kind-cluster-config.yaml)).* |
-| [`scripts/smoke-test-local.sh`](./scripts/smoke-test-local.sh) | Bash | Uji fungsional cepat 9 endpoint terhadap instalasi lokal (`docker-compose`). |
+| [`backend/`](./backend/) | Go 1.22+ | Core REST API dengan 9 endpoint (Ultra-Light, Cache-Aside, Multi-Table ACID, Hot-SKU Pessimistic Lock, Async Redis Stream, PBKDF2 CPU-Bound, Heavy Analytics I/O). |
+| [`worker/`](./worker/) | Go 1.22+ | Consumer group `benchmark_group` yang membaca Redis Stream `stream:orders:process` per batch (`COUNT 20`) lalu menjalankan transaksi `SELECT ... FOR UPDATE` ke PostgreSQL lewat PgBouncer. |
+| [`orchestrator/`](./orchestrator/) | Go 1.22+ | Holistic Adaptive Cloud Orchestrator: reverse proxy admission control dan loop MAPE-K tiap 2 detik (mode `passthrough`, `parallel`, `tiered`) dengan log JSON (`DECISION {...}`) dan metrik Prometheus. |
+| [`frontend/`](./frontend/) | Next.js 14 (TypeScript) | Dashboard web untuk mencoba endpoint, mengatur parameter beban, dan melihat metrik real-time. |
+| [`autoscaler/`](./autoscaler/) | Go 1.22+ | Prototipe awal latency-based horizontal autoscaler (opsional di `k8s/optional/latency-autoscaler.yaml`). |
+| [`k8s/`](./k8s/) | Kubernetes YAML | Manifest aplikasi `00`–`11` + `optional/`, skema DB (`database/init.sql`), dan realm Keycloak (`keycloak/benchmark-realm.json`). Konfigurasi cluster Kind 4-node ada di [`../environment/kind-cluster-config.yaml`](../environment/kind-cluster-config.yaml). |
+| [`scripts/smoke-test-local.sh`](./scripts/smoke-test-local.sh) | Bash | Uji fungsi cepat 9 endpoint untuk setup lokal (`docker-compose`). |
 
 ---
 
@@ -120,7 +120,7 @@ erDiagram
     }
 ```
 
-Database awal di-seed dengan **100 produk** (termasuk Hot SKU `id=1` dan `id=3` dengan stok `500.000`) dan **30.000 baris transaksi historis** agar query analitik dan `VACUUM`/`pg_stat_statements` mencerminkan beban realistis (lihat [k8s/database/init.sql](./k8s/database/init.sql)).
+Database awal diisi 100 produk (termasuk Hot SKU `id=1` dan `id=3` dengan stok `500.000`) dan 30.000 baris transaksi historis agar query analitik serta `VACUUM`/`pg_stat_statements` mencerminkan beban nyata (lihat [k8s/database/init.sql](./k8s/database/init.sql)).
 
 ---
 
@@ -128,13 +128,13 @@ Database awal di-seed dengan **100 produk** (termasuk Hot SKU `id=1` dan `id=3` 
 
 | Endpoint | Method | Pola Beban | Karakteristik Bottleneck |
 |---|---|---|---|
-| `/healthz` | `GET` | Ultra-Light | Baseline jaringan & proxy Linkerd |
+| `/healthz` | `GET` | Ultra-Light | Baseline jaringan dan proxy Linkerd |
 | `/api/v1/ping` | `GET` | Ultra-Light Auth | Validasi JWT / Dev Token |
-| `/api/v1/products/:id` | `GET` | Read / Cache-Aside | Redis hit vs PostgreSQL read fallback |
+| `/api/v1/products/:id` | `GET` | Read / Cache-Aside | Redis hit vs fallback baca PostgreSQL |
 | `/api/v1/orders/my-history` | `GET` | Indexed Read | Query historis terindeks |
-| **`/api/v1/orders`** | `POST` | **Standard ACID** | Transaksi multi-tabel (`UPDATE products`, `INSERT orders/order_items/stock_audit_ledger`) — dominan **PgBouncer pool & PostgreSQL row-lock** |
-| **`/api/v1/orders/sync`** | `POST` | **Sync Lock Contention** | Distributed Redis lock + `SELECT ... FOR UPDATE` pada Hot SKU 1 — memicu `HTTP 409` saat kolisi |
-| **`/api/v1/orders/async`** | `POST` | **Async Queue Pipeline** | Producer `XADD` ke Redis Stream (`HTTP 202`) + batch consumer `app-worker` — dominan **edge concurrency & batch `FOR UPDATE` antar-worker** |
+| `/api/v1/orders` | `POST` | Standard ACID | Transaksi multi-tabel (`UPDATE products`, `INSERT orders/order_items/stock_audit_ledger`) — dominan PgBouncer pool & row-lock PostgreSQL |
+| `/api/v1/orders/sync` | `POST` | Sync Lock Contention | Distributed Redis lock + `SELECT ... FOR UPDATE` di Hot SKU 1 — memicu `HTTP 409` saat tabrakan |
+| `/api/v1/orders/async` | `POST` | Async Queue Pipeline | Producer `XADD` ke Redis Stream (`HTTP 202`) + batch consumer `app-worker` — dominan edge concurrency & batch `FOR UPDATE` antar-worker |
 | `/api/v1/compute/hash-verify` | `POST` | Heavy CPU | PBKDF2 compute-bound untuk uji CFS throttling |
 | `/api/v1/analytics/reports` | `GET` | Heavy I/O | Window join agregat atas 30k+ baris order |
 
@@ -142,7 +142,7 @@ Database awal di-seed dengan **100 produk** (termasuk Hot SKU `id=1` dan `id=3` 
 
 ## 5. Indeks Manifest Kubernetes Aplikasi (`k8s/`)
 
-Seluruh manifest di `k8s/` diaplikasikan secara deterministik ke kluster Kind 4-node ([`../environment/`](../environment/)) oleh [`../experiments/src/deploy/deploy.sh`](../experiments/src/deploy/deploy.sh):
+Semua manifest di `k8s/` diterapkan ke cluster Kind 4-node ([`../environment/`](../environment/)) oleh [`../experiments/src/deploy/deploy.sh`](../experiments/src/deploy/deploy.sh):
 
 | File Manifest | Komponen | Keterangan |
 |---|---|---|
@@ -165,10 +165,10 @@ Seluruh manifest di `k8s/` diaplikasikan secara deterministik ke kluster Kind 4-
 
 ## 6. Simulasi & Deployment pada Environment Kind 4-Node
 
-Seluruh arsitektur microservices ini dirancang berjalan di atas kluster **Kind 4-node (1 `control-plane` + 3 `worker`)** dengan NGINX Ingress, `kube-prometheus-stack`, Linkerd Service Mesh, dan `metrics-server` yang didefinisikan di [`../environment/`](../environment/).
+Aplikasi ini berjalan di cluster Kind 4-node (1 `control-plane` + 3 `worker`) bersama NGINX Ingress, `kube-prometheus-stack`, Linkerd, dan `metrics-server` yang disiapkan lewat [`../environment/`](../environment/).
 
 ### Langkah 1 — Siapkan Kluster Kind 4-Node & Add-on
-Dari direktori root `clean-project/`:
+Dari direktori root repositori:
 ```bash
 # Default: 1 control-plane (menjalankan NGINX Ingress) + 3 worker (menjalankan pod aplikasi)
 HOST_IP=127.0.0.1 CLUSTER_NAME=benchmark-cluster ./environment/scripts/setup-all.sh
@@ -176,21 +176,21 @@ HOST_IP=127.0.0.1 CLUSTER_NAME=benchmark-cluster ./environment/scripts/setup-all
 # Opsional: gunakan Kubernetes >= 1.33 secara eksplisit agar Tier 3 pods/resize aktif,
 # atau tambahkan ALLOW_CP_SCHEDULING=true bila ingin control-plane ikut menampung pod aplikasi.
 ```
-Lihat spesifikasi lengkap testbed, instalasi manual, dan konfigurasi SSH tunnel klien remote pada [`../environment/README.md`](../environment/README.md).
+Spesifikasi testbed, panduan instalasi manual, dan setup SSH tunnel klien remote ada di [`../environment/README.md`](../environment/README.md).
 
 ### Langkah 2 — Build Image, Load ke Kind, & Deploy Manifest (`00` s.d. `11`)
 ```bash
 cd experiments/src
 HOST_IP=127.0.0.1 CLUSTER_NAME=benchmark-cluster PGBOUNCER_POOL=25 ./deploy/deploy.sh
 ```
-Skrip `deploy.sh` otomatis membangun 4 image lokal (`app-backend`, `app-worker`, `app-frontend`, `holistic-orchestrator`), memuatnya ke kluster Kind via `kind load docker-image`, mengaplikasikan seluruh manifest `app-architecture/k8s/00..11`, dan mengaktifkan ekstensi `pg_stat_statements` di `app_db`.
+Skrip `deploy.sh` membangun 4 image lokal (`app-backend`, `app-worker`, `app-frontend`, `holistic-orchestrator`), memuatnya ke Kind lewat `kind load docker-image`, menerapkan manifest `app-architecture/k8s/00..11`, dan mengaktifkan ekstensi `pg_stat_statements` di `app_db`.
 
 ### Langkah 3 — Verifikasi 10 Endpoint melalui Ingress Gateway
 ```bash
 cd experiments/src
 HOST_IP=127.0.0.1 ./deploy/test.sh
 ```
-Akses endpoint setelah deploy berhasil:
+Endpoint yang bisa diakses setelah deploy:
 * **Unified Gateway:** `http://bench.<HOST_IP>.sslip.io/`
 * **Frontend Studio:** `http://bench-frontend.<HOST_IP>.sslip.io/`
 * **Backend API (Direct):** `http://bench-backend.<HOST_IP>.sslip.io/`
@@ -200,7 +200,7 @@ Akses endpoint setelah deploy berhasil:
 
 ## 7. Uji Cepat Lokal (Docker Compose) & Unit Test Go
 
-Untuk pengembangan atau verifikasi fungsional ringan tanpa kluster Kubernetes/Kind:
+Untuk pengembangan atau uji cepat tanpa cluster Kubernetes/Kind:
 
 ### Uji Cepat via Docker Compose
 ```bash

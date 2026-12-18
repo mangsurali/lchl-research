@@ -1,6 +1,6 @@
 # Laporan Analisa Final — Baseline (Tanpa Orchestrator, N=10 Repetisi)
 
-> Sumber data: `experiments/results/01-pilot-closed-loop/baseline-pool-100/` (30 run: 3 skenario × 10 repetisi, generator *closed-loop* v2 dari klien remote, 2 pod `app-backend`, 2 pod `app-worker`, PgBouncer `default_pool_size=100`).
+> Sumber data: `experiments/results/01-pilot-closed-loop/baseline-pool-100/` (30 run: 3 skenario × 10 repetisi, generator closed-loop v2 dari klien remote, 2 pod `app-backend`, 2 pod `app-worker`, PgBouncer `default_pool_size=100`).
 
 ## 1. Ringkasan Kuantitatif (Mean ± SD, N=10)
 
@@ -13,10 +13,10 @@
 ## 2. Diagnosis Root Cause per Skenario
 
 1. **ACID-Order (`/api/v1/orders`):**
-   - **Root Cause:** Serialisasi **PostgreSQL Row-Level Lock Contention** pada Hot SKU (`pg_lock_waiting_sessions` mencapai ~49 sesi) dengan `pgbouncer_clients_waiting = 0` (karena pool sudah diperbesar ke 100).
-   - **Paradoks Low CPU:** CPU `app-backend` rata-rata hanya ~78 mc (<16% dari limit 500m), membuktikan HPA berbasis CPU tidak akan bereaksi meskipun p95 menembus **2.786 ms**.
-   - **Bias Closed-Loop:** Karena server melambat, generator hanya sanggup mengirim ~12.374 request (jauh di bawah ~55k target).
+   - **Penyebab utama:** Antrean row-level lock PostgreSQL di Hot SKU (`pg_lock_waiting_sessions` mencapai ~49 sesi) dengan `pgbouncer_clients_waiting = 0` karena pool sudah dinaikkan ke 100.
+   - **CPU rendah meski latensi tinggi:** Rata-rata CPU `app-backend` hanya ~78 mc (<16% dari limit 500m), sehingga HPA berbasis CPU tidak bereaksi walau `p95` mencapai 2.786 ms.
+   - **Bias closed-loop:** Karena server melambat, generator hanya bisa mengirim ~12.374 request, jauh di bawah target ~55k.
 2. **Async-Order (`/api/v1/orders/async`):**
-   - **Root Cause:** *Edge/TCP Queueing* (selisih Client p95 `540,6 ms` vs In-Mesh `~72,5 ms`) dan **akumulasi backlog Redis Stream** (>143.000 pesan) karena hanya ada 2 pod `app-worker` statis, menghasilkan variansi tail ekstrem (`p99 = 1.137 ± 1.072 ms`).
+   - **Penyebab utama:** Antrean di edge/TCP (Client p95 `540,6 ms` vs In-Mesh `~72,5 ms`) dan penumpukan backlog Redis Stream (>143.000 pesan) pada 2 pod `app-worker` statis, sehingga sebaran tail latency sangat lebar (`p99 = 1.137 ± 1.072 ms`).
 3. **Sync-Order (`/api/v1/orders/sync`):**
-   - **Root Cause:** **Collision Collapse** pada kunci terdistribusi/baris Hot SKU 1 — **94,4% transaksi ditolak (`HTTP 409 Conflict`)**, hanya 5,6% berhasil.
+   - **Penyebab utama:** Tabrakan lock di Hot SKU 1 membuat 94,4% transaksi ditolak (`HTTP 409 Conflict`) dan hanya 5,6% yang berhasil.

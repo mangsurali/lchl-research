@@ -1,6 +1,6 @@
 # Laporan Analisa Final — Close-Loop + Holistic Orchestrator (N=10 Repetisi)
 
-> Sumber data: `experiments/results/01-pilot-closed-loop/parallel-orchestrator/` (30 run: 3 skenario × 10 repetisi, generator *closed-loop* v2) dibandingkan terhadap `results/01-pilot-closed-loop/baseline-pool-100/` (30 run).
+> Sumber data: `experiments/results/01-pilot-closed-loop/parallel-orchestrator/` (30 run: 3 skenario × 10 repetisi, generator closed-loop v2) dibandingkan dengan `results/01-pilot-closed-loop/baseline-pool-100/` (30 run).
 
 ## 1. Perbandingan Statistik vs Baseline (Mean ± SD, Mann-Whitney U)
 
@@ -13,13 +13,13 @@
 ## 2. Temuan Kunci Efektivitas Orchestrator & Keterbatasan Metodologi Closed-Loop
 
 1. **ACID-Order:**
-   - **Dampak Terukur:** `app-backend` otomatis scale **2 → 8 pod**; latensi `p50` turun **-87,0%** (`1.679,7 → 217,8 ms`) dan `p95` turun **-41,7%** (`2.786,2 → 1.624,1 ms`).
-   - **Efek Samping Scaling pada DB:** Dengan 8 pod backend membombardir PostgreSQL serentak, `pg_lock_waiting_sessions` meningkat hingga **96 sesi** (dari 49 di baseline) dan `pgbouncer_clients_waiting` naik ke **23 klien**.
+   - **Dampak terukur:** `app-backend` otomatis naik dari 2 ke 8 pod; `p50` turun -87,0% (`1.679,7 → 217,8 ms`) dan `p95` turun -41,7% (`2.786,2 → 1.624,1 ms`).
+   - **Efek samping di database:** Karena 8 pod backend mengirim transaksi bersamaan ke PostgreSQL, `pg_lock_waiting_sessions` naik ke 96 sesi (dari 49 di baseline) dan `pgbouncer_clients_waiting` naik ke 23 klien.
 2. **Async-Order:**
-   - `app-backend` scale **2 → 8 pod** dan `app-worker` scale **2 → 4 pod**. Variansi *tail latency* terpangkas drastis (`p95 SD` turun dari `±379,4 ms` di baseline menjadi **`±70,6 ms`**; `p99 SD` turun dari `±1.072,1 ms` menjadi **`±102,4 ms`**) dengan 91,6% sukses.
+   - `app-backend` naik dari 2 ke 8 pod dan `app-worker` dari 2 ke 4 pod. Variansi tail latency menyusut jauh (`p95 SD` turun dari `±379,4 ms` di baseline menjadi `±70,6 ms`; `p99 SD` turun dari `±1.072,1 ms` menjadi `±102,4 ms`) dengan tingkat sukses 91,6%.
 3. **Anomali Sync-Order (100% HTTP 409 Conflict):**
-   - Seluruh 10 run mencatat `0%` sukses (`53.376` HTTP 409) karena tidak adanya *reset state* database/stok dan kunci antar-run pada harness lama (stok Hot SKU 1 sudah habis / lock contention permanen dari rangkaian run sebelumnya).
-4. **3 Bias Metodologis Closed-Loop yang Mendorong Protokol Open-Loop Matrix:**
-   - **Offered Load Tidak Adil:** `acid-order` baseline hanya menerima `12.374` req, sedangkan `close-loop+orch` menerima `27.047` req (2,19x lebih banyak karena respon cepat 429 membebaskan thread klien).
-   - **Pencampuran Latensi 429 dan 2xx:** Penurunan `p50/p95` di `loadgen.py` v2 tercampur oleh 65% respons cepat HTTP 429.
-   - **Tanpa Reset State DB & Redis:** `redis_stream_backlog_length` menumpuk hingga >536.000 pesan lintas run dan stok tidak di-reset. Seluruh celah inilah yang diperbaiki tuntas di eksperimen **v3**.
+   - Semua 10 run mencatat 0% sukses (`53.376` HTTP 409) karena harness lama tidak mereset database/stok dan lock antar-run. Stok Hot SKU 1 sudah habis atau terkunci dari rangkaian run sebelumnya.
+4. **3 bias metodologi closed-loop yang diperbaiki di protokol Open-Loop Matrix:**
+   - **Beban kirim tidak seimbang:** Baseline `acid-order` hanya menerima `12.374` req, sedangkan `close-loop+orch` menerima `27.047` req (2,19x lebih banyak) karena respons cepat 429 membuat thread klien segera mengirim request baru.
+   - **Latensi 429 tercampur dengan 2xx:** Penurunan `p50/p95` di `loadgen.py` v2 dipengaruhi 65% respons cepat HTTP 429.
+   - **Tanpa reset state DB dan Redis:** `redis_stream_backlog_length` menumpuk hingga >536.000 pesan lintas run dan stok tidak direset. Ketiga masalah ini diperbaiki pada eksperimen v3.

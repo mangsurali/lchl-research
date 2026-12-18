@@ -1,12 +1,12 @@
 # Panduan Setup Environment Kubernetes Kind 4-Node (`environment/`)
 
-Direktori ini menyediakan konfigurasi kluster **Kubernetes-in-Docker (Kind) 4-node** serta skrip dan panduan langkah-demi-langkah untuk membangun seluruh prasyarat infrastruktur kluster agar arsitektur di [`../app-architecture/`](../app-architecture/) dan eksperimen di [`../experiments/`](../experiments/) dapat disimulasikan dan direproduksi secara konsisten dari nol.
+Direktori ini berisi konfigurasi cluster **Kubernetes-in-Docker (Kind) 4-node**, skrip setup, dan panduan manual agar aplikasi di [`../app-architecture/`](../app-architecture/) dan eksperimen di [`../experiments/`](../experiments/) bisa dijalankan dari nol.
 
 ---
 
 ## 1. Arsitektur & Spesifikasi Testbed Aktual Penelitian
 
-Seluruh **170 run eksperimen referensi** pada [`../experiments/results/`](../experiments/results/) dieksekusi di atas topologi **2 mesin terpisah** (*Cluster Host* dan *Remote Load Generator Client*) untuk mencegah interferensi CPU antara generator beban dan pod aplikasi.
+Seluruh 170 run pada [`../experiments/results/`](../experiments/results/) dijalankan di 2 mesin terpisah (host cluster dan klien load generator) agar beban generator tidak mengambil CPU pod aplikasi.
 
 ```mermaid
 flowchart LR
@@ -37,38 +37,38 @@ flowchart LR
 
 | Komponen | Spesifikasi Aktual Penelitian | Syarat Minimal Reproduksi |
 |---|---|---|
-| **Host Cluster Kind** | Linux 64-bit (`kernel 6.1.0-54-amd64`), **4 vCPU**, **16 GB RAM** | Linux, $\ge$ 4 vCPU, $\ge$ 16 GB RAM (lebih besar lebih baik untuk mengurangi *host CPU contention*) |
-| **Topologi Node Kind** | **4 node container**: `1 control-plane` + `3 worker` (`172.18.0.0/16`) | Identik via [`kind-cluster-config.yaml`](./kind-cluster-config.yaml) |
-| **Versi Kubernetes & Runtime** | Server `v1.37.0`, Client `v1.37.1`, OS Node `Debian GNU/Linux 13 (trixie)`, `containerd://2.3.4` | Kubernetes **$\ge 1.33$** *(wajib untuk Tier 3 in-place pod resize `pods/resize`)* |
-| **Ingress & Routing** | `ingress-nginx` (Kind provider, port host `80/443`, metrik `:10254`) + wildcard DNS `sslip.io` | Sama (port `80` bebas pada host cluster) |
+| **Host Cluster Kind** | Linux 64-bit (`kernel 6.1.0-54-amd64`), 4 vCPU, 16 GB RAM | Linux, $\ge$ 4 vCPU, $\ge$ 16 GB RAM (lebih besar lebih baik agar tidak terjadi perebutan CPU host) |
+| **Topologi Node Kind** | 4 node container: `1 control-plane` + `3 worker` (`172.18.0.0/16`) | Sama lewat [`kind-cluster-config.yaml`](./kind-cluster-config.yaml) |
+| **Versi Kubernetes & Runtime** | Server `v1.37.0`, Client `v1.37.1`, OS Node `Debian GNU/Linux 13 (trixie)`, `containerd://2.3.4` | Kubernetes $\ge 1.33$ (wajib untuk Tier 3 in-place resize `pods/resize`) |
+| **Ingress & Routing** | `ingress-nginx` (Kind provider, port host `80/443`, metrik `:10254`) + wildcard DNS `sslip.io` | Sama (port `80` kosong di host cluster) |
 | **Monitoring & Observabilitas** | `kube-prometheus-stack` (Helm release `monitoring`, namespace `monitoring`) + Grafana | Sama — orchestrator membaca DNS internal `monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090` |
-| **Service Mesh** | Linkerd (`edge` channel) + Linkerd Viz + `PodMonitor` `linkerd-proxies` | Linkerd + Viz aktif sebelum deploy namespace `benchmark-env` |
-| **Resource Metrics (HPA)** | `metrics-server` dengan flag `--kubelet-insecure-tls` | Wajib untuk menjalankan baseline `B1-hpa-cpu` |
-| **Mesin Klien Load Generator** | Linux (WSL2 kernel `6.18`), **8 vCPU**, **~8 GB RAM**, Python `3.10.12`, `aiohttp 3.12.15` | Mesin terpisah, Python $\ge 3.9$, `aiohttp >= 3.9,<4` |
-| **Image Aplikasi & Data** | `postgres:15-alpine`, `redis:7-alpine`, `edoburu/pgbouncer`, `quay.io/keycloak/keycloak:24.0.5`, + 4 image lokal (`app-backend`, `app-worker`, `app-frontend`, `holistic-orchestrator`) | Dibangun lokal lalu di-load via `kind load docker-image` |
+| **Service Mesh** | Linkerd (`edge` channel) + Linkerd Viz + `PodMonitor` `linkerd-proxies` | Linkerd + Viz harus aktif sebelum deploy namespace `benchmark-env` |
+| **Resource Metrics (HPA)** | `metrics-server` dengan flag `--kubelet-insecure-tls` | Wajib untuk baseline `B1-hpa-cpu` |
+| **Mesin Klien Load Generator** | Linux (WSL2 kernel `6.18`), 8 vCPU, ~8 GB RAM, Python `3.10.12`, `aiohttp 3.12.15` | Mesin terpisah, Python $\ge 3.9$, `aiohttp >= 3.9,<4` |
+| **Image Aplikasi & Data** | `postgres:15-alpine`, `redis:7-alpine`, `edoburu/pgbouncer`, `quay.io/keycloak/keycloak:24.0.5`, + 4 image lokal (`app-backend`, `app-worker`, `app-frontend`, `holistic-orchestrator`) | Build lokal lalu muat lewat `kind load docker-image` |
 
 > [!IMPORTANT]
-> **Peran 4 Node & Batasan *Single-Host Kind*:**
-> 1. Pada [`kind-cluster-config.yaml`](./kind-cluster-config.yaml), terdapat **4 node**: 1 node `control-plane` (bertugas menjalankan Kubernetes control plane dan **NGINX Ingress Controller** lewat label `ingress-ready=true`) serta 3 node `worker` (menjalankan seluruh pod microservices, database, monitoring, dan Linkerd). Jika Anda ingin keempat node (termasuk `control-plane`) ikut menampung pod aplikasi, jalankan skrip setup dengan `ALLOW_CP_SCHEDULING=true` atau hapus taint `node-role.kubernetes.io/control-plane:NoSchedule`.
-> 2. Karena keempat node Kind berupa container Docker di atas **satu host fisik**, seluruh node berbagi CPU, memori, dan I/O disk host. Pantau metrik `NODE_CPU_UTILIZATION` pada hasil eksperimen untuk mengaudit batas saturasi host.
+> **Peran 4 Node & Batasan Single-Host Kind:**
+> 1. Pada [`kind-cluster-config.yaml`](./kind-cluster-config.yaml), 1 node `control-plane` menjalankan control plane Kubernetes dan NGINX Ingress Controller (label `ingress-ready=true`), sedangkan 3 node `worker` menjalankan pod aplikasi, database, monitoring, dan Linkerd. Jika ingin `control-plane` ikut menampung pod aplikasi, jalankan setup dengan `ALLOW_CP_SCHEDULING=true` atau hapus taint `node-role.kubernetes.io/control-plane:NoSchedule`.
+> 2. Keempat node Kind berjalan sebagai container Docker di satu host fisik, sehingga CPU, memori, dan I/O disk dipakai bersama. Pantau metrik `NODE_CPU_UTILIZATION` pada hasil eksperimen untuk memeriksa batas jenuh host.
 
 ---
 
 ## 2. Prasyarat CLI di Mesin Host Cluster
 
-Daftar lengkap perkakas, versi minimal, port host, dan perintah cek cepat terdokumentasi di **[`requirements.txt`](./requirements.txt)**. Ringkasan perkakas wajib sebelum menjalankan [`scripts/setup-all.sh`](./scripts/setup-all.sh):
-* **Docker Engine** (`>= 24.0`, daemon aktif dan user memiliki izin menjalankan `docker`)
+Daftar lengkap perkakas, versi minimal, port host, dan perintah cek cepat ada di [`requirements.txt`](./requirements.txt). Ringkasan perkakas wajib sebelum menjalankan [`scripts/setup-all.sh`](./scripts/setup-all.sh):
+* **Docker Engine** (`>= 24.0`, daemon aktif dan user boleh menjalankan `docker`)
 * **Kind** (`>= v0.27.0` atau versi yang mendukung image node Kubernetes `>= v1.33`)
-* **`kubectl`** (`>= v1.33.0`, sepadan dengan versi kluster)
+* **`kubectl`** (`>= v1.33.0`, sesuai versi cluster)
 * **Helm v3** (`>= v3.12.0`)
 * **`curl`** & **`bash >= 4.0`**
-* **Linkerd CLI** *(otomatis diunduh oleh `setup-all.sh` bila belum tersedia)*
+* **Linkerd CLI** (diunduh otomatis oleh `setup-all.sh` jika belum ada)
 
 ---
 
 ## 3. Cara Cepat (Otomatis 1 Perintah)
 
-Jalankan skrip bootstrap [`scripts/setup-all.sh`](./scripts/setup-all.sh) dari root `clean-project/`:
+Jalankan [`scripts/setup-all.sh`](./scripts/setup-all.sh) dari direktori root repositori:
 
 ```bash
 # Gunakan HOST_IP=127.0.0.1 untuk simulasi lokal di 1 mesin,
@@ -76,7 +76,7 @@ Jalankan skrip bootstrap [`scripts/setup-all.sh`](./scripts/setup-all.sh) dari r
 HOST_IP=127.0.0.1 CLUSTER_NAME=benchmark-cluster ./environment/scripts/setup-all.sh
 ```
 
-Jika versi CLI `kind` Anda secara default membuat Kubernetes `< 1.33`, pin image node secara eksplisit:
+Jika versi `kind` secara default membuat cluster Kubernetes `< 1.33`, tentukan image node secara langsung:
 
 ```bash
 KIND_NODE_IMAGE=kindest/node:v1.33.0 \
@@ -85,15 +85,15 @@ CLUSTER_NAME=benchmark-cluster \
 ./environment/scripts/setup-all.sh
 ```
 
-Opsi kustomisasi lain pada `scripts/setup-all.sh`:
-* `ALLOW_CP_SCHEDULING=true` — menghapus taint `control-plane` sehingga pod aplikasi juga dapat dijadwalkan di node `control-plane`.
-* `INSTALL_LINKERD=false` / `INSTALL_PROMETHEUS=false` / `INSTALL_METRICS_SRV=false` — melewati komponen tertentu bila ingin simulasi ringan tanpa observabilitas penuh.
+Opsi lain di `scripts/setup-all.sh`:
+* `ALLOW_CP_SCHEDULING=true` — hapus taint `control-plane` agar pod aplikasi bisa dijadwalkan di node `control-plane`.
+* `INSTALL_LINKERD=false` / `INSTALL_PROMETHEUS=false` / `INSTALL_METRICS_SRV=false` — lewati komponen tertentu jika ingin simulasi ringan tanpa stack observabilitas penuh.
 
 ---
 
 ## 4. Panduan Manual Langkah-demi-Langkah
 
-Bila Anda ingin memasang setiap komponen secara manual (atau pada cluster Kubernetes non-Kind seperti `kubeadm`/`k3s`), jalankan urutan berikut:
+Jika ingin memasang komponen satu per satu (atau memakai cluster selain Kind seperti `kubeadm`/`k3s`), jalankan urutan berikut:
 
 ```bash
 export CLUSTER_NAME=benchmark-cluster
@@ -113,7 +113,7 @@ kubectl wait --for=condition=Ready nodes --all --timeout=180s
 kubectl get nodes -o wide
 ```
 
-> **Catatan versi Kubernetes:** Periksa `kubectl version`. Jika versi server `< 1.33`, fitur Tier 3 *in-place resize* (`pods/resize`) tidak aktif; ganti `TIER3_MODE=inplace` menjadi `TIER3_MODE=disabled` pada konfigurasi di `experiments/src/openloop-matrix/configs/`.
+> **Catatan versi Kubernetes:** Cek lewat `kubectl version`. Jika versi server `< 1.33`, Tier 3 in-place resize (`pods/resize`) tidak aktif. Ubah `TIER3_MODE=inplace` menjadi `TIER3_MODE=disabled` pada file konfigurasi di `experiments/src/openloop-matrix/configs/`.
 
 ### Langkah 2 — Instalasi NGINX Ingress Controller & Gateway API CRDs
 ```bash
@@ -246,17 +246,17 @@ kubectl top nodes
 
 ## 5. Penyiapan Klien Remote Load Generator (Disarankan untuk Eksperimen Valid)
 
-Agar eksekusi beban 1.000 RPS tidak merebut CPU dari host Kind:
-1. Di **mesin klien**, jalankan kernel TCP tuning dan pasang dependensi Python:
+Jalankan load generator dari mesin terpisah agar beban 1.000 RPS tidak mengambil CPU host Kind:
+1. Di mesin klien, jalankan TCP tuning dan pasang dependensi Python:
    ```bash
    ./experiments/src/loadgen/client-tuning.sh
    pip install -r experiments/src/requirements-loadgen.txt
    ```
-2. Di **host cluster**, cek port API server Kind (sesuai `kind-cluster-config.yaml`, port default adalah `16443`):
+2. Di host cluster, cek port API server Kind (default di `kind-cluster-config.yaml` adalah `16443`):
    ```bash
    docker port "${CLUSTER_NAME}-control-plane" 6443
    ```
-3. Di **mesin klien**, buka SSH tunnel ke API server Kind, salin `~/.kube/config` dari host cluster, pastikan `server: https://127.0.0.1:16443`, lalu verifikasi:
+3. Di mesin klien, buka SSH tunnel ke API server Kind, salin `~/.kube/config` dari host cluster, pastikan `server: https://127.0.0.1:16443`, lalu cek koneksi:
    ```bash
    ssh -N -L 16443:127.0.0.1:16443 <user>@<HOST_IP> &
    kubectl get nodes
@@ -277,7 +277,7 @@ curl -s "http://prometheus.${HOST_IP}.sslip.io/-/ready"     # Prometheus reachab
 ```
 
 ### Langkah Berikutnya
-Setelah seluruh cek di atas lulus, lanjutkan deploy aplikasi pada [`../app-architecture/README.md`](../app-architecture/README.md) menggunakan [`../experiments/src/deploy/deploy.sh`](../experiments/src/deploy/deploy.sh).
+Jika semua cek di atas lulus, lanjutkan deploy aplikasi di [`../app-architecture/README.md`](../app-architecture/README.md) lewat [`../experiments/src/deploy/deploy.sh`](../experiments/src/deploy/deploy.sh).
 
 ### Menghapus Cluster Kind
 ```bash

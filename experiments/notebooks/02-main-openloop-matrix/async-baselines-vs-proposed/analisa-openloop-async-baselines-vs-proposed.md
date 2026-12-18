@@ -35,10 +35,10 @@
 ## 3. Interpretasi Root Cause & Efektivitas Orchestrator
 
 ### Temuan Kunci (`openloop-async-baselines-vs-proposed`):
-1. **Karakteristik Berbeda dari ACID:** Karena `POST /api/v1/orders/async` tidak menunggu commit PostgreSQL, throughput `2xx` dan goodput jauh lebih tinggi (~`34.500–42.083` sukses, ~`60–73%` dari 57.275 request) dengan `p50` rendah (`85–176 ms`).
-2. **Keunggulan `P0-orch-legacy` pada Jalur Async (`42.083` sukses, `1.099` `5xx` terendah):**
-   - Pada `P0`, evaluasi paralel menaikkan **`app-backend` ke 8 pod** sekaligus **`app-worker` ke 10 pod**, sehingga mampu menyerap lonjakan 1.000 RPS ke Redis (`XADD`) dengan HTTP `5xx` terendah (`1.099` vs `4.016` di `B0` dan `12.252` di `P1`).
-3. **Diagnosis Root Cause Anomali `P1-orch-tiered` di Async (`12.252` HTTP `5xx`, `BE_max = 2`):**
-   - Berbeda dengan `P0` yang menskalakan backend ke 8 pod, pada `P1-orch-tiered` prioritas hierarki (`db-lock > db-cpu > pool > worker > stateless`) **memblokir evaluasi `stateless` (`app-backend`) ketika bottleneck `worker` / `db-lock` aktif**!
-   - Akibatnya, `app-worker` berhasil naik ke **10 pod**, namun **`app-backend` terkunci di 2 pod (`BE_max = 2`)** saat dihantam 1.000 RPS pada *Super-Spike*, memicu `12.252` HTTP `5xx` dan `10.391` timeout!
-   - **Temuan Rekayasa Penting:** Pada arsitektur asinkron yang ter-decouple (HTTP ingress $	o$ Redis $	o$ Worker $	o$ DB), simpul **`app-backend` (HTTP producer)** dan **`app-worker` (DB consumer)** harus dievaluasi secara **independen/paralel**, bukan saling memblokir dalam satu rantai prioritas tunggal!
+1. **Beda perilaku dengan ACID:** Karena `POST /api/v1/orders/async` tidak menunggu commit PostgreSQL, throughput `2xx` dan goodput jauh lebih tinggi (~`34.500–42.083` sukses, ~`60–73%` dari 57.275 request) dengan `p50` rendah (`85–176 ms`).
+2. **Hasil `P0-orch-legacy` di jalur Async (`42.083` sukses, `1.099` `5xx` terendah):**
+   - Evaluasi paralel pada `P0` menaikkan `app-backend` ke 8 pod dan `app-worker` ke 10 pod bersamaan. Ini menyerap lonjakan 1.000 RPS ke Redis (`XADD`) dengan HTTP `5xx` paling rendah (`1.099` vs `4.016` di `B0` dan `12.252` di `P1`).
+3. **Penyebab anomali `P1-orch-tiered` di Async (`12.252` HTTP `5xx`, `BE_max = 2`):**
+   - Pada `P1-orch-tiered`, urutan prioritas (`db-lock > db-cpu > pool > worker > stateless`) menahan evaluasi `stateless` (`app-backend`) selama bottleneck `worker` atau `db-lock` masih aktif.
+   - Akibatnya, `app-worker` naik ke 10 pod tetapi `app-backend` tetap di 2 pod (`BE_max = 2`) saat menerima 1.000 RPS pada Super-Spike, sehingga muncul `12.252` HTTP `5xx` dan `10.391` timeout.
+   - **Catatan desain:** Pada jalur asinkron yang terpisah (`HTTP ingress → Redis → Worker → DB`), `app-backend` (producer HTTP) dan `app-worker` (consumer DB) perlu dievaluasi secara independen, bukan saling memblokir dalam satu rantai prioritas.

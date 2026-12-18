@@ -1,13 +1,13 @@
 # Spesifikasi Desain Teknis: Holistic Adaptive Cloud Orchestrator
 ## Arsitektur Self-Healing & Multi-Tier Scaling untuk Kubernetes Microservices
 
-> **Dokumen ini** memuat spesifikasi arsitektur teknis lengkap, desain modul Go, algoritma eskalasi bertingkat (*Tiered Escalation Policy*), serta manifest Kubernetes untuk **Holistic Custom Go Orchestrator**. Sistem ini dirancang untuk mendeteksi bottleneck di seluruh simpul arsitektur (Ingress, Frontend, Backend, Worker, Redis, PgBouncer, PostgreSQL) dan menerapkan mitigasi otonom mulai dari *horizontal scaling*, *on-the-fly parameter tuning*, *vertical scaling*, hingga *protective load shedding* sebagai pertahanan terakhir.
+> Dokumen ini berisi spesifikasi teknis, desain modul Go, aturan eskalasi Tier 1–4, dan manifest Kubernetes untuk **Holistic Custom Go Orchestrator**. Sistem memantau bottleneck di setiap komponen (Ingress, Frontend, Backend, Worker, Redis, PgBouncer, PostgreSQL) lalu menjalankan mitigasi berurutan: horizontal scaling, tuning parameter runtime, vertical scaling, hingga load shedding saat semua batas kapasitas penuh.
 
 ---
 
 ## 1. Visi Arsitektur: Closed-Loop MAPE-K Engine
 
-Orchestrator mengadopsi pola baku sistem otonom **MAPE-K (Monitor, Analyze, Plan, Execute, Knowledge)** yang menghubungkan seluruh simpul sistem dalam satu siklus kendali terpadu:
+Orchestrator memakai loop **MAPE-K (Monitor, Analyze, Plan, Execute, Knowledge)** untuk memantau dan menindak bottleneck di seluruh layanan:
 
 ```mermaid
 flowchart TD
@@ -60,24 +60,24 @@ flowchart TD
 
 ## 2. Matriks Telemetri Simpul & Kebijakan Mitigasi Otonom
 
-Orchestrator mengawasi setiap simpul dalam topologi secara spesifik dan memicu tindakan yang sesuai dengan karakteristik beban:
+Orchestrator memantau metrik tiap komponen dan menjalankan aksi sesuai sumber bottleneck:
 
 | Simpul Arsitektur | Tipe Komponen | Indikator Bottleneck Kunci | Aksi Mitigasi Primer | Aksi Eskalasi Sekunder |
 |---|---|---|---|---|
-| **Ingress Controller** | Stateless Proxy | Active TCP connections, upstream latency gap > 1s | **Tier 1:** Scale-out Ingress Pods | **Tier 4:** Load Shedding (jika node saturasi) |
-| **`app-frontend`** | Stateless UI/BFF | In-mesh latency p95 > 250ms, CPU > 75% | **Tier 1:** Scale-out Pods (2 $\to$ $N$) | **Tier 4:** Load Shedding di Ingress |
-| **`app-backend`** | Stateless API | In-flight HTTP requests tinggi, p95 > 300ms | **Tier 1:** Scale-out Pods (2 $\to$ $N$) | **Tier 4:** Load Shedding di Ingress |
-| **`app-worker`** | Stateless Consumer | Redis Stream lag bertambah ($\Delta \text{Lag} > 0$), PEL tinggi | **Tier 1:** Scale-out Worker Pods (2 $\to$ 10) | Naikkan concurrency per worker |
-| **`redis`** | In-Memory Broker | Memory pressure > 80%, command latency | Optimize stream retention (`XTRIM`) | **Tier 3:** Vertical scale RAM Redis |
-| **`pgbouncer`** | Connection Pooler | `cl_waiting` > 0, `avg_wait_time` > 50ms | **Tier 2:** *On-the-fly* `SET default_pool_size` | Scale-out PgBouncer pods |
-| **`postgres`** | Stateful RDBMS | CPU > 85%, IO stall, lock wait sessions > 5 | **Tier 2:** Dynamic config tuning | **Tier 3:** Vertical scale-up CPU/RAM Pod |
-| **Cluster Edge (Semua)** | Gerbang Masuk | Semua Tier 1–3 telah mencapai batas maksimum | — | **Tier 4:** **Dynamic Load Shedding (HTTP 429)** |
+| Ingress Controller | Stateless Proxy | Active TCP connections, upstream latency gap > 1s | Tier 1: Scale-out Ingress Pods | Tier 4: Load Shedding (jika node jenuh) |
+| `app-frontend` | Stateless UI/BFF | In-mesh latency p95 > 250ms, CPU > 75% | Tier 1: Scale-out Pods (2 $\to$ $N$) | Tier 4: Load Shedding di Ingress |
+| `app-backend` | Stateless API | In-flight HTTP requests tinggi, p95 > 300ms | Tier 1: Scale-out Pods (2 $\to$ $N$) | Tier 4: Load Shedding di Ingress |
+| `app-worker` | Stateless Consumer | Redis Stream lag naik ($\Delta \text{Lag} > 0$), PEL tinggi | Tier 1: Scale-out Worker Pods (2 $\to$ 10) | Naikkan concurrency per worker |
+| `redis` | In-Memory Broker | Memory pressure > 80%, command latency | Batasi retensi stream (`XTRIM`) | Tier 3: Vertical scale RAM Redis |
+| `pgbouncer` | Connection Pooler | `cl_waiting` > 0, `avg_wait_time` > 50ms | Tier 2: Runtime `SET default_pool_size` | Scale-out PgBouncer pods |
+| `postgres` | Stateful RDBMS | CPU > 85%, IO stall, lock wait sessions > 5 | Tier 2: Dynamic config tuning | Tier 3: Vertical scale-up CPU/RAM Pod |
+| Cluster Edge (Semua) | Gerbang Masuk | Semua Tier 1–3 sudah mencapai batas maksimum | — | Tier 4: Dynamic Load Shedding (HTTP 429) |
 
 ---
 
 ## 3. Tingkatan Eskalasi Mitigasi (Hierarchical Escalation Policy)
 
-Orchestrator menerapkan prinsip ketat: **"Maksimalkan kapasitas sistem terlebih dahulu; tolak request hanya jika integritas sistem terancam ambruk total."**
+Aturan eskalasinya: tambah kapasitas lebih dulu, lalu tolak request hanya jika seluruh batas kapasitas sudah penuh.
 
 ```
 Beban Meningkat (Surge)
@@ -293,7 +293,7 @@ func (e *OrchestrationEngine) areAllCapacitiesMaxed() bool {
 
 ### 5.3 On-the-Fly PgBouncer Dynamic Tuner (`pkg/actuators/pgbouncer_tuner.go`)
 
-PgBouncer menyediakan *Admin Console* interaktif via port TCP internal (port 6432 pada database virtual `pgbouncer`). Orchestrator dapat mengeksekusi perintah manajemen tanpa restart:
+PgBouncer punya Admin Console di port TCP 6432 (database virtual `pgbouncer`). Orchestrator mengubah ukuran pool lewat koneksi ini tanpa restart:
 
 ```go
 package actuators
@@ -342,7 +342,7 @@ func (t *PgBouncerTuner) SetPoolSizeOnTheFly(ctx context.Context, targetPoolSize
 
 ### 5.4 Vertical Pod Scaler untuk PostgreSQL (`pkg/actuators/vertical_scaler.go`)
 
-Menggunakan fitur **In-Place Pod Resize** (Kubernetes 1.27+) atau patching spec resource limits pada `StatefulSet/Deployment` PostgreSQL:
+Memakai In-Place Pod Resize (Kubernetes 1.27+) atau patch `resources.limits` pada `StatefulSet`/`Deployment` PostgreSQL:
 
 ```go
 package actuators
@@ -478,7 +478,7 @@ func (h *HorizontalScaler) applyScale(ctx context.Context, deploymentName string
 
 ### 5.6 Protective Load Shedder: Last Line of Defense (`pkg/actuators/load_shedder.go`)
 
-Modul ini **hanya aktif jika Tier 1, 2, dan 3 telah mencapai titik jenuh maksimum** dan p99 latency tetap melanggar SLO:
+Modul ini hanya aktif jika Tier 1, 2, dan 3 sudah mencapai batas maksimum tetapi latensi p99 masih melewati SLO:
 
 ```go
 package actuators
@@ -531,7 +531,7 @@ func (s *LoadShedder) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 ## 6. Manifest Kubernetes: RBAC & Deployment
 
-Orchestrator membutuhkan hak akses untuk memanipulasi *Deployment scale* dan *StatefulSet resources* di seluruh namespace `benchmark-env`.
+Orchestrator memerlukan izin RBAC untuk mengubah skala Deployment dan resource StatefulSet di namespace `benchmark-env`.
 
 ### 6.1 Role-Based Access Control (`deployments/rbac.yaml`)
 
