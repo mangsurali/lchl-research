@@ -139,6 +139,3 @@ python3 experiments/src/openloop-matrix/make_figures.py \
 Untuk melihat analisis 170 run lewat Jupyter Notebook:
 * **Laporan Sintesis 170 Run:** [`experiments/notebooks/analisa-final.md`](./experiments/notebooks/analisa-final.md)
 * **Panduan Dataset & Eksperimen:** [`experiments/README.md`](./experiments/README.md) · [`experiments/results/README.md`](./experiments/results/README.md) · [`experiments/notebooks/README.md`](./experiments/notebooks/README.md)
-
-> [!NOTE]
-> Direktori `experiments/results/` berisi 170 run lengkap (~815 MB, file terbesar `4,86 MB`). Untuk publikasi ke GitHub, pakai Git LFS (`git lfs track "experiments/results/**/requests.csv"`) atau unggah arsip `results/` ke Zenodo/OSF, sementara kode di `environment/`, `app-architecture/`, `experiments/src/`, dan `experiments/notebooks/` tetap disimpan di Git.
