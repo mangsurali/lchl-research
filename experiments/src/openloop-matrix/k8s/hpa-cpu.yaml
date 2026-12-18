@@ -1,0 +1,34 @@
+# Baseline B1: standard Kubernetes HPA on CPU utilisation.
+# Requires metrics-server in the cluster (see ../OPENLOOP_PROTOCOL.md).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app-backend-hpa-cpu
+  namespace: benchmark-env
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: app-backend
+  minReplicas: 2
+  maxReplicas: 8          # same ceiling as the orchestrator's Tier 1
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:               # as aggressive as the orchestrator (+2 pods / 15 s)
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 60
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 30

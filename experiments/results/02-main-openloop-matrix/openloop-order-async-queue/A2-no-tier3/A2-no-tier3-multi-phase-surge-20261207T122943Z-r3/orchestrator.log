@@ -1,0 +1,925 @@
+Defaulted container "orchestrator" out of: orchestrator, linkerd-init (init), linkerd-proxy (init)
+2026/12/07 12:29:43 DECISION {"t":"2026-12-07T12:29:43.771444494Z","unix_ms":1796646583771,"pressure":{"db-cpu":0.022612354959960182,"db-lock":0,"edge":0.003799963,"pool":0,"stateless":0.011999996,"stateless-cpu":0.00125,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:45 DECISION {"t":"2026-12-07T12:29:45.775477658Z","unix_ms":1796646585775,"pressure":{"db-cpu":0.022612354959960182,"db-lock":0,"edge":0.003799963,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:47 DECISION {"t":"2026-12-07T12:29:47.774378849Z","unix_ms":1796646587774,"pressure":{"db-cpu":0.022612354959960182,"db-lock":0,"edge":0.009322,"pool":0.005066666666666666,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":9.322,"arrival_rps":18.49311438474867,"success_rps":18.49311438474867,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":18.51741395199589,"pgb_xact_ms":13.935837837837838,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:49 DECISION {"t":"2026-12-07T12:29:49.774610223Z","unix_ms":1796646589774,"pressure":{"db-cpu":0.00278890229191795,"db-lock":0,"edge":0.006805,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.805,"arrival_rps":23.004903092508364,"success_rps":23.004903092508364,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":22.991755466878278,"pgb_xact_ms":11.593739130434782,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:51 DECISION {"t":"2026-12-07T12:29:51.795773781Z","unix_ms":1796646591795,"pressure":{"db-cpu":0.0027889022919179505,"db-lock":0,"edge":0.003463,"pool":0,"stateless":0.005199996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":3.463,"arrival_rps":27.998499364429566,"success_rps":27.998499364429566,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":28.432239490742955,"pgb_xact_ms":10.270035087719299,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:53 DECISION {"t":"2026-12-07T12:29:53.826256274Z","unix_ms":1796646593826,"pressure":{"db-cpu":0.0027889022919179505,"db-lock":0,"edge":0.006079,"pool":0,"stateless":0.005199996,"stateless-cpu":0.0025,"worker":0.024997919060726747},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.079,"arrival_rps":91.50544722776803,"success_rps":91.50544722776803,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":88.72625318483134,"pgb_xact_ms":14.142122222222222,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:55 DECISION {"t":"2026-12-07T12:29:55.832236219Z","unix_ms":1796646595832,"pressure":{"db-cpu":0.0027889022919179505,"db-lock":0,"edge":0.00607,"pool":0,"stateless":0.005199996,"stateless-cpu":0.0025,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.07,"arrival_rps":91.95011637224218,"success_rps":91.45038747891478,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":86.88730364823245,"pgb_xact_ms":14.25587356321839,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:57 DECISION {"t":"2026-12-07T12:29:57.786350885Z","unix_ms":1796646597786,"pressure":{"db-cpu":0.0027889022919179505,"db-lock":0,"edge":0.006448,"pool":0,"stateless":0.005199996,"stateless-cpu":0.0025,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.448,"arrival_rps":91.54924951384609,"success_rps":92.04951863687258,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":84.84414165978437,"pgb_xact_ms":15.82434131736527,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:29:59 DECISION {"t":"2026-12-07T12:29:59.794655047Z","unix_ms":1796646599794,"pressure":{"db-cpu":0.0934777318517722,"db-lock":0,"edge":0.006798,"pool":0,"stateless":0.014103512,"stateless-cpu":0.0025,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.798,"arrival_rps":91.5002467304153,"success_rps":91.5002467304153,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":86.07378951041908,"pgb_xact_ms":13.874453488372094,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:01 DECISION {"t":"2026-12-07T12:30:01.795793237Z","unix_ms":1796646601795,"pressure":{"db-cpu":0.09347773185177219,"db-lock":0,"edge":0.005519,"pool":0,"stateless":0.014852304,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":5.519,"arrival_rps":92.00536225652304,"success_rps":91.50533311382455,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":89.37464241155641,"pgb_xact_ms":12.872893854748604,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:03 DECISION {"t":"2026-12-07T12:30:03.79187155Z","unix_ms":1796646603791,"pressure":{"db-cpu":0.09347773185177219,"db-lock":0,"edge":0.006208,"pool":0,"stateless":0.014897184,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.208,"arrival_rps":91.47648702099086,"success_rps":91.97635853476676,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":88.14378097288889,"pgb_xact_ms":13.635397727272728,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:05 DECISION {"t":"2026-12-07T12:30:05.819855561Z","unix_ms":1796646605819,"pressure":{"db-cpu":0.09347773185177219,"db-lock":0,"edge":0.00817,"pool":0,"stateless":0.0175,"stateless-cpu":0.0175,"worker":0.07501769941343765},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":8.17,"arrival_rps":91.52186727398684,"success_rps":91.52186727398684,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":78.43068459517401,"pgb_xact_ms":16.221566037735847,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:07 DECISION {"t":"2026-12-07T12:30:07.800413901Z","unix_ms":1796646607800,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.006002,"pool":0,"stateless":0.015,"stateless-cpu":0.015,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":6.002,"arrival_rps":91.99873846729878,"success_rps":91.49874532345476,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":87.24602212490339,"pgb_xact_ms":14.328593023255815,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:09 DECISION {"t":"2026-12-07T12:30:09.785637374Z","unix_ms":1796646609785,"pressure":{"db-cpu":0.16203858381182662,"db-lock":0,"edge":0.005987,"pool":0,"stateless":0.015278212,"stateless-cpu":0.01375,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":5.987,"arrival_rps":91.48671397919246,"success_rps":91.98664137798585,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":84.94895739955899,"pgb_xact_ms":14.443229411764705,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:11 DECISION {"t":"2026-12-07T12:30:11.788338894Z","unix_ms":1796646611788,"pressure":{"db-cpu":0.17878907232799465,"db-lock":0,"edge":0.00715,"pool":0,"stateless":0.01586606,"stateless-cpu":0.0125,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":7.15,"arrival_rps":91.50449945924741,"success_rps":91.50449945924741,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":81.43435800345826,"pgb_xact_ms":16.77453374233129,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:13 DECISION {"t":"2026-12-07T12:30:13.81634405Z","unix_ms":1796646613816,"pressure":{"db-cpu":0.2511317618615901,"db-lock":0.2,"edge":0.031029,"pool":0,"stateless":0.05625,"stateless-cpu":0.05625,"worker":0.5997873232124241},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":31.029,"arrival_rps":125.49596837926784,"success_rps":124.99598444150183,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":68.89979207004377,"pgb_xact_ms":21.704705035971223,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:30:15 [TIER 1 ACTION] app-worker scaled: 2 -> 10 pods
+2026/12/07 12:30:15 DECISION {"t":"2026-12-07T12:30:15.811985739Z","unix_ms":1796646615811,"pressure":{"db-cpu":0.2511317618615901,"db-lock":0.2,"edge":0.020272,"pool":0,"stateless":0.04625,"stateless-cpu":0.04625,"worker":6.22855992719783},"bottleneck":"worker","capacity_available":true,"actions":["T1:scale-out:app-worker"],"shedding":false,"admission_cap":0,"edge_p95_ms":20.272,"arrival_rps":334.5833532451689,"success_rps":334.5833532451689,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.059617472915559,"pgb_xact_ms":189.4979,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:21 DECISION {"t":"2026-12-07T12:30:21.484389683Z","unix_ms":1796646621484,"pressure":{"db-cpu":0.2361352120188467,"db-lock":0.2,"edge":0.19291,"pool":0,"stateless":1.32138746,"stateless-cpu":0,"worker":6.037554517021561},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":192.91,"arrival_rps":205.2688163500068,"success_rps":183.1175052330996,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":2.3834260461568966,"pgb_xact_ms":640.9907777777778,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:22 DECISION {"t":"2026-12-07T12:30:22.840993759Z","unix_ms":1796646622840,"pressure":{"db-cpu":0.2361352120188467,"db-lock":0.2,"edge":1.273076,"pool":0,"stateless":1.347922984,"stateless-cpu":0,"worker":13.332076515075931},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":1273.076,"arrival_rps":285.6761130787905,"success_rps":297.7017679792073,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":2.2341518473769764,"pgb_xact_ms":1081.568,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:23 DECISION {"t":"2026-12-07T12:30:23.376757946Z","unix_ms":1796646623376,"pressure":{"db-cpu":0.2361352120188467,"db-lock":1,"edge":0.196922,"pool":0.7879333333333334,"stateless":1.383242924,"stateless-cpu":0.04625,"worker":7.375854490547536},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":196.922,"arrival_rps":279.691992753364,"success_rps":223.16631442788096,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":6.707869711651354,"pgb_xact_ms":249.6867,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:23 DECISION {"t":"2026-12-07T12:30:23.852743404Z","unix_ms":1796646623852,"pressure":{"db-cpu":0.2361352120188467,"db-lock":1,"edge":0.280845,"pool":0,"stateless":1.395787,"stateless-cpu":0.04625,"worker":11.468680281370556},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":280.845,"arrival_rps":361.8937549169424,"success_rps":450.9219310466694,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.4202196120474335,"pgb_xact_ms":780.97475,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:26 DECISION {"t":"2026-12-07T12:30:26.043105904Z","unix_ms":1796646626043,"pressure":{"db-cpu":0.2217114289036165,"db-lock":1,"edge":0.017896,"pool":0,"stateless":1.446165432,"stateless-cpu":0.04625,"worker":1.4726648623340481},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":17.896,"arrival_rps":239.56334066705404,"success_rps":239.063208431841,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.076100149422519,"pgb_xact_ms":774.486,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:28 DECISION {"t":"2026-12-07T12:30:28.119020183Z","unix_ms":1796646628119,"pressure":{"db-cpu":0.2217114289036165,"db-lock":1,"edge":0.025476,"pool":0,"stateless":1.601241868,"stateless-cpu":0.04625,"worker":4.808493641423819},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":25.476,"arrival_rps":295.94906169142524,"success_rps":296.44897564698505,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.6149023903307,"pgb_xact_ms":913.3615,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:29 DECISION {"t":"2026-12-07T12:30:29.857097389Z","unix_ms":1796646629857,"pressure":{"db-cpu":0.2217114289036165,"db-lock":1,"edge":0.086126,"pool":0,"stateless":1.600438832,"stateless-cpu":0.04625,"worker":6.000553332024682},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":86.126,"arrival_rps":270.0103561122035,"success_rps":270.0103561122035,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.9864336248961445,"pgb_xact_ms":1476.165,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:31 DECISION {"t":"2026-12-07T12:30:31.886773954Z","unix_ms":1796646631886,"pressure":{"db-cpu":0.1647315916753871,"db-lock":1,"edge":0.012935,"pool":0,"stateless":1.53058652,"stateless-cpu":0.04625,"worker":3.174840823005657},"bottleneck":"worker","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":12.935,"arrival_rps":263.5080712522224,"success_rps":263.5080712522224,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.544181212627997,"pgb_xact_ms":992.375052631579,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:33 DECISION {"t":"2026-12-07T12:30:33.813440055Z","unix_ms":1796646633813,"pressure":{"db-cpu":0.15049032755881148,"db-lock":1.8,"edge":0.014092,"pool":0,"stateless":1.670588232,"stateless-cpu":0.0325,"worker":5.103096290916773},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":14.092,"arrival_rps":302.04051450645386,"success_rps":302.5405815834513,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.049584438578675,"pgb_xact_ms":1106.44755,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:35 DECISION {"t":"2026-12-07T12:30:35.840045611Z","unix_ms":1796646635840,"pressure":{"db-cpu":0.13552480610781734,"db-lock":1.8,"edge":0.024746,"pool":0,"stateless":1.670588232,"stateless-cpu":0.12,"worker":1.699779129000199},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":24.746,"arrival_rps":233.98691053823757,"success_rps":233.48693850717297,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.958644255007982,"pgb_xact_ms":831.58745,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:37 DECISION {"t":"2026-12-07T12:30:37.827982888Z","unix_ms":1796646637827,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.03115,"pool":0,"stateless":1.670588232,"stateless-cpu":0.08875,"worker":7.350582434425066},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":31.15,"arrival_rps":327.53151016893577,"success_rps":327.03146206180764,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.027618101782602,"pgb_xact_ms":1190.491111111111,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:39 DECISION {"t":"2026-12-07T12:30:39.848148096Z","unix_ms":1796646639848,"pressure":{"db-cpu":0.2558093083769481,"db-lock":1.8,"edge":0.007065,"pool":0,"stateless":1.41997116,"stateless-cpu":0.08875,"worker":0.6056},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":7.065,"arrival_rps":214.93613462923275,"success_rps":215.4359861051147,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.949273505729332,"pgb_xact_ms":781.785,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:41 DECISION {"t":"2026-12-07T12:30:41.858223029Z","unix_ms":1796646641858,"pressure":{"db-cpu":0.2558093083769481,"db-lock":1.8,"edge":0.019714,"pool":0,"stateless":0.806662184,"stateless-cpu":0.08875,"worker":7.900491248595591},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":19.714,"arrival_rps":338.05997623456375,"success_rps":338.5600649568042,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.000519176947684,"pgb_xact_ms":818.522,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:43 DECISION {"t":"2026-12-07T12:30:43.85320434Z","unix_ms":1796646643853,"pressure":{"db-cpu":0.18331721387139396,"db-lock":1.6,"edge":0.025481,"pool":0,"stateless":0.806662184,"stateless-cpu":0.22375,"worker":0.67},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":25.481,"arrival_rps":213.039324396292,"success_rps":212.53923208550256,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.046405052868291,"pgb_xact_ms":879.6619545454546,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:45 DECISION {"t":"2026-12-07T12:30:45.957660938Z","unix_ms":1796646645957,"pressure":{"db-cpu":0.16561520973170912,"db-lock":1.6,"edge":0.014919,"pool":0,"stateless":0.806662184,"stateless-cpu":0.13375,"worker":6.091262543771283},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":14.919,"arrival_rps":332.00815611236305,"success_rps":332.00815611236305,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.889252965692522,"pgb_xact_ms":1453.8778,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:47 DECISION {"t":"2026-12-07T12:30:47.821568385Z","unix_ms":1796646647821,"pressure":{"db-cpu":0.1494736423731237,"db-lock":1.6,"edge":0.016648,"pool":0,"stateless":0.806662184,"stateless-cpu":0.13375,"worker":0.7214},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":16.648,"arrival_rps":226.99122417878638,"success_rps":226.99122417878638,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.116273177132086,"pgb_xact_ms":863.345,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:49 DECISION {"t":"2026-12-07T12:30:49.933777374Z","unix_ms":1796646649933,"pressure":{"db-cpu":0.3005572380375525,"db-lock":1.6,"edge":0.013612,"pool":0,"stateless":0.087496772,"stateless-cpu":0,"worker":5.549693232382041},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":13.612,"arrival_rps":310.4998835625437,"success_rps":310.4998835625437,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.907616440409022,"pgb_xact_ms":509.22465,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:51 DECISION {"t":"2026-12-07T12:30:51.818771488Z","unix_ms":1796646651818,"pressure":{"db-cpu":0.3005572380375525,"db-lock":1.6,"edge":0.014076,"pool":0,"stateless":0.039263636,"stateless-cpu":0,"worker":1.7004985887369657},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":14.076,"arrival_rps":253.9890109114539,"success_rps":254.48898927938984,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.110639660857704,"pgb_xact_ms":739.0369545454546,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:53 DECISION {"t":"2026-12-07T12:30:53.889006487Z","unix_ms":1796646653889,"pressure":{"db-cpu":0.3005572380375525,"db-lock":1.8,"edge":0.014904,"pool":0,"stateless":0.1525,"stateless-cpu":0.1525,"worker":3.45781903084686},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":14.904,"arrival_rps":279.9225161878679,"success_rps":278.92279291576835,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.302807863475824,"pgb_xact_ms":1269.6392857142857,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:55 DECISION {"t":"2026-12-07T12:30:55.815839292Z","unix_ms":1796646655815,"pressure":{"db-cpu":0.3005572380375525,"db-lock":1.8,"edge":0.015188,"pool":0,"stateless":0.23375,"stateless-cpu":0.23375,"worker":4.370723705591674},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":15.188,"arrival_rps":286.56025703116774,"success_rps":287.56046735239346,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.205956268949086,"pgb_xact_ms":985.0514000000001,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:30:57 DECISION {"t":"2026-12-07T12:30:57.859534781Z","unix_ms":1796646657859,"pressure":{"db-cpu":0.3005572380375525,"db-lock":1.8,"edge":0.024973,"pool":0,"stateless":0.23375,"stateless-cpu":0.23375,"worker":2.3742312334235427},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":24.973,"arrival_rps":247.4965313361133,"success_rps":247.4965313361133,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.952177270315286,"pgb_xact_ms":1071.2423000000001,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:00 DECISION {"t":"2026-12-07T12:31:00.076484874Z","unix_ms":1796646660076,"pressure":{"db-cpu":0.0030043267666035093,"db-lock":1.8,"edge":0.023708,"pool":0,"stateless":0.23375,"stateless-cpu":0.23375,"worker":6.825969983986664},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":23.708,"arrival_rps":316.4027711686351,"success_rps":315.90292476868467,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.507850202700846,"pgb_xact_ms":734.8791904761905,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:01 DECISION {"t":"2026-12-07T12:31:01.839298594Z","unix_ms":1796646661839,"pressure":{"db-cpu":0.0030043267666035093,"db-lock":1.8,"edge":0.010184,"pool":0,"stateless":0.1525,"stateless-cpu":0.1525,"worker":0.9168},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":10.184,"arrival_rps":223.01099912548787,"success_rps":223.01099912548787,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.652273308991333,"pgb_xact_ms":826.2292631578947,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:03 DECISION {"t":"2026-12-07T12:31:03.872736893Z","unix_ms":1796646663872,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.014193,"pool":0,"stateless":0.13125,"stateless-cpu":0.13125,"worker":8.190938581706929},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":14.193,"arrival_rps":333.9708936016954,"success_rps":333.9708936016954,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.425741434083347,"pgb_xact_ms":1745.9122352941176,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:06 DECISION {"t":"2026-12-07T12:31:06.477970902Z","unix_ms":1796646666477,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.011691,"pool":0,"stateless":0.24125,"stateless-cpu":0.24125,"worker":0.9834},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":11.691,"arrival_rps":212.5645963614706,"success_rps":212.5645963614706,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.10044362403241,"pgb_xact_ms":790.7392727272727,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:08 DECISION {"t":"2026-12-07T12:31:08.501158889Z","unix_ms":1796646668501,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.125067,"pool":0,"stateless":0.24125,"stateless-cpu":0.24125,"worker":38.034001127226766},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":125.067,"arrival_rps":876.7108936821861,"success_rps":859.7068033312481,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":5.232815919884545,"pgb_xact_ms":1266.3890909090908,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:09 DECISION {"t":"2026-12-07T12:31:09.839924985Z","unix_ms":1796646669839,"pressure":{"db-cpu":0.29280651689941417,"db-lock":1.8,"edge":0.125845,"pool":0,"stateless":0.24125,"stateless-cpu":0.24125,"worker":24.5801580557004},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":125.845,"arrival_rps":639.4505870953328,"success_rps":655.4493508068658,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.905578694194732,"pgb_xact_ms":2211.6848,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:11 DECISION {"t":"2026-12-07T12:31:11.816164258Z","unix_ms":1796646671816,"pressure":{"db-cpu":0.29280651689941417,"db-lock":1.8,"edge":0.050662,"pool":0,"stateless":0.24125,"stateless-cpu":0.24125,"worker":1.8522672872217303},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":50.662,"arrival_rps":226.44873076188748,"success_rps":227.94839123050923,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.010891947179275,"pgb_xact_ms":800.7566666666667,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:13 DECISION {"t":"2026-12-07T12:31:13.813445242Z","unix_ms":1796646673813,"pressure":{"db-cpu":0.29280651689941417,"db-lock":1.8,"edge":0.041942,"pool":0,"stateless":0.23,"stateless-cpu":0.23,"worker":1.496},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":41.942,"arrival_rps":198.9545390867732,"success_rps":198.45465331017326,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.509394889325405,"pgb_xact_ms":862.8739047619048,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:15 DECISION {"t":"2026-12-07T12:31:15.804487631Z","unix_ms":1796646675804,"pressure":{"db-cpu":0.0013527926512179142,"db-lock":1.8,"edge":0.023212,"pool":0,"stateless":0.155973024,"stateless-cpu":0.12,"worker":1.4758},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":23.212,"arrival_rps":169.57431229651624,"success_rps":170.07453150683043,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.502214394813075,"pgb_xact_ms":1152.6068260869565,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:18 DECISION {"t":"2026-12-07T12:31:18.061050029Z","unix_ms":1796646678061,"pressure":{"db-cpu":0.0012035313155733605,"db-lock":1.8,"edge":0.110493,"pool":0,"stateless":0.155973024,"stateless-cpu":0.07875,"worker":11.077808479239083},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":110.493,"arrival_rps":401.51325816854137,"success_rps":401.51325816854137,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.381330518037181,"pgb_xact_ms":1236.8493529411764,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:19 DECISION {"t":"2026-12-07T12:31:19.882023513Z","unix_ms":1796646679882,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.086313,"pool":0,"stateless":0.173356544,"stateless-cpu":0.105,"worker":24.215877455509194},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":86.313,"arrival_rps":636.5065716120986,"success_rps":632.5065303136722,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.510811121614942,"pgb_xact_ms":1060.7684666666667,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:22 DECISION {"t":"2026-12-07T12:31:22.247522113Z","unix_ms":1796646682247,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.167847,"pool":0,"stateless":0.174581004,"stateless-cpu":0.105,"worker":20.67842168550871},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":167.847,"arrival_rps":575.3949300088058,"success_rps":566.8964818679285,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.784086071403042,"pgb_xact_ms":592.0846875,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:23 DECISION {"t":"2026-12-07T12:31:23.997690654Z","unix_ms":1796646683997,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.191824,"pool":0,"stateless":0.174581004,"stateless-cpu":0.0775,"worker":32.75043864299996},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":191.824,"arrival_rps":785.651920333357,"success_rps":772.649406056675,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":5.81047967451866,"pgb_xact_ms":2100.8319166666665,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:24 http: proxy error: context canceled
+2026/12/07 12:31:24 http: proxy error: context canceled
+2026/12/07 12:31:24 http: proxy error: context canceled
+2026/12/07 12:31:25 http: proxy error: context canceled
+2026/12/07 12:31:26 DECISION {"t":"2026-12-07T12:31:26.201784544Z","unix_ms":1796646686201,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.123768,"pool":0,"stateless":0.21375,"stateless-cpu":0.21375,"worker":16.743558931031707},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":123.768,"arrival_rps":494.3241194782897,"success_rps":514.317006009262,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.017588730965914,"pgb_xact_ms":1036.904588235294,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:26 http: proxy error: context canceled
+2026/12/07 12:31:27 http: proxy error: context canceled
+2026/12/07 12:31:27 DECISION {"t":"2026-12-07T12:31:27.799373884Z","unix_ms":1796646687799,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.176872,"pool":0,"stateless":0.174581004,"stateless-cpu":0.17,"worker":15.1543478710722},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":176.872,"arrival_rps":465.5654389469675,"success_rps":464.56529836920816,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.115318649607305,"pgb_xact_ms":1372.55975,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:27 http: proxy error: context canceled
+2026/12/07 12:31:27 http: proxy error: context canceled
+2026/12/07 12:31:27 http: proxy error: context canceled
+2026/12/07 12:31:28 http: proxy error: context canceled
+2026/12/07 12:31:29 http: proxy error: context canceled
+2026/12/07 12:31:29 http: proxy error: context canceled
+2026/12/07 12:31:29 DECISION {"t":"2026-12-07T12:31:29.806882846Z","unix_ms":1796646689806,"pressure":{"db-cpu":0.26383455553135265,"db-lock":1.8,"edge":0.154272,"pool":0,"stateless":0.286197476,"stateless-cpu":0.1525,"worker":19.59724559733267},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":154.272,"arrival_rps":515.0387870560145,"success_rps":511.5385234546629,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":6.007633692870168,"pgb_xact_ms":872.3705,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:29 http: proxy error: context canceled
+2026/12/07 12:31:29 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:30 http: proxy error: context canceled
+2026/12/07 12:31:31 http: proxy error: context canceled
+2026/12/07 12:31:31 http: proxy error: context canceled
+2026/12/07 12:31:31 http: proxy error: context canceled
+2026/12/07 12:31:32 DECISION {"t":"2026-12-07T12:31:32.065237796Z","unix_ms":1796646692065,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.107904,"pool":0,"stateless":0.345425948,"stateless-cpu":0.085,"worker":16.260835947384216},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":107.904,"arrival_rps":495.0662722940738,"success_rps":464.5621888496915,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.515198095487978,"pgb_xact_ms":1480.9069375,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:32 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 DECISION {"t":"2026-12-07T12:31:33.827764176Z","unix_ms":1796646693827,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.138163,"pool":0,"stateless":0.345425948,"stateless-cpu":0.18,"worker":12.015490722756896},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":138.163,"arrival_rps":409.4444074808521,"success_rps":419.4430499101769,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.552211352398416,"pgb_xact_ms":1685.59925,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:33 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:34 http: proxy error: context canceled
+2026/12/07 12:31:35 http: proxy error: context canceled
+2026/12/07 12:31:35 http: proxy error: context canceled
+2026/12/07 12:31:35 http: proxy error: context canceled
+2026/12/07 12:31:35 http: proxy error: context canceled
+2026/12/07 12:31:35 DECISION {"t":"2026-12-07T12:31:35.818731139Z","unix_ms":1796646695818,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.197353,"pool":0,"stateless":0.345425948,"stateless-cpu":0.24,"worker":11.838031195867908},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":197.353,"arrival_rps":410.8815040340848,"success_rps":395.38597286005,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":7.964908080540226,"pgb_xact_ms":1119.867125,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:36 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 DECISION {"t":"2026-12-07T12:31:37.827377544Z","unix_ms":1796646697827,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.065756,"pool":0,"stateless":0.345425948,"stateless-cpu":0.24,"worker":4.36309064193627},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":65.756,"arrival_rps":279.48980532986076,"success_rps":268.4902065512258,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.502762899804829,"pgb_xact_ms":1316.5310526315789,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:37 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:38 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 http: proxy error: context canceled
+2026/12/07 12:31:39 DECISION {"t":"2026-12-07T12:31:39.801278722Z","unix_ms":1796646699801,"pressure":{"db-cpu":0.27799650884151383,"db-lock":1.8,"edge":0.098293,"pool":0,"stateless":0.348215856,"stateless-cpu":0.24,"worker":3.3757338254583127},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":98.293,"arrival_rps":306.566569704345,"success_rps":276.0599453128849,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.040048785741616,"pgb_xact_ms":1072.12325,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:40 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:41 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 DECISION {"t":"2026-12-07T12:31:42.056742903Z","unix_ms":1796646702056,"pressure":{"db-cpu":0.27799650884151383,"db-lock":1.8,"edge":0.207179,"pool":0,"stateless":0.360632232,"stateless-cpu":0.13625,"worker":10.056811879154424},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":207.179,"arrival_rps":427.40844726190517,"success_rps":366.4927573484093,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.484185464066185,"pgb_xact_ms":1084.20545,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:42 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:43 http: proxy error: context canceled
+2026/12/07 12:31:44 DECISION {"t":"2026-12-07T12:31:44.127783091Z","unix_ms":1796646704127,"pressure":{"db-cpu":0.27799650884151383,"db-lock":1.8,"edge":0.072287,"pool":0,"stateless":0.360632232,"stateless-cpu":0.09375,"worker":4.89175125674847},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":72.287,"arrival_rps":300.3420568654856,"success_rps":286.32609421176295,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.804378778741851,"pgb_xact_ms":877.2449444444445,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:44 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 http: proxy error: context canceled
+2026/12/07 12:31:45 DECISION {"t":"2026-12-07T12:31:45.861967895Z","unix_ms":1796646705861,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.076589,"pool":0,"stateless":0.360632232,"stateless-cpu":0.11,"worker":5.5419540161847},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":76.589,"arrival_rps":312.5612796705277,"success_rps":314.5616718604191,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.233447753063826,"pgb_xact_ms":873.3897368421053,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:46 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:47 DECISION {"t":"2026-12-07T12:31:47.835586547Z","unix_ms":1796646707835,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.141795,"pool":0,"stateless":0.360632232,"stateless-cpu":0.11,"worker":5.865003236877816},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":141.795,"arrival_rps":339.3754824567357,"success_rps":306.38758578200145,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.442985979677655,"pgb_xact_ms":1068.6084210526317,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:47 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:48 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 DECISION {"t":"2026-12-07T12:31:49.883763048Z","unix_ms":1796646709883,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.073277,"pool":0,"stateless":0.32129032,"stateless-cpu":0.11,"worker":3.1774},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":73.277,"arrival_rps":236.47468006481873,"success_rps":170.4817460932414,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":11.357251304608075,"pgb_xact_ms":839.4543478260869,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:49 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:50 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 DECISION {"t":"2026-12-07T12:31:51.884806231Z","unix_ms":1796646711884,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.057062,"pool":0,"stateless":0.260131868,"stateless-cpu":0.11,"worker":3.1616},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":57.062,"arrival_rps":189.02921607209228,"success_rps":175.52712920979997,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.931354265306611,"pgb_xact_ms":830.8453636363637,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:51 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:52 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 DECISION {"t":"2026-12-07T12:31:53.902874866Z","unix_ms":1796646713902,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.062169,"pool":0,"stateless":0.260131868,"stateless-cpu":0.18875,"worker":3.1678},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":62.169,"arrival_rps":218.59593705696165,"success_rps":221.59725427055838,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.5147101462613,"pgb_xact_ms":897.872,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:53 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:54 http: proxy error: context canceled
+2026/12/07 12:31:55 http: proxy error: context canceled
+2026/12/07 12:31:55 http: proxy error: context canceled
+2026/12/07 12:31:55 DECISION {"t":"2026-12-07T12:31:55.812659748Z","unix_ms":1796646715812,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.12319,"pool":0,"stateless":0.260131868,"stateless-cpu":0.155,"worker":3.1874},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":123.19,"arrival_rps":253.9941787074182,"success_rps":246.9943391367413,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":10.265982895879775,"pgb_xact_ms":1205.78855,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:56 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 DECISION {"t":"2026-12-07T12:31:57.819722203Z","unix_ms":1796646717819,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.044404,"pool":0,"stateless":0.260131868,"stateless-cpu":0.1475,"worker":5.977306146325456},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":44.404,"arrival_rps":314.0716004731179,"success_rps":283.0645316365999,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":8.524985526292111,"pgb_xact_ms":668.217,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:57 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:58 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 DECISION {"t":"2026-12-07T12:31:59.808397665Z","unix_ms":1796646719808,"pressure":{"db-cpu":0.27121561814948103,"db-lock":1.8,"edge":0.039955,"pool":0,"stateless":0.22937888,"stateless-cpu":0,"worker":3.2364},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":39.955,"arrival_rps":227.948904683143,"success_rps":190.95719646701895,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":9.503523402791014,"pgb_xact_ms":1950.448736842105,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:31:59 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:00 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 http: proxy error: context canceled
+2026/12/07 12:32:01 DECISION {"t":"2026-12-07T12:32:01.843781124Z","unix_ms":1796646721843,"pressure":{"db-cpu":0.001870468514224749,"db-lock":1.8,"edge":0.015243,"pool":0,"stateless":0.171766352,"stateless-cpu":0,"worker":3.1672},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":15.243,"arrival_rps":91.99248591576168,"success_rps":76.99371103819183,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":12.447498635292348,"pgb_xact_ms":663.7086400000001,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:02 http: proxy error: context canceled
+2026/12/07 12:32:03 http: proxy error: context canceled
+2026/12/07 12:32:03 http: proxy error: context canceled
+2026/12/07 12:32:03 http: proxy error: context canceled
+2026/12/07 12:32:03 http: proxy error: context canceled
+2026/12/07 12:32:03 DECISION {"t":"2026-12-07T12:32:03.877916248Z","unix_ms":1796646723877,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.00709,"pool":0,"stateless":0.171766352,"stateless-cpu":0.04625,"worker":3.0606},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":7.09,"arrival_rps":28.50796944562048,"success_rps":23.50657129726601,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.523068696471178,"pgb_xact_ms":568.6375172413793,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:04 http: proxy error: context canceled
+2026/12/07 12:32:04 http: proxy error: context canceled
+2026/12/07 12:32:04 http: proxy error: context canceled
+2026/12/07 12:32:05 http: proxy error: context canceled
+2026/12/07 12:32:05 http: proxy error: context canceled
+2026/12/07 12:32:05 DECISION {"t":"2026-12-07T12:32:05.79608084Z","unix_ms":1796646725796,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.008615,"pool":0,"stateless":0.171766352,"stateless-cpu":0.15,"worker":2.974},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":8.615,"arrival_rps":26.00086490577066,"success_rps":23.50078174175425,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":12.033998036078597,"pgb_xact_ms":767.053,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:05 http: proxy error: context canceled
+2026/12/07 12:32:06 http: proxy error: context canceled
+2026/12/07 12:32:06 http: proxy error: context canceled
+2026/12/07 12:32:06 http: proxy error: context canceled
+2026/12/07 12:32:07 http: proxy error: context canceled
+2026/12/07 12:32:07 http: proxy error: context canceled
+2026/12/07 12:32:07 DECISION {"t":"2026-12-07T12:32:07.794861879Z","unix_ms":1796646727794,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.011662,"pool":0,"stateless":0.171766352,"stateless-cpu":0.15,"worker":2.8748},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":11.662,"arrival_rps":24.994811951857212,"success_rps":21.995434517634347,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":13.499565901209097,"pgb_xact_ms":734.5777037037037,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:07 http: proxy error: context canceled
+2026/12/07 12:32:08 http: proxy error: context canceled
+2026/12/07 12:32:08 http: proxy error: context canceled
+2026/12/07 12:32:08 http: proxy error: context canceled
+2026/12/07 12:32:09 http: proxy error: context canceled
+2026/12/07 12:32:09 http: proxy error: context canceled
+2026/12/07 12:32:09 DECISION {"t":"2026-12-07T12:32:09.793047209Z","unix_ms":1796646729793,"pressure":{"db-cpu":0.269195757388529,"db-lock":1.8,"edge":0.005762,"pool":0,"stateless":0.125,"stateless-cpu":0.125,"worker":2.768},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":5.762,"arrival_rps":25.99533314882346,"success_rps":22.99587163165152,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.485682351563714,"pgb_xact_ms":1056.1283448275863,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:10 http: proxy error: context canceled
+2026/12/07 12:32:10 http: proxy error: context canceled
+2026/12/07 12:32:10 http: proxy error: context canceled
+2026/12/07 12:32:11 http: proxy error: context canceled
+2026/12/07 12:32:11 http: proxy error: context canceled
+2026/12/07 12:32:11 DECISION {"t":"2026-12-07T12:32:11.806668082Z","unix_ms":1796646731806,"pressure":{"db-cpu":0.269195757388529,"db-lock":1.8,"edge":0.008201,"pool":0,"stateless":0.105384612,"stateless-cpu":0.045,"worker":2.6652},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":8.201,"arrival_rps":25.003991862296825,"success_rps":23.003672513313077,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":13.992422424624579,"pgb_xact_ms":528.9798571428572,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:12 http: proxy error: context canceled
+2026/12/07 12:32:12 http: proxy error: context canceled
+2026/12/07 12:32:12 http: proxy error: context canceled
+2026/12/07 12:32:12 http: proxy error: context canceled
+2026/12/07 12:32:13 http: proxy error: context canceled
+2026/12/07 12:32:13 http: proxy error: context canceled
+2026/12/07 12:32:13 DECISION {"t":"2026-12-07T12:32:13.799310366Z","unix_ms":1796646733799,"pressure":{"db-cpu":0.269195757388529,"db-lock":1.8,"edge":0.007026,"pool":0,"stateless":0.105384612,"stateless-cpu":0.04125,"worker":2.5702},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":7.026,"arrival_rps":25.99277587978528,"success_rps":22.493748357506494,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":13.00452006556857,"pgb_xact_ms":551.1308076923077,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:13 http: proxy error: context canceled
+2026/12/07 12:32:14 http: proxy error: context canceled
+2026/12/07 12:32:14 http: proxy error: context canceled
+2026/12/07 12:32:15 http: proxy error: context canceled
+2026/12/07 12:32:15 http: proxy error: context canceled
+2026/12/07 12:32:15 http: proxy error: context canceled
+2026/12/07 12:32:15 http: proxy error: context canceled
+2026/12/07 12:32:15 DECISION {"t":"2026-12-07T12:32:15.792257966Z","unix_ms":1796646735792,"pressure":{"db-cpu":0.18574507259808504,"db-lock":1.8,"edge":0.007863,"pool":0,"stateless":0.105384612,"stateless-cpu":0.09125,"worker":2.4674},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":7.863,"arrival_rps":26.510025110625907,"success_rps":23.008701039411164,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.024266005153258,"pgb_xact_ms":426.5174285714286,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:16 http: proxy error: context canceled
+2026/12/07 12:32:17 http: proxy error: context canceled
+2026/12/07 12:32:17 http: proxy error: context canceled
+2026/12/07 12:32:17 DECISION {"t":"2026-12-07T12:32:17.805233659Z","unix_ms":1796646737805,"pressure":{"db-cpu":0.003165637290604487,"db-lock":1.8,"edge":0.005018,"pool":0,"stateless":0.105384612,"stateless-cpu":0.055,"worker":2.3602},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":5.018,"arrival_rps":23.491820594413618,"success_rps":21.9923426841319,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.469108554519858,"pgb_xact_ms":620.5544137931034,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:18 http: proxy error: context canceled
+2026/12/07 12:32:18 http: proxy error: context canceled
+2026/12/07 12:32:19 http: proxy error: context canceled
+2026/12/07 12:32:19 http: proxy error: context canceled
+2026/12/07 12:32:19 http: proxy error: context canceled
+2026/12/07 12:32:19 http: proxy error: context canceled
+2026/12/07 12:32:19 DECISION {"t":"2026-12-07T12:32:19.796115915Z","unix_ms":1796646739796,"pressure":{"db-cpu":0.31831215650683,"db-lock":1.8,"edge":0.008827,"pool":0,"stateless":0.090601328,"stateless-cpu":0.055,"worker":2.254},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":8.827,"arrival_rps":27.00806240627743,"success_rps":24.007166583357712,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.02188821305258,"pgb_xact_ms":995.157,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:19 http: proxy error: context canceled
+2026/12/07 12:32:20 http: proxy error: context canceled
+2026/12/07 12:32:21 http: proxy error: context canceled
+2026/12/07 12:32:21 http: proxy error: context canceled
+2026/12/07 12:32:21 DECISION {"t":"2026-12-07T12:32:21.805006984Z","unix_ms":1796646741805,"pressure":{"db-cpu":0.31831215650683,"db-lock":1.8,"edge":0.012304,"pool":0,"stateless":0.055,"stateless-cpu":0.055,"worker":2.1432},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":12.304,"arrival_rps":24.999952512590202,"success_rps":22.999956311582988,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.41868529798003,"pgb_xact_ms":793.7987931034482,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:22 http: proxy error: context canceled
+2026/12/07 12:32:23 DECISION {"t":"2026-12-07T12:32:23.805164498Z","unix_ms":1796646743805,"pressure":{"db-cpu":0.31831215650683,"db-lock":1.8,"edge":0.008037,"pool":0,"stateless":0.0625,"stateless-cpu":0.0625,"worker":2.025},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":8.037,"arrival_rps":4.998880140873081,"success_rps":4.498992126785773,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.57219204385544,"pgb_xact_ms":397.2079677419355,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:25 DECISION {"t":"2026-12-07T12:32:25.799478288Z","unix_ms":1796646745799,"pressure":{"db-cpu":0.31831215650683,"db-lock":1.8,"edge":0.020973337,"pool":0,"stateless":0.031268292,"stateless-cpu":0.01625,"worker":1.901},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.992328410559988,"pgb_xact_ms":845.8793333333334,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:27 DECISION {"t":"2026-12-07T12:32:27.793164284Z","unix_ms":1796646747793,"pressure":{"db-cpu":0.23403370786903827,"db-lock":1.8,"edge":0.009135357,"pool":0,"stateless":0.031268292,"stateless-cpu":0.0175,"worker":1.785},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.531031773966957,"pgb_xact_ms":504.1090344827586,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:29 DECISION {"t":"2026-12-07T12:32:29.847985351Z","unix_ms":1796646749847,"pressure":{"db-cpu":0.31790462883053217,"db-lock":1.8,"edge":0.006744491,"pool":0,"stateless":0.018084904,"stateless-cpu":0.0125,"worker":1.665},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.997951219871561,"pgb_xact_ms":981.8435333333333,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:31 DECISION {"t":"2026-12-07T12:32:31.800704004Z","unix_ms":1796646751800,"pressure":{"db-cpu":0.317419674196745,"db-lock":1.8,"edge":0.005289136,"pool":0,"stateless":0.01635714,"stateless-cpu":0.00875,"worker":1.545},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.987375668865468,"pgb_xact_ms":675.3305333333333,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:33 DECISION {"t":"2026-12-07T12:32:33.795363601Z","unix_ms":1796646753795,"pressure":{"db-cpu":0.317419674196745,"db-lock":1.6,"edge":0.005289136,"pool":0,"stateless":0.0175,"stateless-cpu":0.0175,"worker":1.421},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.503231423793435,"pgb_xact_ms":529.5642580645161,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:35 DECISION {"t":"2026-12-07T12:32:35.79987585Z","unix_ms":1796646755799,"pressure":{"db-cpu":0.317419674196745,"db-lock":1.6,"edge":0.005288952,"pool":0,"stateless":0.01875,"stateless-cpu":0.01875,"worker":1.297},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.479512292738606,"pgb_xact_ms":516.7209032258064,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:37 DECISION {"t":"2026-12-07T12:32:37.802606728Z","unix_ms":1796646757802,"pressure":{"db-cpu":0.23386952562025848,"db-lock":1.6,"edge":0.004825814,"pool":0,"stateless":0.0175,"stateless-cpu":0.0175,"worker":1.177},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.01211886321895,"pgb_xact_ms":669.6658333333334,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:39 DECISION {"t":"2026-12-07T12:32:39.79249899Z","unix_ms":1796646759792,"pressure":{"db-cpu":0.21281402056520773,"db-lock":1.6,"edge":0.004998278,"pool":0,"stateless":0.0175,"stateless-cpu":0.0175,"worker":1.049},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":16.0120248865816,"pgb_xact_ms":474.7076875,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:41 DECISION {"t":"2026-12-07T12:32:41.803320883Z","unix_ms":1796646761803,"pressure":{"db-cpu":0.19156806370563886,"db-lock":1.6,"edge":0.003950033,"pool":0,"stateless":0.012999996,"stateless-cpu":0.0075,"worker":0.925},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.427411583256045,"pgb_xact_ms":802.7967096774194,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:43 DECISION {"t":"2026-12-07T12:32:43.803089022Z","unix_ms":1796646763803,"pressure":{"db-cpu":0.0012754225948662585,"db-lock":1.8,"edge":0.004168853,"pool":0,"stateless":0.012999996,"stateless-cpu":0.005,"worker":0.809},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.051230422358492,"pgb_xact_ms":818.3454666666667,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:45 DECISION {"t":"2026-12-07T12:32:45.795414697Z","unix_ms":1796646765795,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.004168893,"pool":0,"stateless":0.012999996,"stateless-cpu":0.00625,"worker":0.677},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":16.030664384613424,"pgb_xact_ms":484.41571875,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:47 DECISION {"t":"2026-12-07T12:32:47.794335657Z","unix_ms":1796646767794,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.003859082,"pool":0,"stateless":0.012999996,"stateless-cpu":0,"worker":0.557},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":14.997184586036257,"pgb_xact_ms":666.3460666666666,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:49 DECISION {"t":"2026-12-07T12:32:49.791872344Z","unix_ms":1796646769791,"pressure":{"db-cpu":0.35957597135028974,"db-lock":1.8,"edge":0.003859082,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0.429},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.998242577054668,"pgb_xact_ms":827.98971875,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:51 DECISION {"t":"2026-12-07T12:32:51.792437818Z","unix_ms":1796646771792,"pressure":{"db-cpu":0.35957597135028974,"db-lock":1.8,"edge":0.003719994,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0.293},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":16.98775268819332,"pgb_xact_ms":664.8491470588235,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:53 DECISION {"t":"2026-12-07T12:32:53.815943542Z","unix_ms":1796646773815,"pressure":{"db-cpu":0.35957597135028974,"db-lock":1.8,"edge":0.003745449,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0.169},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":15.513035006063749,"pgb_xact_ms":635.5222580645161,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:55 DECISION {"t":"2026-12-07T12:32:55.851525288Z","unix_ms":1796646775851,"pressure":{"db-cpu":0.002712576054709091,"db-lock":1.8,"edge":0.003745461,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0.041},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":16.00019851446297,"pgb_xact_ms":456.52278125,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:57 DECISION {"t":"2026-12-07T12:32:57.790050269Z","unix_ms":1796646777790,"pressure":{"db-cpu":0,"db-lock":1.8,"edge":0.003638095,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":5.501302199490386,"pgb_xact_ms":2242.8584545454546,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:32:59 DECISION {"t":"2026-12-07T12:32:59.789313102Z","unix_ms":1796646779789,"pressure":{"db-cpu":0.33013302952887175,"db-lock":1.8,"edge":0.003569998,"pool":0,"stateless":0.011998596,"stateless-cpu":0,"worker":0},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:33:01 DECISION {"t":"2026-12-07T12:33:01.791918646Z","unix_ms":1796646781791,"pressure":{"db-cpu":0.33013302952887175,"db-lock":1.8,"edge":0.003519997,"pool":0,"stateless":0.011998596,"stateless-cpu":0,"worker":0},"bottleneck":"db-lock","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:33:03 DECISION {"t":"2026-12-07T12:33:03.7902187Z","unix_ms":1796646783790,"pressure":{"db-cpu":0.33013302952887175,"db-lock":0,"edge":0.003542855,"pool":0,"stateless":0.011998596,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:33:05 DECISION {"t":"2026-12-07T12:33:05.806228894Z","unix_ms":1796646785806,"pressure":{"db-cpu":0.33013302952887175,"db-lock":0,"edge":0.003563623,"pool":0,"stateless":0.011998596,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":10}
+2026/12/07 12:33:07 [TIER 1 ACTION] app-worker scaled: 10 -> 2 pods
+2026/12/07 12:33:07 DECISION {"t":"2026-12-07T12:33:07.796017873Z","unix_ms":1796646787796,"pressure":{"db-cpu":0.33013302952887175,"db-lock":0,"edge":0.003452173,"pool":0,"stateless":0.0119986,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":["T1:scale-in:app-worker"],"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:09 DECISION {"t":"2026-12-07T12:33:09.860029487Z","unix_ms":1796646789860,"pressure":{"db-cpu":0.00273097388702682,"db-lock":0,"edge":0.003408695,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:11 DECISION {"t":"2026-12-07T12:33:11.791003512Z","unix_ms":1796646791791,"pressure":{"db-cpu":0.00273097388702682,"db-lock":0,"edge":0.003424172,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:13 DECISION {"t":"2026-12-07T12:33:13.790816174Z","unix_ms":1796646793790,"pressure":{"db-cpu":0.00273097388702682,"db-lock":0,"edge":0.003449644,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:15 DECISION {"t":"2026-12-07T12:33:15.789044558Z","unix_ms":1796646795789,"pressure":{"db-cpu":0.00273097388702682,"db-lock":0,"edge":0.003488275,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:17 DECISION {"t":"2026-12-07T12:33:17.788515008Z","unix_ms":1796646797788,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.003593354,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:19 DECISION {"t":"2026-12-07T12:33:19.820712834Z","unix_ms":1796646799820,"pressure":{"db-cpu":0.06919121777364563,"db-lock":0,"edge":0.003622911,"pool":0,"stateless":0.024002796,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:21 DECISION {"t":"2026-12-07T12:33:21.80243689Z","unix_ms":1796646801802,"pressure":{"db-cpu":0.06919121777364563,"db-lock":0,"edge":0.003748966,"pool":0,"stateless":0.024002796,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:23 DECISION {"t":"2026-12-07T12:33:23.785490744Z","unix_ms":1796646803785,"pressure":{"db-cpu":0.06919121777364563,"db-lock":0,"edge":0.003824162,"pool":0,"stateless":0.024002796,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:25 DECISION {"t":"2026-12-07T12:33:25.7856956Z","unix_ms":1796646805785,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.003874398,"pool":0,"stateless":0.024002796,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:27 DECISION {"t":"2026-12-07T12:33:27.784908408Z","unix_ms":1796646807784,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.003960772,"pool":0,"stateless":0.024002796,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:29 DECISION {"t":"2026-12-07T12:33:29.792904257Z","unix_ms":1796646809792,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003988235,"pool":0,"stateless":0.023999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:31 DECISION {"t":"2026-12-07T12:33:31.786379915Z","unix_ms":1796646811786,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003988235,"pool":0,"stateless":0.023999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:33 DECISION {"t":"2026-12-07T12:33:33.78827122Z","unix_ms":1796646813788,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003933333,"pool":0,"stateless":0.023999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:35 DECISION {"t":"2026-12-07T12:33:35.795432889Z","unix_ms":1796646815795,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003933333,"pool":0,"stateless":0.023999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:37 DECISION {"t":"2026-12-07T12:33:37.78498453Z","unix_ms":1796646817784,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003877755,"pool":0,"stateless":0.023999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:39 DECISION {"t":"2026-12-07T12:33:39.78537246Z","unix_ms":1796646819785,"pressure":{"db-cpu":0.020933187842415678,"db-lock":0,"edge":0.003877755,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:41 DECISION {"t":"2026-12-07T12:33:41.786195887Z","unix_ms":1796646821786,"pressure":{"db-cpu":0.003311781609195429,"db-lock":0,"edge":0.003870564,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:43 DECISION {"t":"2026-12-07T12:33:43.778653688Z","unix_ms":1796646823778,"pressure":{"db-cpu":0.003311781609195429,"db-lock":0,"edge":0.003988211,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:45 DECISION {"t":"2026-12-07T12:33:45.781499404Z","unix_ms":1796646825781,"pressure":{"db-cpu":0.003311781609195429,"db-lock":0,"edge":0.003988211,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:47 DECISION {"t":"2026-12-07T12:33:47.776752382Z","unix_ms":1796646827776,"pressure":{"db-cpu":0.003311781609195429,"db-lock":0,"edge":0.003988235,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:49 DECISION {"t":"2026-12-07T12:33:49.773883834Z","unix_ms":1796646829773,"pressure":{"db-cpu":0.04896620221096259,"db-lock":0,"edge":0.003988235,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:51 DECISION {"t":"2026-12-07T12:33:51.786170222Z","unix_ms":1796646831786,"pressure":{"db-cpu":0.04896620221096259,"db-lock":0,"edge":0.004266666,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:53 DECISION {"t":"2026-12-07T12:33:53.816018843Z","unix_ms":1796646833816,"pressure":{"db-cpu":0.04896620221096259,"db-lock":0,"edge":0.004266666,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:55 DECISION {"t":"2026-12-07T12:33:55.774850111Z","unix_ms":1796646835774,"pressure":{"db-cpu":0.04896620221096259,"db-lock":0,"edge":0.004266666,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:57 DECISION {"t":"2026-12-07T12:33:57.77462872Z","unix_ms":1796646837774,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.00456,"pool":0,"stateless":0.008399996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:33:59 DECISION {"t":"2026-12-07T12:33:59.776716069Z","unix_ms":1796646839776,"pressure":{"db-cpu":0.01402719474208231,"db-lock":0,"edge":0.00456,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:01 DECISION {"t":"2026-12-07T12:34:01.776641699Z","unix_ms":1796646841776,"pressure":{"db-cpu":0.019423763778558475,"db-lock":0,"edge":0.004633333,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:03 DECISION {"t":"2026-12-07T12:34:03.778925465Z","unix_ms":1796646843778,"pressure":{"db-cpu":0.019423763778558475,"db-lock":0,"edge":0.00445,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:05 DECISION {"t":"2026-12-07T12:34:05.779137836Z","unix_ms":1796646845779,"pressure":{"db-cpu":0.019423763778558475,"db-lock":0,"edge":0.00445,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:07 DECISION {"t":"2026-12-07T12:34:07.777253912Z","unix_ms":1796646847777,"pressure":{"db-cpu":0.014235029014512885,"db-lock":0,"edge":0.00476,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:09 DECISION {"t":"2026-12-07T12:34:09.778217371Z","unix_ms":1796646849778,"pressure":{"db-cpu":0.012939463970483034,"db-lock":0,"edge":0.0048,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:11 DECISION {"t":"2026-12-07T12:34:11.780619141Z","unix_ms":1796646851780,"pressure":{"db-cpu":0.011642604008867945,"db-lock":0,"edge":0.004966666,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:13 DECISION {"t":"2026-12-07T12:34:13.778737873Z","unix_ms":1796646853778,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.004966708,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:15 DECISION {"t":"2026-12-07T12:34:15.831369758Z","unix_ms":1796646855831,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.004966708,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:17 DECISION {"t":"2026-12-07T12:34:17.776215992Z","unix_ms":1796646857776,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.004960049,"pool":0,"stateless":0.011999996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:19 DECISION {"t":"2026-12-07T12:34:19.77559087Z","unix_ms":1796646859775,"pressure":{"db-cpu":0.0232095958104448,"db-lock":0,"edge":0.004960049,"pool":0,"stateless":0.005199996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:21 DECISION {"t":"2026-12-07T12:34:21.777105813Z","unix_ms":1796646861777,"pressure":{"db-cpu":0.0232095958104448,"db-lock":0,"edge":0.004950062,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:23 DECISION {"t":"2026-12-07T12:34:23.775756571Z","unix_ms":1796646863775,"pressure":{"db-cpu":0.0232095958104448,"db-lock":0,"edge":0.00495,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:25 DECISION {"t":"2026-12-07T12:34:25.7806287Z","unix_ms":1796646865780,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.00495,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}
+2026/12/07 12:34:27 DECISION {"t":"2026-12-07T12:34:27.776666937Z","unix_ms":1796646867776,"pressure":{"db-cpu":0,"db-lock":0,"edge":0.004933333,"pool":0,"stateless":0.007599996,"stateless-cpu":0,"worker":0},"bottleneck":"none","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":2,"worker_replicas":2}

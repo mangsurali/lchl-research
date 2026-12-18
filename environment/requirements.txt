@@ -1,0 +1,58 @@
+# ==============================================================================
+# Prasyarat Sistem & Perkakas CLI untuk Setup Environment Kind 4-Node
+# ------------------------------------------------------------------------------
+# File ini adalah daftar dependensi sistem/CLI (bukan paket pip Python) yang
+# harus terpasang pada Mesin Host Cluster sebelum menjalankan:
+#   ./environment/scripts/setup-all.sh
+#
+# Untuk dependensi Python (load generator & notebook), lihat:
+#   ../experiments/src/requirements-loadgen.txt
+#   ../experiments/src/requirements-analysis.txt
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Wajib Terpasang Sebelum Menjalankan setup-all.sh (Mesin Host Cluster)
+# ------------------------------------------------------------------------------
+# - Sistem Operasi    : Linux 64-bit (Ubuntu 22.04/24.04 atau Debian 12/13)
+# - Spesifikasi Host  : Minimal 4 vCPU, 16 GB RAM, >= 30 GB ruang disk kosong
+# - Port Host Bebas   : 80, 443, 16443, 30080, 30443
+
+docker>=24.0            # Docker Engine (daemon aktif, user masuk grup docker)
+kind>=0.27.0            # Kubernetes-in-Docker CLI (mendukung node image K8s >= 1.33)
+kubectl>=1.33.0         # Kubernetes CLI (penelitian aktual: v1.37.1, server v1.37.0)
+helm>=3.12.0            # Helm v3 untuk instalasi kube-prometheus-stack
+curl>=7.68              # Pengunduhan manifest & Linkerd CLI
+bash>=4.0               # Interpreter skrip setup-all.sh & teardown-cluster.sh
+
+# ------------------------------------------------------------------------------
+# 2. Dipasang Otomatis oleh setup-all.sh (atau dapat dipasang manual lebih dulu)
+# ------------------------------------------------------------------------------
+linkerd-cli             # Otomatis diunduh ke ~/.linkerd2/bin jika belum tersedia
+sysctl                  # Utilitas kernel (procps) untuk tuning fs.inotify pada 4 node Kind
+
+# ------------------------------------------------------------------------------
+# 3. Prasyarat Jaringan & Akses
+# ------------------------------------------------------------------------------
+# - Akses internet (atau local image cache) untuk mengunduh:
+#     * kindest/node (Kubernetes >= 1.33)
+#     * registry.k8s.io/ingress-nginx/controller
+#     * Helm chart prometheus-community/kube-prometheus-stack
+#     * Image Linkerd control-plane & Linkerd Viz
+#     * Image metrics-server
+# - Resolusi wildcard DNS *.sslip.io (dapat diverifikasi via: getent hosts bench.127.0.0.1.sslip.io)
+
+# ------------------------------------------------------------------------------
+# 4. Opsional (Pengembangan Lokal & Klien Remote Load Generator)
+# ------------------------------------------------------------------------------
+# go>=1.22              # Hanya diperlukan untuk menjalankan `go test` lokal di app-architecture/
+# openssh-client        # Diperlukan di mesin klien remote untuk SSH tunnel ke API server (:16443)
+# python3>=3.9          # Diperlukan di mesin klien load generator (+ ../experiments/src/requirements-loadgen.txt)
+
+# ------------------------------------------------------------------------------
+# 5. Perintah Cepat Verifikasi Sebelum Menjalankan setup-all.sh
+# ------------------------------------------------------------------------------
+#   docker --version && docker info >/dev/null
+#   kind version
+#   kubectl version --client
+#   helm version
+#   curl --version | head -n 1

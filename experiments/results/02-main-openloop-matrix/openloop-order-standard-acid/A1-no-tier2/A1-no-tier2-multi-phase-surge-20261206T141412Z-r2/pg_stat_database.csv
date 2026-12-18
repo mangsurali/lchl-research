@@ -1,0 +1,2 @@
+datname,xact_commit,xact_rollback,deadlocks,conflicts,blks_read,blks_hit,tup_inserted,tup_updated
+app_db,13857,84,0,0,433,1107807,20671,6960

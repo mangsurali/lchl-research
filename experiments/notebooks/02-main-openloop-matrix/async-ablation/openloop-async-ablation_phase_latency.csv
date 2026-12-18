@@ -1,0 +1,26 @@
+config,phase_name,phase_short,p95_2xx_mean,goodput_pct_mean,errors_5xx_mean,rejected_429_mean
+P1-orch-tiered,Warmup Baseline,Warmup,42.8,84.0,0.0,0.0
+P1-orch-tiered,Instant Step Spike,StepSpike,27.9,99.98,0.0,0.0
+P1-orch-tiered,Step-Down Oscillation,Oscillation,197.0,95.2,0.0,0.0
+P1-orch-tiered,Secondary Super-Spike,SuperSpike,2305.4,27.99,12182.0,132.0
+P1-orch-tiered,Cooldown Recovery,Cooldown,804.0,61.31,70.0,0.0
+A1-no-tier2,Warmup Baseline,Warmup,30.8,84.0,0.0,0.0
+A1-no-tier2,Instant Step Spike,StepSpike,28.7,100.0,0.0,0.0
+A1-no-tier2,Step-Down Oscillation,Oscillation,248.3,93.51,0.0,0.0
+A1-no-tier2,Secondary Super-Spike,SuperSpike,1659.4,62.62,4702.0,363.0
+A1-no-tier2,Cooldown Recovery,Cooldown,157.0,96.72,0.0,5.0
+A2-no-tier3,Warmup Baseline,Warmup,51.2,80.64,0.0,0.0
+A2-no-tier3,Instant Step Spike,StepSpike,47.3,99.21,0.0,0.0
+A2-no-tier3,Step-Down Oscillation,Oscillation,318.5,93.71,0.0,0.0
+A2-no-tier3,Secondary Super-Spike,SuperSpike,1504.0,70.09,2135.0,0.0
+A2-no-tier3,Cooldown Recovery,Cooldown,304.8,92.83,0.0,0.0
+A3-no-tier4,Warmup Baseline,Warmup,53.4,67.2,0.0,0.0
+A3-no-tier4,Instant Step Spike,StepSpike,40.2,99.95,0.0,0.0
+A3-no-tier4,Step-Down Oscillation,Oscillation,291.5,93.94,0.0,0.0
+A3-no-tier4,Secondary Super-Spike,SuperSpike,2340.2,32.61,8151.0,0.0
+A3-no-tier4,Cooldown Recovery,Cooldown,333.8,65.36,7.0,0.0
+A4-tier4-only,Warmup Baseline,Warmup,36.0,84.0,0.0,0.0
+A4-tier4-only,Instant Step Spike,StepSpike,28.0,100.0,0.0,0.0
+A4-tier4-only,Step-Down Oscillation,Oscillation,39.1,100.0,0.0,0.0
+A4-tier4-only,Secondary Super-Spike,SuperSpike,1675.7,53.76,6345.0,0.0
+A4-tier4-only,Cooldown Recovery,Cooldown,290.6,82.96,79.0,0.0

@@ -1,0 +1,98 @@
+{
+  "experiment_id": "P0-orch-legacy-multi-phase-surge-20261206T233303Z-r3",
+  "profile": "multi-phase-surge",
+  "target_url": "http://bench.10.160.4.43.sslip.io/api/v1/orders",
+  "target_method": "POST",
+  "host_ip": "10.160.4.43",
+  "measurement_start_epoch": 1796599983,
+  "measurement_end_epoch": 1796600137,
+  "sample_interval_seconds": 1.0,
+  "replicate": 3,
+  "config_id": "P0-orch-legacy",
+  "scenario": "v3-order-standard-acid",
+  "loadgen": {
+    "generator": "open-loop-v3",
+    "arrival": "uniform",
+    "seed": 42,
+    "slo_ms": 1000.0,
+    "timeout_s": 5.0,
+    "exit_code": 3
+  },
+  "phases": {
+    "warmup": {
+      "sec": 5.0,
+      "rps": 25.0
+    },
+    "step_spike": {
+      "sec": 20.0,
+      "rps": 100.0
+    },
+    "oscillation": {
+      "sec": 48.0,
+      "base_rps": 300.0,
+      "amp_rps": 100.0,
+      "period_sec": 4.0
+    },
+    "super_spike": {
+      "sec": 40.0,
+      "rps": 1000.0
+    },
+    "cooldown": {
+      "sec": 30.0,
+      "rps": 25.0
+    }
+  },
+  "application": {
+    "target_service": "app-backend",
+    "architecture": "microservices",
+    "namespace": "benchmark-env",
+    "monitored_services": [
+      "app-backend",
+      "app-worker",
+      "app-frontend",
+      "pgbouncer",
+      "redis",
+      "keycloak",
+      "postgres"
+    ],
+    "target_replicas": 2,
+    "cpu_request": "100m",
+    "cpu_limit": "500m",
+    "memory_request": "128Mi",
+    "memory_limit": "256Mi"
+  },
+  "workload_summary": {
+    "generator": "open-loop-v3",
+    "arrival": "uniform",
+    "seed": 42,
+    "slo_ms": 1000.0,
+    "duration_s": 143.0,
+    "total_sent": 57275,
+    "total_success": 4714,
+    "total_conflicts": 9791,
+    "total_rejected_429": 42371,
+    "total_5xx": 5,
+    "total_timeouts": 394,
+    "total_conn_errors": 0,
+    "total_other": 0,
+    "total_client_overflow": 0,
+    "total_failed": 42770,
+    "success_rate": 0.0823,
+    "goodput_total": 2568,
+    "goodput_ratio": 0.0448,
+    "goodput_rps_mean": 17.96,
+    "mean_latency_ms": 1331.79,
+    "p50_latency_ms": 871.43,
+    "p95_latency_ms": 4212.26,
+    "p99_latency_ms": 5244.06,
+    "p95_latency_all_responses_ms": 880.29,
+    "p50_latency_429_ms": 15.88,
+    "generator_max_send_lag_ms": 79.67,
+    "generator_max_inflight": 261,
+    "generator_ok": false
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  }
+}

@@ -1,0 +1,525 @@
+Defaulted container "orchestrator" out of: orchestrator, linkerd-init (init), linkerd-proxy (init)
+2026/12/06 15:16:31 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 24 clients, WaitTime: 191.5ms)
+2026/12/06 15:16:31 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 50 (applied in-memory)
+2026/12/06 15:16:31 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 50 / 900 (Postgres CPU: 1.7%)
+2026/12/06 15:16:31 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.7%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:31 [TIER 3 ACTION] PostgreSQL StatefulSet patched (up, POD RESTART) -> CPU limit 2000m
+2026/12/06 15:16:33 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 16.2ms)
+2026/12/06 15:16:33 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.7%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:35 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 2037.6ms)
+2026/12/06 15:16:35 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.7%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:36 http: proxy error: context canceled
+2026/12/06 15:16:37 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 3036.8ms)
+2026/12/06 15:16:37 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.3%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:37 http: proxy error: context canceled
+2026/12/06 15:16:39 [TIER 1 DETECTED] app-backend bottleneck (p95: 790.727522ms, CPU: 29m)
+2026/12/06 15:16:39 [TIER 1 ACTION] app-backend scaled: 2 -> 4 pods
+2026/12/06 15:16:39 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 4037.4ms)
+2026/12/06 15:16:39 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.1%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:41 [TIER 1 DETECTED] app-backend bottleneck (p95: 795.509813ms, CPU: 32m)
+2026/12/06 15:16:41 [TIER 1 ACTION] app-backend scaled: 4 -> 6 pods
+2026/12/06 15:16:41 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 5041.5ms)
+2026/12/06 15:16:41 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 75 (applied in-memory)
+2026/12/06 15:16:41 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 75 / 900 (Postgres CPU: 0.0%)
+2026/12/06 15:16:41 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:41 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (648.5255ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:16:41 [TIER 4 ENGAGED] Admission control ACTIVE (limit: 90 in-flight)
+2026/12/06 15:16:43 [TIER 1 DETECTED] app-backend bottleneck (p95: 799.178189ms, CPU: 93m)
+2026/12/06 15:16:43 [TIER 1 ACTION] app-backend scaled: 6 -> 8 pods
+2026/12/06 15:16:43 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 6048.7ms)
+2026/12/06 15:16:43 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:43 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (584.222972ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:16:46 [TIER 1 DETECTED] app-backend bottleneck (p95: 804.284998ms, CPU: 111m)
+2026/12/06 15:16:46 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 7105.0ms)
+2026/12/06 15:16:46 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:46 [TIER 4 RELIEF] Ingress RTT (274.463521ms) recovered below SLO (300ms). Disengaging Load Shedding.
+2026/12/06 15:16:46 [TIER 4 DISENGAGED] Admission control DEACTIVATED
+2026/12/06 15:16:47 [TIER 1 DETECTED] app-backend bottleneck (p95: 800.267218ms, CPU: 116m)
+2026/12/06 15:16:47 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 8036.7ms)
+2026/12/06 15:16:47 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:50 [TIER 1 DETECTED] app-backend bottleneck (p95: 742.582179ms, CPU: 90m)
+2026/12/06 15:16:50 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 9078.2ms)
+2026/12/06 15:16:50 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:51 [TIER 1 DETECTED] app-backend bottleneck (p95: 735.331367ms, CPU: 66m)
+2026/12/06 15:16:51 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 10039.5ms)
+2026/12/06 15:16:51 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 100 (applied in-memory)
+2026/12/06 15:16:51 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 100 / 900 (Postgres CPU: 0.0%)
+2026/12/06 15:16:51 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 23, IO Stall: 0.00s)
+2026/12/06 15:16:54 [TIER 1 DETECTED] app-backend bottleneck (p95: 723.667419ms, CPU: 148m)
+2026/12/06 15:16:54 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 11156.4ms)
+2026/12/06 15:16:54 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (476.757456ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:16:54 [TIER 4 ENGAGED] Admission control ACTIVE (limit: 120 in-flight)
+2026/12/06 15:16:55 [TIER 1 DETECTED] app-backend bottleneck (p95: 719.27924ms, CPU: 86m)
+2026/12/06 15:16:55 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 12047.1ms)
+2026/12/06 15:16:55 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (493.269522ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:16:58 [TIER 1 DETECTED] app-backend bottleneck (p95: 496.683478ms, CPU: 86m)
+2026/12/06 15:16:58 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 13147.3ms)
+2026/12/06 15:16:58 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (494.632478ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:16:59 [TIER 1 DETECTED] app-backend bottleneck (p95: 496.738504ms, CPU: 86m)
+2026/12/06 15:16:59 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 14072.7ms)
+2026/12/06 15:16:59 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (493.256434ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:02 [TIER 1 DETECTED] app-backend bottleneck (p95: 480.157031ms, CPU: 0m)
+2026/12/06 15:17:02 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 15116.2ms)
+2026/12/06 15:17:02 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 125 (applied in-memory)
+2026/12/06 15:17:02 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 125 / 900 (Postgres CPU: 1.9%)
+2026/12/06 15:17:02 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (488.908601ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:03 [TIER 1 DETECTED] app-backend bottleneck (p95: 475.106555ms, CPU: 83m)
+2026/12/06 15:17:03 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 16048.9ms)
+2026/12/06 15:17:03 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (488.954775ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:06 [TIER 1 DETECTED] app-backend bottleneck (p95: 477.237629ms, CPU: 16m)
+2026/12/06 15:17:06 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 17120.5ms)
+2026/12/06 15:17:06 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (471.78723ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:07 [TIER 1 DETECTED] app-backend bottleneck (p95: 476.39895ms, CPU: 12m)
+2026/12/06 15:17:07 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 18059.8ms)
+2026/12/06 15:17:07 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (470.54326ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:10 [TIER 1 DETECTED] app-backend bottleneck (p95: 467.281069ms, CPU: 139m)
+2026/12/06 15:17:10 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 19151.1ms)
+2026/12/06 15:17:10 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (473.69378ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:11 [TIER 1 DETECTED] app-backend bottleneck (p95: 466.456138ms, CPU: 144m)
+2026/12/06 15:17:11 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 20040.3ms)
+2026/12/06 15:17:11 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (472.433172ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:15 [TIER 1 DETECTED] app-backend bottleneck (p95: 462.391218ms, CPU: 278m)
+2026/12/06 15:17:15 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 21176.1ms)
+2026/12/06 15:17:15 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 150 (applied in-memory)
+2026/12/06 15:17:15 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 150 / 900 (Postgres CPU: 1.3%)
+2026/12/06 15:17:15 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (435.376926ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:15 [TIER 1 DETECTED] app-backend bottleneck (p95: 450.072007ms, CPU: 236m)
+2026/12/06 15:17:15 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 36 clients, WaitTime: 22058.1ms)
+2026/12/06 15:17:15 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (433.680509ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:17 [TIER 1 DETECTED] app-backend bottleneck (p95: 449.916679ms, CPU: 249m)
+2026/12/06 15:17:17 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 126 clients, WaitTime: 3903.2ms)
+2026/12/06 15:17:17 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (397.715544ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:19 [TIER 1 DETECTED] app-backend bottleneck (p95: 438.021783ms, CPU: 92m)
+2026/12/06 15:17:19 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 47 clients, WaitTime: 10359.2ms)
+2026/12/06 15:17:19 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (387.66762ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:21 [TIER 1 DETECTED] app-backend bottleneck (p95: 438.715353ms, CPU: 95m)
+2026/12/06 15:17:21 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 0 clients, WaitTime: 1161.4ms)
+2026/12/06 15:17:21 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.5%, Locks: 94, IO Stall: 0.00s)
+2026/12/06 15:17:21 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (388.461921ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:22 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 http: proxy error: context canceled
+2026/12/06 15:17:23 [TIER 1 DETECTED] app-backend bottleneck (p95: 436.584811ms, CPU: 132m)
+2026/12/06 15:17:23 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 14 clients, WaitTime: 26.5ms)
+2026/12/06 15:17:23 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.5%, Locks: 94, IO Stall: 0.00s)
+2026/12/06 15:17:23 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (386.701288ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:24 http: proxy error: context canceled
+2026/12/06 15:17:25 http: proxy error: context canceled
+2026/12/06 15:17:25 http: proxy error: context canceled
+2026/12/06 15:17:25 http: proxy error: context canceled
+2026/12/06 15:17:25 [TIER 1 DETECTED] app-backend bottleneck (p95: 447.31775ms, CPU: 174m)
+2026/12/06 15:17:25 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 0 clients, WaitTime: 55.2ms)
+2026/12/06 15:17:25 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 175 (applied in-memory)
+2026/12/06 15:17:25 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 175 / 900 (Postgres CPU: 1.8%)
+2026/12/06 15:17:25 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.8%, Locks: 94, IO Stall: 0.00s)
+2026/12/06 15:17:25 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (399.353733ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:26 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 http: proxy error: context canceled
+2026/12/06 15:17:27 [TIER 1 DETECTED] app-backend bottleneck (p95: 460.036486ms, CPU: 133m)
+2026/12/06 15:17:27 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.8%, Locks: 94, IO Stall: 0.00s)
+2026/12/06 15:17:27 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (440.681454ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:28 http: proxy error: context canceled
+2026/12/06 15:17:28 http: proxy error: context canceled
+2026/12/06 15:17:28 http: proxy error: context canceled
+2026/12/06 15:17:28 http: proxy error: context canceled
+2026/12/06 15:17:29 http: proxy error: context canceled
+2026/12/06 15:17:29 http: proxy error: context canceled
+2026/12/06 15:17:29 [TIER 1 DETECTED] app-backend bottleneck (p95: 2.014763836s, CPU: 271m)
+2026/12/06 15:17:29 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 26.8%, Locks: 94, IO Stall: 0.00s)
+2026/12/06 15:17:29 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (453.829879ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:30 http: proxy error: context canceled
+2026/12/06 15:17:31 http: proxy error: context canceled
+2026/12/06 15:17:31 [TIER 1 DETECTED] app-backend bottleneck (p95: 2.578417399s, CPU: 185m)
+2026/12/06 15:17:31 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 28.9%, Locks: 115, IO Stall: 0.00s)
+2026/12/06 15:17:31 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (468.107652ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:32 http: proxy error: context canceled
+2026/12/06 15:17:32 http: proxy error: context canceled
+2026/12/06 15:17:32 http: proxy error: context canceled
+2026/12/06 15:17:33 [TIER 1 DETECTED] app-backend bottleneck (p95: 3.41647812s, CPU: 175m)
+2026/12/06 15:17:33 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 31.0%, Locks: 115, IO Stall: 0.00s)
+2026/12/06 15:17:33 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.11321931s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:33 http: proxy error: context canceled
+2026/12/06 15:17:34 http: proxy error: context canceled
+2026/12/06 15:17:34 http: proxy error: context canceled
+2026/12/06 15:17:35 [TIER 1 DETECTED] app-backend bottleneck (p95: 3.861860053s, CPU: 160m)
+2026/12/06 15:17:35 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 39.5%, Locks: 115, IO Stall: 0.00s)
+2026/12/06 15:17:35 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.295376299s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:35 http: proxy error: context canceled
+2026/12/06 15:17:35 http: proxy error: context canceled
+2026/12/06 15:17:36 http: proxy error: context canceled
+2026/12/06 15:17:36 http: proxy error: context canceled
+2026/12/06 15:17:37 [TIER 1 DETECTED] app-backend bottleneck (p95: 4.236518949s, CPU: 115m)
+2026/12/06 15:17:37 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 43.3%, Locks: 115, IO Stall: 0.00s)
+2026/12/06 15:17:37 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.985149405s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:37 http: proxy error: context canceled
+2026/12/06 15:17:38 http: proxy error: context canceled
+2026/12/06 15:17:39 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 81m)
+2026/12/06 15:17:39 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 47.2%, Locks: 115, IO Stall: 0.00s)
+2026/12/06 15:17:39 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (3.046336637s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:39 http: proxy error: context canceled
+2026/12/06 15:17:39 http: proxy error: context canceled
+2026/12/06 15:17:39 http: proxy error: context canceled
+2026/12/06 15:17:41 http: proxy error: context canceled
+2026/12/06 15:17:41 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 53m)
+2026/12/06 15:17:41 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 37.0%, Locks: 117, IO Stall: 0.00s)
+2026/12/06 15:17:41 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (3.069105457s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:42 http: proxy error: context canceled
+2026/12/06 15:17:42 http: proxy error: context canceled
+2026/12/06 15:17:42 http: proxy error: context canceled
+2026/12/06 15:17:42 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 http: proxy error: context canceled
+2026/12/06 15:17:43 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 87m)
+2026/12/06 15:17:43 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 37.0%, Locks: 117, IO Stall: 0.00s)
+2026/12/06 15:17:43 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (3.142585311s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:44 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 http: proxy error: context canceled
+2026/12/06 15:17:45 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 120m)
+2026/12/06 15:17:45 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 35.9%, Locks: 117, IO Stall: 0.00s)
+2026/12/06 15:17:45 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.93189565s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:46 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 http: proxy error: context canceled
+2026/12/06 15:17:47 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 119m)
+2026/12/06 15:17:47 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 117, IO Stall: 0.00s)
+2026/12/06 15:17:47 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.692184159s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:48 http: proxy error: context canceled
+2026/12/06 15:17:48 http: proxy error: context canceled
+2026/12/06 15:17:48 http: proxy error: context canceled
+2026/12/06 15:17:49 http: proxy error: context canceled
+2026/12/06 15:17:49 http: proxy error: context canceled
+2026/12/06 15:17:49 http: proxy error: context canceled
+2026/12/06 15:17:49 http: proxy error: context canceled
+2026/12/06 15:17:49 http: proxy error: context canceled
+2026/12/06 15:17:49 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 110m)
+2026/12/06 15:17:49 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 60.7%, Locks: 117, IO Stall: 0.00s)
+2026/12/06 15:17:49 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.64916914s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:50 http: proxy error: context canceled
+2026/12/06 15:17:50 http: proxy error: context canceled
+2026/12/06 15:17:50 http: proxy error: context canceled
+2026/12/06 15:17:50 http: proxy error: context canceled
+2026/12/06 15:17:50 http: proxy error: context canceled
+2026/12/06 15:17:51 http: proxy error: context canceled
+2026/12/06 15:17:51 http: proxy error: context canceled
+2026/12/06 15:17:51 http: proxy error: context canceled
+2026/12/06 15:17:51 http: proxy error: context canceled
+2026/12/06 15:17:51 http: proxy error: context canceled
+2026/12/06 15:17:51 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 64m)
+2026/12/06 15:17:51 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 60.7%, Locks: 118, IO Stall: 0.00s)
+2026/12/06 15:17:51 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.604956792s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:52 http: proxy error: context canceled
+2026/12/06 15:17:52 http: proxy error: context canceled
+2026/12/06 15:17:52 http: proxy error: context canceled
+2026/12/06 15:17:52 http: proxy error: context canceled
+2026/12/06 15:17:52 http: proxy error: context canceled
+2026/12/06 15:17:53 http: proxy error: context canceled
+2026/12/06 15:17:53 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 57m)
+2026/12/06 15:17:53 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 60.7%, Locks: 118, IO Stall: 0.00s)
+2026/12/06 15:17:53 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.581345021s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:54 http: proxy error: context canceled
+2026/12/06 15:17:55 http: proxy error: context canceled
+2026/12/06 15:17:55 http: proxy error: context canceled
+2026/12/06 15:17:55 http: proxy error: context canceled
+2026/12/06 15:17:55 http: proxy error: context canceled
+2026/12/06 15:17:55 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 78m)
+2026/12/06 15:17:55 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 60.7%, Locks: 118, IO Stall: 0.00s)
+2026/12/06 15:17:55 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.284750314s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:56 http: proxy error: context canceled
+2026/12/06 15:17:56 http: proxy error: context canceled
+2026/12/06 15:17:57 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 64m)
+2026/12/06 15:17:57 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 60.7%, Locks: 118, IO Stall: 0.00s)
+2026/12/06 15:17:57 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.904505661s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:57 http: proxy error: context canceled
+2026/12/06 15:17:57 http: proxy error: context canceled
+2026/12/06 15:17:57 http: proxy error: context canceled
+2026/12/06 15:17:57 http: proxy error: context canceled
+2026/12/06 15:17:57 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:58 http: proxy error: context canceled
+2026/12/06 15:17:59 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 77m)
+2026/12/06 15:17:59 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 118, IO Stall: 0.00s)
+2026/12/06 15:17:59 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.81065979s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:17:59 http: proxy error: context canceled
+2026/12/06 15:17:59 http: proxy error: context canceled
+2026/12/06 15:17:59 http: proxy error: context canceled
+2026/12/06 15:17:59 http: proxy error: context canceled
+2026/12/06 15:18:00 http: proxy error: context canceled
+2026/12/06 15:18:00 http: proxy error: context canceled
+2026/12/06 15:18:00 http: proxy error: context canceled
+2026/12/06 15:18:01 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 77m)
+2026/12/06 15:18:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 119, IO Stall: 0.00s)
+2026/12/06 15:18:01 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.796096251s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:02 http: proxy error: context canceled
+2026/12/06 15:18:02 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 http: proxy error: context canceled
+2026/12/06 15:18:03 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 61m)
+2026/12/06 15:18:03 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 119, IO Stall: 0.00s)
+2026/12/06 15:18:03 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.802130031s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:04 http: proxy error: context canceled
+2026/12/06 15:18:04 http: proxy error: context canceled
+2026/12/06 15:18:04 http: proxy error: context canceled
+2026/12/06 15:18:05 http: proxy error: context canceled
+2026/12/06 15:18:05 http: proxy error: context canceled
+2026/12/06 15:18:05 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 61m)
+2026/12/06 15:18:05 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 119, IO Stall: 0.00s)
+2026/12/06 15:18:05 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.675081128s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:06 http: proxy error: context canceled
+2026/12/06 15:18:07 http: proxy error: context canceled
+2026/12/06 15:18:07 http: proxy error: context canceled
+2026/12/06 15:18:07 http: proxy error: context canceled
+2026/12/06 15:18:07 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 56m)
+2026/12/06 15:18:07 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 119, IO Stall: 0.00s)
+2026/12/06 15:18:07 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.602629121s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:08 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 http: proxy error: context canceled
+2026/12/06 15:18:09 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 34m)
+2026/12/06 15:18:09 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 6 clients, WaitTime: 6.6ms)
+2026/12/06 15:18:09 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 200 (applied in-memory)
+2026/12/06 15:18:09 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 200 / 900 (Postgres CPU: 57.4%)
+2026/12/06 15:18:09 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 57.4%, Locks: 119, IO Stall: 0.00s)
+2026/12/06 15:18:09 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.604241019s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:10 http: proxy error: context canceled
+2026/12/06 15:18:11 http: proxy error: context canceled
+2026/12/06 15:18:11 http: proxy error: context canceled
+2026/12/06 15:18:11 http: proxy error: context canceled
+2026/12/06 15:18:11 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 34m)
+2026/12/06 15:18:11 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 57.4%, Locks: 90, IO Stall: 0.00s)
+2026/12/06 15:18:11 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.613061236s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:12 http: proxy error: context canceled
+2026/12/06 15:18:12 http: proxy error: context canceled
+2026/12/06 15:18:13 http: proxy error: context canceled
+2026/12/06 15:18:13 http: proxy error: context canceled
+2026/12/06 15:18:13 http: proxy error: context canceled
+2026/12/06 15:18:13 http: proxy error: context canceled
+2026/12/06 15:18:13 http: proxy error: context canceled
+2026/12/06 15:18:13 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 66m)
+2026/12/06 15:18:13 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 57.4%, Locks: 90, IO Stall: 0.00s)
+2026/12/06 15:18:13 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.628144776s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:14 http: proxy error: context canceled
+2026/12/06 15:18:15 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 93m)
+2026/12/06 15:18:15 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 57.4%, Locks: 90, IO Stall: 0.00s)
+2026/12/06 15:18:15 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.644030715s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:15 http: proxy error: context canceled
+2026/12/06 15:18:16 http: proxy error: context canceled
+2026/12/06 15:18:16 http: proxy error: context canceled
+2026/12/06 15:18:16 http: proxy error: context canceled
+2026/12/06 15:18:16 http: proxy error: context canceled
+2026/12/06 15:18:17 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 87m)
+2026/12/06 15:18:17 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 90, IO Stall: 0.00s)
+2026/12/06 15:18:17 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.656457435s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:17 http: proxy error: context canceled
+2026/12/06 15:18:17 http: proxy error: context canceled
+2026/12/06 15:18:17 http: proxy error: context canceled
+2026/12/06 15:18:17 http: proxy error: context canceled
+2026/12/06 15:18:18 http: proxy error: context canceled
+2026/12/06 15:18:18 http: proxy error: context canceled
+2026/12/06 15:18:18 http: proxy error: context canceled
+2026/12/06 15:18:18 http: proxy error: context canceled
+2026/12/06 15:18:18 http: proxy error: context canceled
+2026/12/06 15:18:19 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 84m)
+2026/12/06 15:18:19 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 90, IO Stall: 0.00s)
+2026/12/06 15:18:19 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.669193022s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:19 http: proxy error: context canceled
+2026/12/06 15:18:20 http: proxy error: context canceled
+2026/12/06 15:18:20 http: proxy error: context canceled
+2026/12/06 15:18:20 http: proxy error: context canceled
+2026/12/06 15:18:20 http: proxy error: context canceled
+2026/12/06 15:18:20 http: proxy error: context canceled
+2026/12/06 15:18:21 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 72m)
+2026/12/06 15:18:21 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 96, IO Stall: 0.00s)
+2026/12/06 15:18:21 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.662855951s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:21 http: proxy error: context canceled
+2026/12/06 15:18:23 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 62m)
+2026/12/06 15:18:23 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 96, IO Stall: 0.00s)
+2026/12/06 15:18:23 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.673004973s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:25 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 77m)
+2026/12/06 15:18:25 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 96, IO Stall: 0.00s)
+2026/12/06 15:18:25 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.798160604s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:27 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 77m)
+2026/12/06 15:18:27 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 96, IO Stall: 0.00s)
+2026/12/06 15:18:27 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.953429887s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:29 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 92m)
+2026/12/06 15:18:29 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 56.7%, Locks: 96, IO Stall: 0.00s)
+2026/12/06 15:18:29 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.929754471s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:31 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 77m)
+2026/12/06 15:18:31 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.886229518s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:33 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 62m)
+2026/12/06 15:18:33 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.734712673s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:35 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 41m)
+2026/12/06 15:18:35 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.918652614s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:37 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 27m)
+2026/12/06 15:18:37 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.376137558s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:39 [TIER 1 DETECTED] app-backend bottleneck (p95: 5s, CPU: 32m)
+2026/12/06 15:18:39 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.23384245s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:41 [TIER 1 DETECTED] app-backend bottleneck (p95: 4.942885498s, CPU: 17m)
+2026/12/06 15:18:41 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (2.113394586s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:43 [TIER 1 DETECTED] app-backend bottleneck (p95: 4.711945414s, CPU: 22m)
+2026/12/06 15:18:43 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.587542258s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:45 [TIER 1 DETECTED] app-backend bottleneck (p95: 4.478768804s, CPU: 35m)
+2026/12/06 15:18:45 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.471826759s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/06 15:18:47 [TIER 1 DETECTED] app-backend bottleneck (p95: 4.261910091s, CPU: 35m)
+2026/12/06 15:18:47 [TIER 4 RELIEF] Ingress RTT (163.546929ms) recovered below SLO (300ms). Disengaging Load Shedding.
+2026/12/06 15:18:47 [TIER 4 DISENGAGED] Admission control DEACTIVATED
+2026/12/06 15:18:49 [TIER 1 ACTION] app-backend scaled: 8 -> 2 pods
+2026/12/06 15:19:11 [TIER 1 DETECTED] app-backend bottleneck (p95: 387.499999ms, CPU: 8m)
+2026/12/06 15:19:11 [TIER 1 ACTION] app-backend scaled: 2 -> 4 pods
+2026/12/06 15:19:13 [TIER 1 DETECTED] app-backend bottleneck (p95: 387.499999ms, CPU: 8m)
+2026/12/06 15:19:13 [TIER 1 ACTION] app-backend scaled: 4 -> 6 pods
+2026/12/06 15:19:15 [TIER 1 DETECTED] app-backend bottleneck (p95: 387.499999ms, CPU: 6m)
+2026/12/06 15:19:15 [TIER 1 ACTION] app-backend scaled: 6 -> 8 pods
+2026/12/06 15:19:17 [TIER 1 DETECTED] app-backend bottleneck (p95: 387.499999ms, CPU: 6m)
+2026/12/06 15:19:19 [TIER 1 DETECTED] app-backend bottleneck (p95: 316.666666ms, CPU: 0m)
+2026/12/06 15:19:51 [TIER 1 ACTION] app-backend scaled: 8 -> 2 pods

@@ -1,0 +1,196 @@
+Defaulted container "orchestrator" out of: orchestrator, linkerd-init (init), linkerd-proxy (init)
+2026/12/07 12:41:42 [TIER 1 DETECTED] Worker bottleneck (Backlog: 52, Growth: 26.1 msg/s)
+2026/12/07 12:41:42 [TIER 1 ACTION] app-worker scaled: 2 -> 3 pods
+2026/12/07 12:41:44 [TIER 1 DETECTED] Worker bottleneck (Backlog: 326, Growth: 137.2 msg/s)
+2026/12/07 12:41:44 [TIER 1 ACTION] app-worker scaled: 3 -> 10 pods
+2026/12/07 12:41:49 [TIER 1 DETECTED] Worker bottleneck (Backlog: 510, Growth: 83.6 msg/s)
+2026/12/07 12:41:50 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1384, Growth: 245.2 msg/s)
+2026/12/07 12:41:50 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1508, Growth: 175.4 msg/s)
+2026/12/07 12:41:52 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1749, Growth: 157.0 msg/s)
+2026/12/07 12:41:52 [TIER 1 DETECTED] app-backend bottleneck (p95: 456.591187ms, CPU: 0m)
+2026/12/07 12:41:52 [TIER 1 ACTION] app-backend scaled: 2 -> 4 pods
+2026/12/07 12:41:54 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1937, Growth: 94.2 msg/s)
+2026/12/07 12:41:54 [TIER 1 DETECTED] app-backend bottleneck (p95: 527.953058ms, CPU: 50m)
+2026/12/07 12:41:54 [TIER 1 ACTION] app-backend scaled: 4 -> 6 pods
+2026/12/07 12:41:54 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.4%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:41:54 [TIER 3 ACTION] PostgreSQL StatefulSet patched (up, POD RESTART) -> CPU limit 2000m
+2026/12/07 12:41:57 [TIER 1 DETECTED] app-backend bottleneck (p95: 527.953058ms, CPU: 98m)
+2026/12/07 12:41:57 [TIER 1 ACTION] app-backend scaled: 6 -> 8 pods
+2026/12/07 12:41:57 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 627.6ms)
+2026/12/07 12:41:57 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 50 (applied in-memory)
+2026/12/07 12:41:57 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 50 / 900 (Postgres CPU: 13.4%)
+2026/12/07 12:41:57 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.4%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:41:57 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (862.579637ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:41:57 [TIER 4 ENGAGED] Admission control ACTIVE (limit: 120 in-flight)
+2026/12/07 12:41:59 [TIER 1 ACTION] app-worker scaled: 10 -> 2 pods
+2026/12/07 12:41:59 [TIER 1 DETECTED] app-backend bottleneck (p95: 491.492285ms, CPU: 98m)
+2026/12/07 12:41:59 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 1710.4ms)
+2026/12/07 12:41:59 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:41:59 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.283373987s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:01 [TIER 1 DETECTED] app-backend bottleneck (p95: 471.96522ms, CPU: 33m)
+2026/12/07 12:42:01 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 3082.7ms)
+2026/12/07 12:42:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:01 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.427775788s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:02 [TIER 1 DETECTED] app-backend bottleneck (p95: 471.152832ms, CPU: 32m)
+2026/12/07 12:42:02 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 3550.5ms)
+2026/12/07 12:42:02 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:02 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.393520164s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:04 [TIER 1 DETECTED] app-backend bottleneck (p95: 478.347867ms, CPU: 52m)
+2026/12/07 12:42:04 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 4562.7ms)
+2026/12/07 12:42:04 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:04 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.386191182s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:06 [TIER 1 DETECTED] app-backend bottleneck (p95: 478.347867ms, CPU: 142m)
+2026/12/07 12:42:06 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 5549.4ms)
+2026/12/07 12:42:06 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:06 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.351019362s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:08 [TIER 1 DETECTED] app-backend bottleneck (p95: 478.419174ms, CPU: 142m)
+2026/12/07 12:42:08 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 6578.4ms)
+2026/12/07 12:42:08 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 75 (applied in-memory)
+2026/12/07 12:42:08 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 75 / 900 (Postgres CPU: 0.0%)
+2026/12/07 12:42:08 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:08 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.301518436s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:10 [TIER 1 DETECTED] app-backend bottleneck (p95: 478.419174ms, CPU: 142m)
+2026/12/07 12:42:10 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 7554.3ms)
+2026/12/07 12:42:10 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:10 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.29993626s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:12 [TIER 1 DETECTED] app-backend bottleneck (p95: 351.372818ms, CPU: 142m)
+2026/12/07 12:42:12 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 8554.8ms)
+2026/12/07 12:42:12 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:12 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.327144783s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:14 [TIER 1 DETECTED] app-backend bottleneck (p95: 351.372818ms, CPU: 142m)
+2026/12/07 12:42:14 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 9612.1ms)
+2026/12/07 12:42:14 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.331134701s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:16 [TIER 1 DETECTED] app-backend bottleneck (p95: 351.372818ms, CPU: 116m)
+2026/12/07 12:42:16 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 10550.4ms)
+2026/12/07 12:42:16 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.367214433s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:18 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 11553.2ms)
+2026/12/07 12:42:18 [TIER 4 RELIEF] Ingress RTT (295.926606ms) recovered below SLO (300ms). Disengaging Load Shedding.
+2026/12/07 12:42:18 [TIER 4 DISENGAGED] Admission control DEACTIVATED
+2026/12/07 12:42:20 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 12551.2ms)
+2026/12/07 12:42:20 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 100 (applied in-memory)
+2026/12/07 12:42:20 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 100 / 900 (Postgres CPU: 1.6%)
+2026/12/07 12:42:22 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 13550.7ms)
+2026/12/07 12:42:24 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 14551.5ms)
+2026/12/07 12:42:26 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 15564.0ms)
+2026/12/07 12:42:28 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 16553.2ms)
+2026/12/07 12:42:32 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 17553.3ms)
+2026/12/07 12:42:32 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 125 (applied in-memory)
+2026/12/07 12:42:32 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 125 / 900 (Postgres CPU: 1.6%)
+2026/12/07 12:42:33 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 18768.1ms)
+2026/12/07 12:42:36 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 19645.0ms)
+2026/12/07 12:42:36 [TIER 1 DETECTED] Worker bottleneck (Backlog: 209, Growth: 88.5 msg/s)
+2026/12/07 12:42:36 [TIER 1 ACTION] app-worker scaled: 2 -> 10 pods
+2026/12/07 12:42:36 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 20752.5ms)
+2026/12/07 12:42:36 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (319.009661ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:36 [TIER 4 ENGAGED] Admission control ACTIVE (limit: 120 in-flight)
+2026/12/07 12:42:41 [TELEMETRY WARNING] Ingress P95 inspect failed: Get "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/query?query=histogram_quantile%280.95%2C+sum%28rate%28http_request_duration_seconds_bucket%7Bnamespace%3D%22benchmark-env%22%7D%5B30s%5D%29%29+by+%28le%29%29+%2A+1000": context deadline exceeded
+2026/12/07 12:42:41 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 9 clients, WaitTime: 21901.7ms)
+2026/12/07 12:42:41 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (319.009661ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:44 http: proxy error: context canceled
+2026/12/07 12:42:44 http: proxy error: context canceled
+2026/12/07 12:42:45 [TELEMETRY WARNING] Ingress P95 inspect failed: Get "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090/api/v1/query?query=histogram_quantile%280.95%2C+sum%28rate%28http_request_duration_seconds_bucket%7Bnamespace%3D%22benchmark-env%22%7D%5B30s%5D%29%29+by+%28le%29%29+%2A+1000": context deadline exceeded
+2026/12/07 12:42:45 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (319.009661ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:46 http: proxy error: context canceled
+2026/12/07 12:42:47 [TIER 1 DETECTED] Worker bottleneck (Backlog: 236, Growth: 64.0 msg/s)
+2026/12/07 12:42:47 [TIER 1 ACTION] app-worker scaled: 10 -> 8 pods
+2026/12/07 12:42:47 [TIER 2 DETECTED] PgBouncer pool exhaustion (Waiting: 0 clients, WaitTime: 3517.5ms)
+2026/12/07 12:42:47 [TIER 2 ACTION] PgBouncer tuned on-the-fly -> default_pool_size = 150 (applied in-memory)
+2026/12/07 12:42:47 [TIER 2 ACTION] Dynamic scale-up: default_pool_size = 150 / 900 (Postgres CPU: 0.3%)
+2026/12/07 12:42:47 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:47 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (940.42596ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:49 [TIER 1 DETECTED] Worker bottleneck (Backlog: 516, Growth: 159.7 msg/s)
+2026/12/07 12:42:49 [ERROR] Failed to scale app-worker to 10: Operation cannot be fulfilled on deployments.apps "app-worker": the object has been modified; please apply your changes to the latest version and try again
+2026/12/07 12:42:49 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 3.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:49 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.440466825s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:50 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1305, Growth: 357.6 msg/s)
+2026/12/07 12:42:51 [TIER 1 ACTION] app-worker scaled: 8 -> 10 pods
+2026/12/07 12:42:51 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 3.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:42:51 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.465115962s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:55 [TIER 1 DETECTED] Worker bottleneck (Backlog: 2423, Growth: 594.1 msg/s)
+2026/12/07 12:42:55 [ERROR] Failed to scale app-worker to 10: client rate limiter Wait returned an error: context deadline exceeded
+2026/12/07 12:42:55 [TIER 1 DETECTED] app-backend bottleneck (p95: 260.615284ms, CPU: 135m)
+2026/12/07 12:42:55 [ERROR] Failed to get deployment app-backend: client rate limiter Wait returned an error: context deadline exceeded
+2026/12/07 12:42:55 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.47734421s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:42:59 [TIER 1 DETECTED] Worker bottleneck (Backlog: 3241, Growth: 192.6 msg/s)
+2026/12/07 12:42:59 [TIER 1 DETECTED] app-backend bottleneck (p95: 279.296621ms, CPU: 117m)
+2026/12/07 12:42:59 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 3.6%, Locks: 7, IO Stall: 0.00s)
+2026/12/07 12:42:59 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.292594524s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:01 [TIER 1 DETECTED] Worker bottleneck (Backlog: 4755, Growth: 434.7 msg/s)
+2026/12/07 12:43:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/07 12:43:01 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.300867499s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:01 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5574, Growth: 455.9 msg/s)
+2026/12/07 12:43:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/07 12:43:01 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.298463115s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:03 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5705, Growth: 308.7 msg/s)
+2026/12/07 12:43:03 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/07 12:43:03 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.300389606s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:06 [TIER 1 DETECTED] Worker bottleneck (Backlog: 6762, Growth: 518.6 msg/s)
+2026/12/07 12:43:06 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/07 12:43:06 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (1.29754463s) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:09 [TIER 1 DETECTED] Worker bottleneck (Backlog: 8195, Growth: 532.7 msg/s)
+2026/12/07 12:43:09 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.4%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:09 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (684.994641ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:11 [TIER 1 DETECTED] Worker bottleneck (Backlog: 9860, Growth: 629.4 msg/s)
+2026/12/07 12:43:11 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.4%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:11 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (492.214374ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:13 [TIER 1 DETECTED] Worker bottleneck (Backlog: 11619, Growth: 754.1 msg/s)
+2026/12/07 12:43:13 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.4%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:13 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (466.792002ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:16 [TIER 1 DETECTED] Worker bottleneck (Backlog: 12652, Growth: 566.7 msg/s)
+2026/12/07 12:43:16 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:16 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (463.650081ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:17 [TIER 1 DETECTED] Worker bottleneck (Backlog: 14483, Growth: 635.3 msg/s)
+2026/12/07 12:43:17 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:17 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (327.65189ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:17 [TIER 1 DETECTED] Worker bottleneck (Backlog: 14882, Growth: 259.4 msg/s)
+2026/12/07 12:43:18 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:18 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (326.760953ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:19 [TIER 1 DETECTED] Worker bottleneck (Backlog: 14348, Growth: 0.0 msg/s)
+2026/12/07 12:43:20 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:20 [TIER 4 DETECTED] LAST LINE OF DEFENSE: Ingress RTT (324.759924ms) > SLO (300ms) & capacities saturated. Engaging Protective Load Shedding!
+2026/12/07 12:43:21 [TIER 1 DETECTED] Worker bottleneck (Backlog: 13894, Growth: 0.0 msg/s)
+2026/12/07 12:43:22 [TIER 1 ACTION] app-backend scaled: 8 -> 2 pods
+2026/12/07 12:43:22 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:24 [TIER 1 DETECTED] Worker bottleneck (Backlog: 13778, Growth: 0.0 msg/s)
+2026/12/07 12:43:24 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:26 [TIER 1 DETECTED] Worker bottleneck (Backlog: 13404, Growth: 0.0 msg/s)
+2026/12/07 12:43:26 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:27 [TIER 1 DETECTED] Worker bottleneck (Backlog: 12970, Growth: 0.0 msg/s)
+2026/12/07 12:43:27 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:27 [TIER 4 RELIEF] Ingress RTT (275.922928ms) recovered below SLO (300ms). Disengaging Load Shedding.
+2026/12/07 12:43:27 [TIER 4 DISENGAGED] Admission control DEACTIVATED
+2026/12/07 12:43:30 [TIER 1 DETECTED] Worker bottleneck (Backlog: 12496, Growth: 0.0 msg/s)
+2026/12/07 12:43:30 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 14.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:31 [TIER 1 DETECTED] Worker bottleneck (Backlog: 11959, Growth: 0.0 msg/s)
+2026/12/07 12:43:31 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 14.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:33 [TIER 1 DETECTED] Worker bottleneck (Backlog: 11446, Growth: 0.0 msg/s)
+2026/12/07 12:43:33 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:36 [TIER 1 DETECTED] Worker bottleneck (Backlog: 10913, Growth: 0.0 msg/s)
+2026/12/07 12:43:36 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:38 [TIER 1 DETECTED] Worker bottleneck (Backlog: 10419, Growth: 0.0 msg/s)
+2026/12/07 12:43:38 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:39 [TIER 1 DETECTED] Worker bottleneck (Backlog: 9845, Growth: 0.0 msg/s)
+2026/12/07 12:43:40 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:41 [TIER 1 DETECTED] Worker bottleneck (Backlog: 9271, Growth: 0.0 msg/s)
+2026/12/07 12:43:42 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:43 [TIER 1 DETECTED] Worker bottleneck (Backlog: 8757, Growth: 0.0 msg/s)
+2026/12/07 12:43:44 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:45 [TIER 1 DETECTED] Worker bottleneck (Backlog: 8183, Growth: 0.0 msg/s)
+2026/12/07 12:43:45 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:47 [TIER 1 DETECTED] Worker bottleneck (Backlog: 7688, Growth: 0.0 msg/s)
+2026/12/07 12:43:47 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:49 [TIER 1 DETECTED] Worker bottleneck (Backlog: 7112, Growth: 0.0 msg/s)
+2026/12/07 12:43:50 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:51 [TIER 1 DETECTED] Worker bottleneck (Backlog: 6432, Growth: 0.0 msg/s)
+2026/12/07 12:43:51 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:53 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5792, Growth: 0.0 msg/s)
+2026/12/07 12:43:53 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:55 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5172, Growth: 0.0 msg/s)
+2026/12/07 12:43:56 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:43:58 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:00 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 19.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 19.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:03 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:05 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:07 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 11.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/07 12:44:09 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 19.1%, Locks: 9, IO Stall: 0.00s)

@@ -1,0 +1,70 @@
+# captured_utc=2026-12-08T14:21:56Z
+## loadgen machine
+Linux KAMBINK 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.10.12
+8
+               total        used        free      shared  buff/cache   available
+Mem:            7795        2022        3688           5        2085        5596
+Swap:           4126           0        4126
+aiohttp 3.12.15
+## kubernetes
+Client Version: v1.37.1
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+NAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION           CONTAINER-RUNTIME
+mylab99-control-plane   Ready    control-plane   34d   v1.37.0   172.18.0.5    <none>        Debian GNU/Linux 13 (trixie)   6.1.0-54-amd64 (amd64)   containerd://2.3.4
+mylab99-worker          Ready    <none>          34d   v1.37.0   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.1.0-54-amd64 (amd64)   containerd://2.3.4
+mylab99-worker2         Ready    <none>          34d   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.1.0-54-amd64 (amd64)   containerd://2.3.4
+mylab99-worker3         Ready    <none>          34d   v1.37.0   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.1.0-54-amd64 (amd64)   containerd://2.3.4
+Name:               mylab99-control-plane
+  cpu:                4
+  memory:             16356948Ki
+  cpu:                4
+  memory:             16356948Ki
+  Kernel Version:             6.1.0-54-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Container Runtime Version:  containerd://2.3.4
+Name:               mylab99-worker
+  cpu:                4
+  memory:             16356948Ki
+  cpu:                4
+  memory:             16356948Ki
+  Kernel Version:             6.1.0-54-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Container Runtime Version:  containerd://2.3.4
+Name:               mylab99-worker2
+  cpu:                4
+  memory:             16356948Ki
+  cpu:                4
+  memory:             16356948Ki
+  Kernel Version:             6.1.0-54-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Container Runtime Version:  containerd://2.3.4
+Name:               mylab99-worker3
+  cpu:                4
+  memory:             16356948Ki
+  cpu:                4
+  memory:             16356948Ki
+  Kernel Version:             6.1.0-54-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Container Runtime Version:  containerd://2.3.4
+## images
+app-backend-8587756874-5t6mj	docker.io/library/app-backend:latest@docker.io/library/import-2026-11-05@sha256:df2ece4899a8d29447770990e2c456cb66ef9561749fbc37fd4264fcdff2db63 
+app-backend-8587756874-zdxqt	docker.io/library/app-backend:latest@docker.io/library/import-2026-11-05@sha256:df2ece4899a8d29447770990e2c456cb66ef9561749fbc37fd4264fcdff2db63 
+app-frontend-5b99cb6f78-c59mt	docker.io/library/app-frontend:latest@docker.io/library/import-2026-12-06@sha256:8126b58bd63dd9a20757dace13625914fb1c75298584396ee42e8b099ae54d2f 
+app-frontend-5b99cb6f78-v6qlj	docker.io/library/app-frontend:latest@docker.io/library/import-2026-12-06@sha256:8126b58bd63dd9a20757dace13625914fb1c75298584396ee42e8b099ae54d2f 
+app-worker-6d8496946f-npdlw	docker.io/library/app-worker:latest@docker.io/library/import-2026-11-04@sha256:b8b6c92ccb8edd382f95da13a0366a858c659b2cb7acc22fd74b84fe06f786c4 
+app-worker-6d8496946f-tghzv	docker.io/library/app-worker:latest@docker.io/library/import-2026-11-04@sha256:b8b6c92ccb8edd382f95da13a0366a858c659b2cb7acc22fd74b84fe06f786c4 
+holistic-orchestrator-6f48c9f8dd-2llvq	docker.io/library/holistic-orchestrator:latest@docker.io/library/import-2026-12-06@sha256:de0af8359e57d372c56fc9b2877248fa7f7eb2f8e2d81c4b25557ff2a8bb5629 
+keycloak-6c868577d8-b869m	quay.io/keycloak/keycloak:24.0.5@docker.io/library/import-2026-11-04@sha256:e00204149fa8589cf0afced8d6ba20f574b15444868710c74e97b6867b4029d4 
+pgbouncer-58d6d99b6d-785ph	docker.io/edoburu/pgbouncer:latest@docker.io/library/import-2026-11-04@sha256:0ff3f3184a820b0be7d3a896e8e3af045e774169ef4860ce4baa8dd19c1d9746 docker.io/prometheuscommunity/pgbouncer-exporter:latest@docker.io/library/import-2026-11-04@sha256:29235a36b07ed70535ea809faec77200315e5e62af79661d6eefe0935a92925f 
+postgres-0	docker.io/library/postgres:15-alpine@docker.io/library/postgres@sha256:54e0dd8e8cddcdbb9156c2486eed5a43eccb7214d7c6828097d41ce049fb3984 docker.io/prometheuscommunity/postgres-exporter:latest@docker.io/prometheuscommunity/postgres-exporter@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e 
+redis-56474d85c-fc8zz	docker.io/library/redis:7-alpine@docker.io/library/import-2026-11-04@sha256:0ce4a6348890d9c6221f9a7c99eeb62f194d10a901181e06b4643560ee7754b5 docker.io/oliver006/redis_exporter:latest@docker.io/library/import-2026-11-04@sha256:7f68066f6afc8e4a3638ebb4f5e7abf5183e7ab1bd37f6302b8fc28d9e02b125 
+## metrics-server
+NAME                    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+mylab99-control-plane   191m         4%       1885Mi          11%         
+mylab99-worker          125m         3%       1292Mi          8%          
+mylab99-worker2         146m         3%       4304Mi          26%         
+mylab99-worker3         201m         5%       2778Mi          17%         
+## orchestrator env
+[{"name":"PROMETHEUS_URL","value":"http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090"},{"name":"TARGET_BACKEND_URL","value":"http://app-backend.benchmark-env.svc.cluster.local:8080"},{"name":"REDIS_ADDR","value":"redis.benchmark-env.svc.cluster.local:6379"},{"name":"PGBOUNCER_ADMIN_DSN","value":"postgres://postgres:postgres@pgbouncer.benchmark-env.svc.cluster.local:6432/pgbouncer?sslmode=disable"},{"name":"K8S_NAMESPACE","value":"benchmark-env"},{"name":"TARGET_P99_RTT_MS","value":"300"},{"name":"POLL_INTERVAL_SEC","value":"2"},{"name":"MAX_EMERGENCY_QUEUE","value":"35"},{"name":"SCALE_DOWN_COOLDOWN_SEC","value":"60"},{"name":"TUNING_COOLDOWN_SEC","value":"10"},{"name":"VERTICAL_SCALE_COOLDOWN_SEC","value":"120"},{"name":"ORCH_MODE","value":"passthrough"},{"name":"ENABLE_TIER1","value":"true"},{"name":"ENABLE_TIER2","value":"false"},{"name":"ENABLE_TIER3","value":"true"},{"name":"ENABLE_TIER4","value":"true"},{"name":"TIER3_MODE","value":"restart"},{"name":"SLO_LATENCY_MS","value":"1000"},{"name":"ADMISSION_TARGET_LATENCY_MS","value":"500"},{"name":"ADMISSION_MIN_LIMIT","value":"20"},{"name":"POOL_HEADROOM","value":"0.2"},{"name":"ENGAGE_CYCLES","value":"2"},{"name":"RELEASE_CYCLES","value":"3"},{"name":"RELEASE_RATIO","value":"0.7"},{"name":"ACTUATION_GRACE_SEC","value":"20"},{"name":"PGBOUNCER_DATABASE","value":"app_db"},{"name":"PGBOUNCER_MAX_POOL_SIZE","value":"900"},{"name":"CONFIG_ID","value":"B0-static"}]

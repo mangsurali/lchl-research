@@ -1,0 +1,21 @@
+Comparison,Metric,P1-orch-tiered_mean,Other_mean,Delta_%,MWU_p,Cliffs_Delta
+P1-orch-tiered vs A1-no-tier2,goodput_total,27470.0,41346.2,-33.6,0.5476,-0.28
+P1-orch-tiered vs A1-no-tier2,total_success,34499.8,44159.8,-21.9,0.5296,-0.28
+P1-orch-tiered vs A1-no-tier2,errors_5xx,12252.0,4701.8,160.6,0.1812,0.52
+P1-orch-tiered vs A1-no-tier2,p50_2xx_ms,112.61,84.53,33.2,0.5476,0.28
+P1-orch-tiered vs A1-no-tier2,p95_2xx_ms,3071.22,1978.14,55.3,0.6905,0.2
+P1-orch-tiered vs A2-no-tier3,goodput_total,27470.0,44310.0,-38.0,0.1508,-0.6
+P1-orch-tiered vs A2-no-tier3,total_success,34499.8,47864.6,-27.9,0.2087,-0.52
+P1-orch-tiered vs A2-no-tier3,errors_5xx,12252.0,2134.8,473.9,0.1188,0.6
+P1-orch-tiered vs A2-no-tier3,p50_2xx_ms,112.61,164.5,-31.5,0.6905,-0.2
+P1-orch-tiered vs A2-no-tier3,p95_2xx_ms,3071.22,1948.47,57.6,0.3095,0.44
+P1-orch-tiered vs A3-no-tier4,goodput_total,27470.0,29145.6,-5.7,1.0,-0.04
+P1-orch-tiered vs A3-no-tier4,total_success,34499.8,38131.8,-9.5,0.8413,-0.12
+P1-orch-tiered vs A3-no-tier4,errors_5xx,12252.0,8157.6,50.2,0.5258,0.28
+P1-orch-tiered vs A3-no-tier4,p50_2xx_ms,112.61,168.57,-33.2,0.3095,-0.44
+P1-orch-tiered vs A3-no-tier4,p95_2xx_ms,3071.22,3466.0,-11.4,0.6905,-0.2
+P1-orch-tiered vs A4-tier4-only,goodput_total,27470.0,38632.6,-28.9,0.2222,-0.52
+P1-orch-tiered vs A4-tier4-only,total_success,34499.8,44611.6,-22.7,0.1508,-0.6
+P1-orch-tiered vs A4-tier4-only,errors_5xx,12252.0,6423.8,90.7,0.3976,0.36
+P1-orch-tiered vs A4-tier4-only,p50_2xx_ms,112.61,80.44,40.0,0.4206,0.36
+P1-orch-tiered vs A4-tier4-only,p95_2xx_ms,3071.22,2341.23,31.2,0.4206,0.36

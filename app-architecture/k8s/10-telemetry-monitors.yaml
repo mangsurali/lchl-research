@@ -1,0 +1,100 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: postgres-exporter
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: exporter
+      interval: 10s
+      scrapeTimeout: 10s
+  selector:
+    matchLabels:
+      app: postgres
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: pgbouncer-exporter
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 10s
+      scrapeTimeout: 10s
+  selector:
+    matchLabels:
+      app: pgbouncer
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: redis-exporter
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 10s
+      scrapeTimeout: 10s
+  selector:
+    matchLabels:
+      app: redis
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: app-backend-monitor
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 10s
+      scrapeTimeout: 10s
+  selector:
+    matchLabels:
+      app: app-backend
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: app-worker-monitor
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+      interval: 10s
+      scrapeTimeout: 10s
+  selector:
+    matchLabels:
+      app: app-worker
+---
+# Scrape the orchestrator's own metrics (admission limit, layer pressure,
+# actions, proxy latency) so decisions can be aligned with workload data.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: holistic-orchestrator-monitor
+  namespace: benchmark-env
+  labels:
+    release: monitoring
+spec:
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+      interval: 5s
+      scrapeTimeout: 5s
+  selector:
+    matchLabels:
+      app: holistic-orchestrator

@@ -1,0 +1,16 @@
+scenario,phase_name,phase_short,p50_mean,p95_mean,p99_mean,cpu_be_mc_mean,pg_lock_max_mean,redis_backlog_max_mean
+async-order,Warmup Baseline,Warmup,43.29,52.49,59.18,1.0,0.0,274124.0
+async-order,Instant Step Spike,StepSpike,50.25,82.74,91.24,11.58,0.4,275556.0
+async-order,Step-Down Oscillation,Oscillation,106.15,182.35,208.97,85.35,0.8,288132.0
+async-order,Secondary Super-Spike,SuperSpike,267.27,647.97,939.47,157.31,0.8,307938.0
+async-order,Cooldown Recovery,Cooldown,31.84,44.22,46.86,204.09,0.4,311723.0
+acid-order,Warmup Baseline,Warmup,170.76,266.08,277.91,0.82,0.0,102887.0
+acid-order,Instant Step Spike,StepSpike,469.05,846.59,882.16,34.28,43.5,102887.0
+acid-order,Step-Down Oscillation,Oscillation,1446.99,2406.25,2643.03,127.93,49.0,102887.0
+acid-order,Secondary Super-Spike,SuperSpike,2115.49,3012.65,3513.45,136.35,49.0,102887.0
+acid-order,Cooldown Recovery,Cooldown,0.0,0.0,0.0,0.0,0.0,0.0
+sync-order,Warmup Baseline,Warmup,37.06,47.57,59.61,0.81,0.0,102887.0
+sync-order,Instant Step Spike,StepSpike,61.99,96.9,105.91,13.24,0.0,102887.0
+sync-order,Step-Down Oscillation,Oscillation,143.96,195.99,207.75,79.87,0.0,102887.0
+sync-order,Secondary Super-Spike,SuperSpike,200.61,288.56,316.82,211.61,0.0,102887.0
+sync-order,Cooldown Recovery,Cooldown,27.9,39.12,45.3,312.74,0.0,102887.0

@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: benchmark-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./k8s/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: benchmark-pgbouncer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 25
+      AUTH_TYPE: plain
+    ports:
+      - "6432:6432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: benchmark-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: benchmark-keycloak
+    command: ["start-dev", "--import-realm"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak_db
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+    volumes:
+      - ./k8s/keycloak/benchmark-realm.json:/opt/keycloak/data/import/benchmark-realm.json:ro
+    ports:
+      - "8081:8080"
+
+  app-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: benchmark-backend
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      DATABASE_URL: "postgres://postgres:postgres@pgbouncer:6432/app_db?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+      KEYCLOAK_JWKS_URL: "http://keycloak:8080/realms/benchmark-realm/protocol/openid-connect/certs"
+      ALLOW_DEV_TOKEN: "true"
+      MAX_DB_CONNS: "25"
+      MIN_DB_CONNS: "5"
+    ports:
+      - "8080:8080"
+
+  app-worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: benchmark-worker
+    depends_on:
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    environment:
+      METRICS_PORT: "9090"
+      DATABASE_URL: "postgres://postgres:postgres@pgbouncer:6432/app_db?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+      STREAM_NAME: "stream:orders:process"
+      GROUP_NAME: "benchmark_group"
+      BATCH_SIZE: "20"
+      BLOCK_TIMEOUT_MS: "2000"
+    ports:
+      - "9090:9090"
+
+  app-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: benchmark-frontend
+    depends_on:
+      - app-backend
+    environment:
+      PORT: "3000"
+      BACKEND_API_URL: "http://app-backend:8080"
+      NEXT_PUBLIC_DEFAULT_TARGET_HOST: "http://localhost:8080"
+      KEYCLOAK_ISSUER: "http://keycloak:8080/realms/benchmark-realm"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "benchmark-nextauth-super-secret-key-32chars"
+      # Scenario Parameters (.env sync)
+      SCENARIO_TARGET_ENDPOINT: "/api/v1/orders/sync"
+      SCENARIO_HOT_SKU_ID: "1"
+      SCENARIO_ORDER_QUANTITY: "1"
+      SCENARIO_WARMUP_DURATION_SEC: "5"
+      SCENARIO_WARMUP_RPS: "5"
+      SCENARIO_STEP_SPIKE_DURATION_SEC: "10"
+      SCENARIO_STEP_SPIKE_RPS: "45"
+      SCENARIO_OSCILLATION_DURATION_SEC: "12"
+      SCENARIO_OSCILLATION_BASE_RPS: "20"
+      SCENARIO_OSCILLATION_AMPLITUDE_RPS: "10"
+      SCENARIO_SUPER_SPIKE_DURATION_SEC: "8"
+      SCENARIO_SUPER_SPIKE_RPS: "70"
+      SCENARIO_COOLDOWN_DURATION_SEC: "5"
+      SCENARIO_COOLDOWN_RPS: "5"
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

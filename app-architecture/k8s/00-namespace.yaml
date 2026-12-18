@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: benchmark-env
+  annotations:
+    linkerd.io/inject: enabled
+  labels:
+    linkerd.io/inject: enabled
+    environment: benchmark

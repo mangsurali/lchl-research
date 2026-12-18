@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-worker
+  namespace: benchmark-env
+  labels:
+    app: app-worker
+spec:
+  ports:
+    - port: 9090
+      targetPort: 9090
+      name: metrics
+  selector:
+    app: app-worker
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-worker
+  namespace: benchmark-env
+  labels:
+    app: app-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-worker
+  template:
+    metadata:
+      labels:
+        app: app-worker
+      annotations:
+        linkerd.io/inject: enabled
+    spec:
+      containers:
+        - name: app-worker
+          image: app-worker:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: METRICS_PORT
+              value: "9090"
+            - name: DATABASE_URL
+              value: "postgres://postgres:postgres@pgbouncer:6432/app_db?sslmode=disable"
+            - name: REDIS_ADDR
+              value: "redis:6379"
+            - name: STREAM_NAME
+              value: "stream:orders:process"
+            - name: GROUP_NAME
+              value: "benchmark_group"
+            - name: BATCH_SIZE
+              value: "20"
+            - name: BLOCK_TIMEOUT_MS
+              value: "2000"
+          ports:
+            - containerPort: 9090
+              name: metrics
+          resources:
+            requests:
+              cpu: 150m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9090
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -1,0 +1,24 @@
+config,short_q,calls_mean,total_exec_ms_mean,mean_exec_ms,max_exec_ms
+A1-no-tier2,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",37694.0,8106.014999999999,0.2175,22.62
+A1-no-tier2,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",37694.5,2291.7577499999998,0.06125,34.823
+A1-no-tier2,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",40757.333333333336,1812.600333333333,0.045000000000000005,13.879
+A1-no-tier2,"SELECT 1 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalo...",28504.0,1354.109,0.048,9.17
+A1-no-tier2,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3702.5,1420873.79425,378.57050000000004,14567.057
+A2-no-tier3,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",43212.4,8933.221399999999,0.2096,24.194
+A2-no-tier3,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",43212.6,2460.6588,0.058199999999999995,15.911
+A2-no-tier3,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",44444.75,1908.5294999999999,0.044,12.607
+A2-no-tier3,"SELECT 1 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalo...",38283.0,1753.949,0.046,6.915
+A2-no-tier3,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3861.2,1575795.0892,405.442,14326.806
+A3-no-tier4,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",41737.6,8786.7894,0.211,42.077
+A3-no-tier4,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",41737.6,2394.2106,0.057600000000000005,11.587
+A3-no-tier4,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",41737.6,1828.9814,0.0438,12.149
+A3-no-tier4,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3810.8,1491883.9456,390.2382,14570.964
+A4-tier4-only,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",39357.75,8161.3655,0.20850000000000002,15.402
+A4-tier4-only,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",39358.5,2230.07425,0.05675,12.169
+A4-tier4-only,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",44701.0,1950.9759999999999,0.0435,6.061
+A4-tier4-only,"SELECT 1 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalo...",34014.5,1611.2334999999998,0.0475,14.894
+A4-tier4-only,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3784.5,157782.0215,41.66875,6374.205
+P1-orch-tiered,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",31513.0,6915.64975,0.21925,31.144
+P1-orch-tiered,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",31513.0,2115.53,0.06775,102.647
+P1-orch-tiered,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",31513.0,1438.3385,0.0455,16.354
+P1-orch-tiered,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3369.0,1188440.0625,352.14099999999996,15027.945

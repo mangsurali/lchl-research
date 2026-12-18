@@ -1,0 +1,7 @@
+started_utc=2026-12-08T13:45:58Z
+experiment_id=A1-no-tier2-multi-phase-surge-20261208T134558Z-r5
+profile=multi-phase-surge
+target_url=http://bench.10.160.4.43.sslip.io/api/v1/orders/async
+target_method=POST
+loadgen_exit_code=3
+WARNING: load generator fell behind schedule; mark this run invalid.

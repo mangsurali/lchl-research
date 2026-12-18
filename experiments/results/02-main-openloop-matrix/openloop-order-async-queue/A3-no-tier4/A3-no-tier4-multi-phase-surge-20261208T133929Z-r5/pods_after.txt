@@ -1,0 +1,12 @@
+NAME                                    READY   STATUS    RESTARTS   AGE     IP             NODE              NOMINATED NODE   READINESS GATES
+app-backend-6779dcc498-2ndfk            2/2     Running   0          5m51s   10.244.1.41    mylab99-worker2   <none>           <none>
+app-backend-6779dcc498-nqb2g            2/2     Running   0          6m3s    10.244.2.117   mylab99-worker3   <none>           <none>
+app-frontend-5b99cb6f78-c59mt           2/2     Running   0          2d9h    10.244.2.208   mylab99-worker3   <none>           <none>
+app-frontend-5b99cb6f78-v6qlj           2/2     Running   0          2d9h    10.244.1.80    mylab99-worker2   <none>           <none>
+app-worker-77c6cfcbd9-9dv45             2/2     Running   0          4m13s   10.244.1.44    mylab99-worker2   <none>           <none>
+app-worker-77c6cfcbd9-q7hp5             2/2     Running   0          6m3s    10.244.3.99    mylab99-worker    <none>           <none>
+holistic-orchestrator-f66b66474-r5bdv   2/2     Running   0          5m40s   10.244.2.119   mylab99-worker3   <none>           <none>
+keycloak-6c868577d8-b869m               2/2     Running   0          33d     10.244.1.15    mylab99-worker2   <none>           <none>
+pgbouncer-89ff848dd-wdks7               3/3     Running   0          6m3s    10.244.3.100   mylab99-worker    <none>           <none>
+postgres-0                              3/3     Running   0          71m     10.244.1.26    mylab99-worker2   <none>           <none>
+redis-56474d85c-fc8zz                   3/3     Running   0          33d     10.244.3.10    mylab99-worker    <none>           <none>

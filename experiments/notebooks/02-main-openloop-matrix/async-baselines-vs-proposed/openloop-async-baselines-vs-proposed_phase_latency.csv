@@ -1,0 +1,21 @@
+config,phase_name,phase_short,p95_2xx_mean,goodput_pct_mean,errors_5xx_mean,rejected_429_mean
+B0-static,Warmup Baseline,Warmup,59.4,84.0,0.0,0.0
+B0-static,Instant Step Spike,StepSpike,42.1,100.0,0.0,0.0
+B0-static,Step-Down Oscillation,Oscillation,71.3,100.0,0.0,0.0
+B0-static,Secondary Super-Spike,SuperSpike,1626.6,52.67,3992.0,0.0
+B0-static,Cooldown Recovery,Cooldown,757.0,71.95,24.0,0.0
+B1-hpa-cpu,Warmup Baseline,Warmup,38.3,84.0,0.0,0.0
+B1-hpa-cpu,Instant Step Spike,StepSpike,34.7,100.0,0.0,0.0
+B1-hpa-cpu,Step-Down Oscillation,Oscillation,56.7,100.0,0.0,0.0
+B1-hpa-cpu,Secondary Super-Spike,SuperSpike,2015.8,50.13,3574.0,0.0
+B1-hpa-cpu,Cooldown Recovery,Cooldown,331.9,86.67,0.0,0.0
+P0-orch-legacy,Warmup Baseline,Warmup,31.2,84.0,0.0,0.0
+P0-orch-legacy,Instant Step Spike,StepSpike,33.7,100.0,0.0,0.0
+P0-orch-legacy,Step-Down Oscillation,Oscillation,293.8,94.51,0.0,198.0
+P0-orch-legacy,Secondary Super-Spike,SuperSpike,1779.4,53.5,1098.0,7315.0
+P0-orch-legacy,Cooldown Recovery,Cooldown,860.8,75.07,1.0,0.0
+P1-orch-tiered,Warmup Baseline,Warmup,42.8,84.0,0.0,0.0
+P1-orch-tiered,Instant Step Spike,StepSpike,27.9,99.98,0.0,0.0
+P1-orch-tiered,Step-Down Oscillation,Oscillation,197.0,95.2,0.0,0.0
+P1-orch-tiered,Secondary Super-Spike,SuperSpike,2305.4,27.99,12182.0,132.0
+P1-orch-tiered,Cooldown Recovery,Cooldown,804.0,61.31,70.0,0.0

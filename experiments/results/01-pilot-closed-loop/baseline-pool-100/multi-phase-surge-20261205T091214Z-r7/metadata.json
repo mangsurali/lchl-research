@@ -1,0 +1,68 @@
+{
+  "experiment_id": "multi-phase-surge-20261205T091214Z-r7",
+  "profile": "multi-phase-surge",
+  "target_url": "http://bench.10.160.4.43.sslip.io/api/v1/orders/async",
+  "target_method": "POST",
+  "host_ip": "10.160.4.43",
+  "measurement_start_epoch": 1796461934,
+  "measurement_end_epoch": 1796462061,
+  "sample_interval_seconds": 1.0,
+  "replicate": 7,
+  "phases": {
+    "warmup": {
+      "sec": 5.0,
+      "rps": 25.0
+    },
+    "step_spike": {
+      "sec": 20.0,
+      "rps": 100.0
+    },
+    "oscillation": {
+      "sec": 48.0,
+      "base_rps": 300.0,
+      "amp_rps": 100.0,
+      "period_sec": 4.0
+    },
+    "super_spike": {
+      "sec": 40.0,
+      "rps": 1000.0
+    },
+    "cooldown": {
+      "sec": 5.0,
+      "rps": 25.0
+    }
+  },
+  "application": {
+    "target_service": "app-backend",
+    "architecture": "microservices",
+    "namespace": "benchmark-env",
+    "monitored_services": [
+      "app-backend",
+      "app-worker",
+      "app-frontend",
+      "pgbouncer",
+      "redis",
+      "keycloak",
+      "postgres"
+    ],
+    "target_replicas": 2,
+    "cpu_request": "100m",
+    "cpu_limit": "500m",
+    "memory_request": "128Mi",
+    "memory_limit": "256Mi"
+  },
+  "workload_summary": {
+    "total_sent": 26391,
+    "total_success": 25225,
+    "total_conflicts": 0,
+    "total_failed": 1166,
+    "mean_latency_ms": 147.25,
+    "p50_latency_ms": 86.93,
+    "p95_latency_ms": 298.35,
+    "p99_latency_ms": 2336.7
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  }
+}

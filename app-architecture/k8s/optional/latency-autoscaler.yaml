@@ -1,0 +1,112 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: latency-autoscaler-sa
+  namespace: benchmark-env
+  labels:
+    app: latency-autoscaler
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: latency-autoscaler-role
+  namespace: benchmark-env
+  labels:
+    app: latency-autoscaler
+rules:
+  # Permissions to inspect and scale deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  # Permissions to list and inspect pods for direct metric scraping
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: latency-autoscaler-rb
+  namespace: benchmark-env
+  labels:
+    app: latency-autoscaler
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: latency-autoscaler-role
+subjects:
+  - kind: ServiceAccount
+    name: latency-autoscaler-sa
+    namespace: benchmark-env
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: latency-autoscaler
+  namespace: benchmark-env
+  labels:
+    app: latency-autoscaler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: latency-autoscaler
+  template:
+    metadata:
+      labels:
+        app: latency-autoscaler
+    spec:
+      serviceAccountName: latency-autoscaler-sa
+      containers:
+        - name: latency-autoscaler
+          image: latency-autoscaler:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TARGET_DEPLOYMENT
+              value: "app-backend"
+            - name: TARGET_NAMESPACE
+              value: "benchmark-env"
+            - name: BASE_THRESHOLD_MS
+              value: "1000"
+            - name: STEP_SIZE_MS
+              value: "200"
+            - name: MIN_REPLICAS
+              value: "2"
+            - name: MAX_REPLICAS
+              value: "8"
+            - name: POLL_INTERVAL_SEC
+              value: "5"
+            - name: SCALE_DOWN_COOLDOWN_SEC
+              value: "60"
+            - name: METRIC_SOURCE
+              value: "direct" # Set to "prometheus" if using in-cluster Prometheus
+            - name: PROMETHEUS_URL
+              value: "http://prometheus:9090"
+            - name: PROMETHEUS_QUERY
+              value: "sum(rate(http_request_duration_seconds_sum{app=\"app-backend\"}[1m])) / sum(rate(http_request_duration_seconds_count{app=\"app-backend\"}[1m])) * 1000"
+            - name: BACKEND_METRICS_PORT
+              value: "8080"
+            - name: PORT
+              value: "9095"
+          ports:
+            - containerPort: 9095
+              name: health
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9095
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9095
+            initialDelaySeconds: 5
+            periodSeconds: 10

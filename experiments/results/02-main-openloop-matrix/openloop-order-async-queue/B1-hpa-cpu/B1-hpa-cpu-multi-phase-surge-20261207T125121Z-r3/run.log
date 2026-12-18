@@ -1,0 +1,7 @@
+started_utc=2026-12-07T12:51:21Z
+experiment_id=B1-hpa-cpu-multi-phase-surge-20261207T125121Z-r3
+profile=multi-phase-surge
+target_url=http://bench.10.160.4.43.sslip.io/api/v1/orders/async
+target_method=POST
+loadgen_exit_code=3
+WARNING: load generator fell behind schedule; mark this run invalid.

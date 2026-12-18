@@ -1,0 +1,102 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-frontend
+  namespace: benchmark-env
+  labels:
+    app: app-frontend
+spec:
+  ports:
+    - port: 3000
+      targetPort: 3000
+      name: http
+  selector:
+    app: app-frontend
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-frontend
+  namespace: benchmark-env
+  labels:
+    app: app-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-frontend
+  template:
+    metadata:
+      labels:
+        app: app-frontend
+      annotations:
+        linkerd.io/inject: enabled
+    spec:
+      containers:
+        - name: app-frontend
+          image: app-frontend:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PORT
+              value: "3000"
+            - name: BACKEND_API_URL
+              value: "http://app-backend:8080"
+            - name: KEYCLOAK_ISSUER
+              value: "http://keycloak:8080/realms/benchmark-realm"
+            - name: NEXTAUTH_URL
+              value: "http://bench.HOST_IP.sslip.io"
+            - name: NEXT_PUBLIC_DEFAULT_TARGET_HOST
+              value: "http://bench.HOST_IP.sslip.io"
+            - name: NEXTAUTH_SECRET
+              value: "benchmark-nextauth-super-secret-key-32chars"
+            # Scenario Environment Configuration
+            - name: SCENARIO_TARGET_ENDPOINT
+              value: "/api/v1/orders/sync"
+            - name: SCENARIO_HOT_SKU_ID
+              value: "1"
+            - name: SCENARIO_ORDER_QUANTITY
+              value: "1"
+            - name: SCENARIO_WARMUP_DURATION_SEC
+              value: "5"
+            - name: SCENARIO_WARMUP_RPS
+              value: "5"
+            - name: SCENARIO_STEP_SPIKE_DURATION_SEC
+              value: "10"
+            - name: SCENARIO_STEP_SPIKE_RPS
+              value: "45"
+            - name: SCENARIO_OSCILLATION_DURATION_SEC
+              value: "12"
+            - name: SCENARIO_OSCILLATION_BASE_RPS
+              value: "20"
+            - name: SCENARIO_OSCILLATION_AMPLITUDE_RPS
+              value: "10"
+            - name: SCENARIO_SUPER_SPIKE_DURATION_SEC
+              value: "8"
+            - name: SCENARIO_SUPER_SPIKE_RPS
+              value: "70"
+            - name: SCENARIO_COOLDOWN_DURATION_SEC
+              value: "5"
+            - name: SCENARIO_COOLDOWN_RPS
+              value: "5"
+          ports:
+            - containerPort: 3000
+              name: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10

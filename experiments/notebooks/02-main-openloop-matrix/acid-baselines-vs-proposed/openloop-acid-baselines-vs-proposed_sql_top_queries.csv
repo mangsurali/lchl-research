@@ -1,0 +1,21 @@
+config,short_q,calls_mean,total_exec_ms_mean,mean_exec_ms,max_exec_ms
+B0-static,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",4565.0,1413.3542499999999,0.30825,15.545
+B0-static,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",4567.25,556.58825,0.12075,11.648
+B0-static,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",4563.25,298.7645,0.06475,13.335
+B0-static,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",4679.0,332.1195,0.07050000000000001,11.712
+B0-static,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",4574.75,1126301.705,242.57325,2094.198
+B1-hpa-cpu,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",4298.6,1339.9862,0.3122,13.258
+B1-hpa-cpu,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",4301.4,526.5248,0.1232,23.826
+B1-hpa-cpu,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",4296.8,276.503,0.0646,15.01
+B1-hpa-cpu,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",4420.4,304.9576,0.0694,7.752
+B1-hpa-cpu,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",4307.8,923615.9187999999,218.2014,2317.4
+P0-orch-legacy,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",4696.25,2669.0344999999998,0.569,24.141
+P0-orch-legacy,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",4696.75,2508.92475,0.53175,25.036
+P0-orch-legacy,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",4696.0,534.168,0.114,20.798
+P0-orch-legacy,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",4986.5,574.04175,0.11525,10.367
+P0-orch-legacy,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",4698.75,5924231.6219999995,1261.0895,6402.647
+P1-orch-tiered,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",8173.2,2519.3898,0.3118,16.906
+P1-orch-tiered,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",8174.0,935.393,0.1204,13.522
+P1-orch-tiered,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",8172.8,474.5658,0.0602,9.938
+P1-orch-tiered,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",8271.6,692.9766,0.0822,16.276
+P1-orch-tiered,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",8178.6,3166799.7751999996,378.86,5732.473

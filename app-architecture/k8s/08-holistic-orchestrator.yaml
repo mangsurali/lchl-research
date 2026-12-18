@@ -1,0 +1,170 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: holistic-orchestrator-sa
+  namespace: benchmark-env
+  labels:
+    app: holistic-orchestrator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: holistic-orchestrator-role
+  labels:
+    app: holistic-orchestrator
+rules:
+  # Permissions for Horizontal Scaling of Deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale", "replicasets"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  # Permissions for Vertical Scaling of StatefulSets
+  - apiGroups: ["apps"]
+    resources: ["statefulsets", "statefulsets/scale"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  # Permissions to inspect Pods, Services, Endpoints, and Nodes
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints", "nodes"]
+    verbs: ["get", "list", "watch"]
+  # Tier 3 in-place vertical scaling (pods/resize subresource, K8s >= 1.33;
+  # plain pod patch for the alpha feature gate on 1.27-1.32)
+  - apiGroups: [""]
+    resources: ["pods", "pods/resize"]
+    verbs: ["patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: holistic-orchestrator-binding
+  labels:
+    app: holistic-orchestrator
+subjects:
+  - kind: ServiceAccount
+    name: holistic-orchestrator-sa
+    namespace: benchmark-env
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: holistic-orchestrator-role
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: holistic-orchestrator
+  namespace: benchmark-env
+  labels:
+    app: holistic-orchestrator
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http-ingress
+    - port: 9090
+      targetPort: 9090
+      name: metrics
+  selector:
+    app: holistic-orchestrator
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: holistic-orchestrator
+  namespace: benchmark-env
+  labels:
+    app: holistic-orchestrator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: holistic-orchestrator
+  template:
+    metadata:
+      labels:
+        app: holistic-orchestrator
+    spec:
+      serviceAccountName: holistic-orchestrator-sa
+      containers:
+        - name: orchestrator
+          image: holistic-orchestrator:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http-ingress
+              containerPort: 8080
+            - name: metrics
+              containerPort: 9090
+          env:
+            - name: PROMETHEUS_URL
+              value: "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090"
+            - name: TARGET_BACKEND_URL
+              value: "http://app-backend.benchmark-env.svc.cluster.local:8080"
+            - name: REDIS_ADDR
+              value: "redis.benchmark-env.svc.cluster.local:6379"
+            - name: PGBOUNCER_ADMIN_DSN
+              value: "postgres://postgres:postgres@pgbouncer.benchmark-env.svc.cluster.local:6432/pgbouncer?sslmode=disable"
+            - name: K8S_NAMESPACE
+              value: "benchmark-env"
+            - name: TARGET_P99_RTT_MS
+              value: "300"
+            - name: POLL_INTERVAL_SEC
+              value: "2"
+            - name: MAX_EMERGENCY_QUEUE
+              value: "35"
+            - name: SCALE_DOWN_COOLDOWN_SEC
+              value: "60"
+            - name: TUNING_COOLDOWN_SEC
+              value: "10"
+            - name: VERTICAL_SCALE_COOLDOWN_SEC
+              value: "120"
+            # ---- Bottleneck-aware tiered escalation (see experiments/src/OPENLOOP_PROTOCOL.md) ----
+            # ORCH_MODE: tiered | parallel (legacy parallel tiers) | passthrough (baseline)
+            - name: ORCH_MODE
+              value: "tiered"
+            - name: ENABLE_TIER1
+              value: "true"
+            - name: ENABLE_TIER2
+              value: "true"
+            - name: ENABLE_TIER3
+              value: "true"
+            - name: ENABLE_TIER4
+              value: "true"
+            # TIER3_MODE: inplace (K8s >= 1.33) | restart (legacy, restarts Postgres) | disabled
+            - name: TIER3_MODE
+              value: "inplace"
+            - name: SLO_LATENCY_MS
+              value: "1000"
+            - name: ADMISSION_TARGET_LATENCY_MS
+              value: "500"
+            - name: ADMISSION_MIN_LIMIT
+              value: "20"
+            - name: POOL_HEADROOM
+              value: "0.2"
+            - name: ENGAGE_CYCLES
+              value: "2"
+            - name: RELEASE_CYCLES
+              value: "3"
+            - name: RELEASE_RATIO
+              value: "0.7"
+            - name: ACTUATION_GRACE_SEC
+              value: "20"
+            - name: PGBOUNCER_DATABASE
+              value: "app_db"
+            - name: PGBOUNCER_MAX_POOL_SIZE
+              value: "900"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10

@@ -1,0 +1,20 @@
+NAME                                     READY   STATUS    RESTARTS      AGE   IP             NODE              NOMINATED NODE   READINESS GATES
+app-backend-5c6b97fc54-7gkcz             2/2     Running   0             30m   10.244.1.166   mylab99-worker2   <none>           <none>
+app-backend-5c6b97fc54-vqkzz             2/2     Running   0             30m   10.244.2.135   mylab99-worker3   <none>           <none>
+app-frontend-5b99cb6f78-c59mt            2/2     Running   0             16h   10.244.2.208   mylab99-worker3   <none>           <none>
+app-frontend-5b99cb6f78-v6qlj            2/2     Running   0             16h   10.244.1.80    mylab99-worker2   <none>           <none>
+app-worker-66946c8877-7fgqn              2/2     Running   0             28m   10.244.1.169   mylab99-worker2   <none>           <none>
+app-worker-66946c8877-7rgq8              2/2     Running   0             30m   10.244.2.136   mylab99-worker3   <none>           <none>
+app-worker-66946c8877-8m4lg              2/2     Running   0             30m   10.244.3.147   mylab99-worker    <none>           <none>
+app-worker-66946c8877-bdjnp              2/2     Running   0             28m   10.244.1.168   mylab99-worker2   <none>           <none>
+app-worker-66946c8877-c5qck              2/2     Running   0             28m   10.244.3.148   mylab99-worker    <none>           <none>
+app-worker-66946c8877-gvrhb              2/2     Running   0             28m   10.244.2.138   mylab99-worker3   <none>           <none>
+app-worker-66946c8877-ns75x              2/2     Running   0             28m   10.244.2.140   mylab99-worker3   <none>           <none>
+app-worker-66946c8877-r9dl2              2/2     Running   0             28m   10.244.3.149   mylab99-worker    <none>           <none>
+app-worker-66946c8877-th9dz              2/2     Running   0             28m   10.244.2.139   mylab99-worker3   <none>           <none>
+app-worker-66946c8877-vg2s4              2/2     Running   0             28m   10.244.1.167   mylab99-worker2   <none>           <none>
+holistic-orchestrator-5dfbd58ff9-bj2rw   2/2     Running   2 (27m ago)   30m   10.244.2.137   mylab99-worker3   <none>           <none>
+keycloak-6c868577d8-b869m                2/2     Running   0             31d   10.244.1.15    mylab99-worker2   <none>           <none>
+pgbouncer-56fbd7b67b-7g4qx               3/3     Running   0             30m   10.244.3.146   mylab99-worker    <none>           <none>
+postgres-0                               3/3     Running   0             63m   10.244.1.161   mylab99-worker2   <none>           <none>
+redis-56474d85c-fc8zz                    3/3     Running   0             32d   10.244.3.10    mylab99-worker    <none>           <none>

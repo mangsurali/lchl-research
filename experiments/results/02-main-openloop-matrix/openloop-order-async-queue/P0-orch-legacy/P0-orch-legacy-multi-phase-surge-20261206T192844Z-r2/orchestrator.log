@@ -1,0 +1,550 @@
+Defaulted container "orchestrator" out of: orchestrator, linkerd-init (init), linkerd-proxy (init)
+2026/12/06 19:30:13 ==================================================================
+2026/12/06 19:30:13 🚀 Starting Holistic Adaptive Cloud Orchestrator (MAPE-K Engine)
+2026/12/06 19:30:13 ==================================================================
+2026/12/06 19:30:13 [INIT] Namespace: benchmark-env | PollInterval: 2s | TargetP99: 300ms | PromURL: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+2026/12/06 19:30:13 [INIT] Mode: parallel | Tiers enabled T1=true T2=true T3=true(restart) T4=false | SLO: 1s | L_target: 500ms | C_min: 20 | eps: 0.20 | engage/release cycles: 2/3 | grace: 20s
+2026/12/06 19:30:13 [K8S] In-cluster ServiceAccount authentication initialized
+2026/12/06 19:30:13 [INIT] PgBouncerTuner initialized with dynamic maxPoolSize cap: 900
+2026/12/06 19:30:13 [METRICS] Exporter listening on :9090/metrics
+2026/12/06 19:30:13 [PROXY GATEWAY] Listening on :8080 (Reverse Proxy to http://app-backend.benchmark-env.svc.cluster.local:8080)
+2026/12/06 19:30:13 [AUTONOMOUS LOOP] MAPE-K Cycle running...
+2026/12/06 19:30:15 [TIER 1 DETECTED] Worker bottleneck (Backlog: 1843, Growth: 911.8 msg/s)
+2026/12/06 19:30:15 [TIER 1 ACTION] app-worker scaled: 2 -> 10 pods
+2026/12/06 19:30:23 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:23 [TIER 3 ACTION] PostgreSQL StatefulSet patched (up, POD RESTART) -> CPU limit 2000m
+2026/12/06 19:30:23 [TIER 1 DETECTED] Worker bottleneck (Backlog: 2100, Growth: 343.5 msg/s)
+2026/12/06 19:30:23 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.2%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:25 [TIER 1 DETECTED] Worker bottleneck (Backlog: 2755, Growth: 327.7 msg/s)
+2026/12/06 19:30:25 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.1%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:27 [TIER 1 DETECTED] Worker bottleneck (Backlog: 3304, Growth: 274.6 msg/s)
+2026/12/06 19:30:27 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 1.0%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:29 http: proxy error: context canceled
+2026/12/06 19:30:29 http: proxy error: context canceled
+2026/12/06 19:30:29 [TIER 1 DETECTED] Worker bottleneck (Backlog: 3822, Growth: 256.2 msg/s)
+2026/12/06 19:30:29 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 11.5%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:30 http: proxy error: context canceled
+2026/12/06 19:30:30 http: proxy error: context canceled
+2026/12/06 19:30:31 [TIER 1 DETECTED] Worker bottleneck (Backlog: 4296, Growth: 239.3 msg/s)
+2026/12/06 19:30:31 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.3%, Locks: 7, IO Stall: 0.00s)
+2026/12/06 19:30:31 http: proxy error: context canceled
+2026/12/06 19:30:31 http: proxy error: context canceled
+2026/12/06 19:30:31 http: proxy error: context canceled
+2026/12/06 19:30:31 http: proxy error: context canceled
+2026/12/06 19:30:32 http: proxy error: context canceled
+2026/12/06 19:30:33 http: proxy error: context canceled
+2026/12/06 19:30:33 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5165, Growth: 427.9 msg/s)
+2026/12/06 19:30:33 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:33 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:34 http: proxy error: context canceled
+2026/12/06 19:30:35 http: proxy error: context canceled
+2026/12/06 19:30:35 http: proxy error: context canceled
+2026/12/06 19:30:35 http: proxy error: context canceled
+2026/12/06 19:30:35 http: proxy error: context canceled
+2026/12/06 19:30:35 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5335, Growth: 86.4 msg/s)
+2026/12/06 19:30:35 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:36 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5386, Growth: 25.5 msg/s)
+2026/12/06 19:30:37 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:37 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:38 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5582, Growth: 97.9 msg/s)
+2026/12/06 19:30:39 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 8.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:39 http: proxy error: context canceled
+2026/12/06 19:30:40 http: proxy error: context canceled
+2026/12/06 19:30:40 http: proxy error: context canceled
+2026/12/06 19:30:40 http: proxy error: context canceled
+2026/12/06 19:30:40 http: proxy error: context canceled
+2026/12/06 19:30:40 http: proxy error: context canceled
+2026/12/06 19:30:41 http: proxy error: context canceled
+2026/12/06 19:30:41 http: proxy error: context canceled
+2026/12/06 19:30:41 http: proxy error: context canceled
+2026/12/06 19:30:41 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5804, Growth: 111.1 msg/s)
+2026/12/06 19:30:41 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 9.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:41 http: proxy error: context canceled
+2026/12/06 19:30:41 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:42 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5632, Growth: 0.0 msg/s)
+2026/12/06 19:30:43 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 10.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:43 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:44 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5291, Growth: 0.0 msg/s)
+2026/12/06 19:30:45 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 14.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:45 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:46 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5777, Growth: 243.3 msg/s)
+2026/12/06 19:30:47 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 14.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:47 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:48 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:49 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5704, Growth: 0.0 msg/s)
+2026/12/06 19:30:49 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 11.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:49 http: proxy error: context canceled
+2026/12/06 19:30:50 http: proxy error: context canceled
+2026/12/06 19:30:50 http: proxy error: context canceled
+2026/12/06 19:30:50 http: proxy error: context canceled
+2026/12/06 19:30:50 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 http: proxy error: context canceled
+2026/12/06 19:30:51 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5679, Growth: 0.0 msg/s)
+2026/12/06 19:30:51 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 10.3%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:52 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 [TIER 1 DETECTED] Worker bottleneck (Backlog: 6064, Growth: 191.3 msg/s)
+2026/12/06 19:30:53 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 9.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:53 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:54 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 [TIER 1 DETECTED] Worker bottleneck (Backlog: 6449, Growth: 193.7 msg/s)
+2026/12/06 19:30:55 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 8.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:55 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:56 http: proxy error: context canceled
+2026/12/06 19:30:57 http: proxy error: context canceled
+2026/12/06 19:30:57 http: proxy error: context canceled
+2026/12/06 19:30:57 http: proxy error: context canceled
+2026/12/06 19:30:57 [TIER 1 DETECTED] Worker bottleneck (Backlog: 6199, Growth: 0.0 msg/s)
+2026/12/06 19:30:57 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.0%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:58 http: proxy error: context canceled
+2026/12/06 19:30:59 http: proxy error: context canceled
+2026/12/06 19:30:59 http: proxy error: context canceled
+2026/12/06 19:30:59 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5980, Growth: 0.0 msg/s)
+2026/12/06 19:30:59 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 18.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:30:59 http: proxy error: context canceled
+2026/12/06 19:30:59 http: proxy error: context canceled
+2026/12/06 19:31:00 http: proxy error: context canceled
+2026/12/06 19:31:00 http: proxy error: context canceled
+2026/12/06 19:31:00 http: proxy error: context canceled
+2026/12/06 19:31:00 http: proxy error: context canceled
+2026/12/06 19:31:01 http: proxy error: context canceled
+2026/12/06 19:31:01 [TIER 1 DETECTED] Worker bottleneck (Backlog: 5466, Growth: 0.0 msg/s)
+2026/12/06 19:31:01 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 18.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:01 http: proxy error: context canceled
+2026/12/06 19:31:01 http: proxy error: context canceled
+2026/12/06 19:31:01 http: proxy error: context canceled
+2026/12/06 19:31:02 http: proxy error: context canceled
+2026/12/06 19:31:02 http: proxy error: context canceled
+2026/12/06 19:31:02 http: proxy error: context canceled
+2026/12/06 19:31:03 http: proxy error: context canceled
+2026/12/06 19:31:03 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 13.7%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:03 http: proxy error: context canceled
+2026/12/06 19:31:04 http: proxy error: context canceled
+2026/12/06 19:31:05 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 12.5%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:05 http: proxy error: context canceled
+2026/12/06 19:31:06 http: proxy error: context canceled
+2026/12/06 19:31:06 http: proxy error: context canceled
+2026/12/06 19:31:06 http: proxy error: context canceled
+2026/12/06 19:31:07 http: proxy error: context canceled
+2026/12/06 19:31:07 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.2%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:07 http: proxy error: context canceled
+2026/12/06 19:31:07 http: proxy error: context canceled
+2026/12/06 19:31:07 http: proxy error: context canceled
+2026/12/06 19:31:08 http: proxy error: context canceled
+2026/12/06 19:31:08 http: proxy error: context canceled
+2026/12/06 19:31:08 http: proxy error: context canceled
+2026/12/06 19:31:09 http: proxy error: context canceled
+2026/12/06 19:31:09 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:09 http: proxy error: context canceled
+2026/12/06 19:31:10 http: proxy error: context canceled
+2026/12/06 19:31:10 http: proxy error: context canceled
+2026/12/06 19:31:10 http: proxy error: context canceled
+2026/12/06 19:31:11 http: proxy error: context canceled
+2026/12/06 19:31:11 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:11 http: proxy error: context canceled
+2026/12/06 19:31:11 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:12 http: proxy error: context canceled
+2026/12/06 19:31:13 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:13 http: proxy error: context canceled
+2026/12/06 19:31:14 http: proxy error: context canceled
+2026/12/06 19:31:14 http: proxy error: context canceled
+2026/12/06 19:31:14 http: proxy error: context canceled
+2026/12/06 19:31:15 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:15 http: proxy error: context canceled
+2026/12/06 19:31:16 http: proxy error: context canceled
+2026/12/06 19:31:17 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:18 http: proxy error: context canceled
+2026/12/06 19:31:19 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 17.6%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:20 http: proxy error: context canceled
+2026/12/06 19:31:21 [TIER 1 ACTION] app-worker scaled: 10 -> 2 pods
+2026/12/06 19:31:21 [TIER 3 DETECTED] PostgreSQL saturation (CPU: 0.1%, Locks: 9, IO Stall: 0.00s)
+2026/12/06 19:31:23 http: proxy error: context canceled
+2026/12/06 19:31:23 http: proxy error: context canceled
+2026/12/06 19:31:38 http: proxy error: context canceled

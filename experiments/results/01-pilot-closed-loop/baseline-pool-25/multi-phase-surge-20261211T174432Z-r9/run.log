@@ -1,0 +1,5 @@
+started_utc=2026-12-11T17:44:32Z
+experiment_id=multi-phase-surge-20261211T174432Z-r9
+profile=multi-phase-surge
+target_url=http://bench.10.160.4.43.sslip.io/api/v1/orders/sync
+target_method=POST

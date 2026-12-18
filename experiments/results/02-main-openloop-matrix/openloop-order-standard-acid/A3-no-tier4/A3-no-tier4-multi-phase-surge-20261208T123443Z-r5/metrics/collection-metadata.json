@@ -1,0 +1,293 @@
+{
+  "experiment_id": "A3-no-tier4-multi-phase-surge-20261208T123443Z-r5",
+  "namespace": "benchmark-env",
+  "prometheus_url": "http://prometheus.10.160.4.43.sslip.io",
+  "start_epoch": 1796733283.0,
+  "end_epoch": 1796733438.0,
+  "step": 1.0,
+  "discovered_services": [
+    "app-backend",
+    "app-frontend",
+    "app-worker",
+    "holistic-orchestrator-686d4c9746-wcppl",
+    "infrastructure",
+    "keycloak",
+    "pgbouncer",
+    "postgres",
+    "pressure-db-cpu",
+    "pressure-db-lock",
+    "pressure-edge",
+    "pressure-pool",
+    "pressure-stateless",
+    "pressure-worker",
+    "redis"
+  ],
+  "discovered_pods": {
+    "app-backend": [
+      "app-backend",
+      "app-backend-7f4c58f766-2h9n2",
+      "app-backend-7f4c58f766-674w2",
+      "app-backend-7f4c58f766-b98g6",
+      "app-backend-7f4c58f766-bq2p4",
+      "app-backend-7f4c58f766-gwhhw",
+      "app-backend-7f4c58f766-jm2v6",
+      "app-backend-7f4c58f766-x6brd",
+      "app-backend-7f4c58f766-zgpg9"
+    ],
+    "app-frontend": [
+      "app-frontend",
+      "app-frontend-5b99cb6f78-c59mt",
+      "app-frontend-5b99cb6f78-v6qlj"
+    ],
+    "app-worker": [
+      "app-worker",
+      "app-worker-758d9bc56f-nxz88",
+      "app-worker-758d9bc56f-qnhjz"
+    ],
+    "keycloak": [
+      "keycloak",
+      "keycloak-6c868577d8-b869m"
+    ],
+    "holistic-orchestrator-686d4c9746-wcppl": [
+      "holistic-orchestrator-686d4c9746-wcppl"
+    ],
+    "pgbouncer": [
+      "pgbouncer",
+      "pgbouncer-5745cdf89b-nkj2n"
+    ],
+    "postgres": [
+      "postgres-0"
+    ],
+    "redis": [
+      "redis",
+      "redis-56474d85c-fc8zz"
+    ],
+    "infrastructure": [
+      "infrastructure"
+    ],
+    "pressure-db-cpu": [
+      "pressure-db-cpu"
+    ],
+    "pressure-db-lock": [
+      "pressure-db-lock"
+    ],
+    "pressure-edge": [
+      "pressure-edge"
+    ],
+    "pressure-pool": [
+      "pressure-pool"
+    ],
+    "pressure-stateless": [
+      "pressure-stateless"
+    ],
+    "pressure-worker": [
+      "pressure-worker"
+    ]
+  },
+  "metrics_status": {
+    "CPU_USAGE": {
+      "status": "ok",
+      "rows": 2509
+    },
+    "CPU_THROTTLED_SECONDS": {
+      "status": "ok",
+      "rows": 0
+    },
+    "CPU_THROTTLED_RATIO": {
+      "status": "ok",
+      "rows": 2509
+    },
+    "MEMORY_WORKING_SET_BYTES": {
+      "status": "ok",
+      "rows": 2924
+    },
+    "NETWORK_RX_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 2168
+    },
+    "NETWORK_TX_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 2168
+    },
+    "FS_READ_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 2492
+    },
+    "FS_WRITE_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 2492
+    },
+    "FS_READ_OPS_PER_SEC": {
+      "status": "ok",
+      "rows": 2492
+    },
+    "FS_WRITE_OPS_PER_SEC": {
+      "status": "ok",
+      "rows": 2492
+    },
+    "CONTAINER_IO_PRESSURE_WAITING_SEC": {
+      "status": "ok",
+      "rows": 2421
+    },
+    "CONTAINER_RESTARTS": {
+      "status": "ok",
+      "rows": 2370
+    },
+    "LINKERD_REQUEST_RATE": {
+      "status": "ok",
+      "rows": 2354
+    },
+    "LINKERD_SUCCESS_RATE": {
+      "status": "ok",
+      "rows": 2354
+    },
+    "LINKERD_LATENCY_P95": {
+      "status": "ok",
+      "rows": 2354
+    },
+    "LINKERD_LATENCY_P50": {
+      "status": "ok",
+      "rows": 2354
+    },
+    "LINKERD_LATENCY_P99": {
+      "status": "error",
+      "rows": 0
+    },
+    "LINKERD_TCP_CONNECTIONS": {
+      "status": "ok",
+      "rows": 2419
+    },
+    "PGBOUNCER_CLIENTS_WAITING": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PGBOUNCER_CLIENTS_ACTIVE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PGBOUNCER_SERVER_ACTIVE_POOLS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PGBOUNCER_AVG_WAIT_TIME_MS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_ACTIVE_CONNECTIONS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_LOCK_WAITING_SESSIONS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_IO_WAITING_SESSIONS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_DISK_BLOCKS_READ_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_BUFFER_HITS_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_BUFFER_CACHE_HIT_RATIO": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_DISK_READ_TIME_MS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_DISK_WRITE_TIME_MS": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_TRANSACTIONS_COMMIT_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_TRANSACTIONS_ROLLBACK_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "PG_DEADLOCKS_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_DISK_IO_UTILIZATION": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_DISK_READ_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_DISK_WRITE_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 156
+    },
+    "REDIS_CACHE_HIT_RATIO": {
+      "status": "ok",
+      "rows": 156
+    },
+    "REDIS_OPERATIONS_PER_SEC": {
+      "status": "ok",
+      "rows": 156
+    },
+    "REDIS_STREAM_BACKLOG_LENGTH": {
+      "status": "ok",
+      "rows": 156
+    },
+    "REDIS_STREAM_PENDING_UNACKED": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_CPU_UTILIZATION": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_LOAD1": {
+      "status": "ok",
+      "rows": 156
+    },
+    "NODE_MEMORY_AVAILABLE_RATIO": {
+      "status": "ok",
+      "rows": 156
+    },
+    "DEPLOYMENT_AVAILABLE_REPLICAS": {
+      "status": "ok",
+      "rows": 1092
+    },
+    "HPA_DESIRED_REPLICAS": {
+      "status": "ok",
+      "rows": 0
+    },
+    "ORCH_ADMISSION_LIMIT": {
+      "status": "ok",
+      "rows": 156
+    },
+    "ORCH_SHEDDING_ACTIVE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "ORCH_REJECTED_RATE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "ORCH_PROXY_LATENCY_P95": {
+      "status": "ok",
+      "rows": 156
+    },
+    "ORCH_PGBOUNCER_POOL_SIZE": {
+      "status": "ok",
+      "rows": 156
+    },
+    "ORCH_LAYER_PRESSURE": {
+      "status": "ok",
+      "rows": 486
+    }
+  }
+}

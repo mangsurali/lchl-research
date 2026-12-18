@@ -1,0 +1,10 @@
+{
+  "total_sent": 12367,
+  "total_success": 12367,
+  "total_conflicts": 0,
+  "total_failed": 0,
+  "mean_latency_ms": 1500.92,
+  "p50_latency_ms": 1675.93,
+  "p95_latency_ms": 2790.54,
+  "p99_latency_ms": 3316.54
+}

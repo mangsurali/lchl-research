@@ -1,0 +1,1010 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                        MESSAGE
+27m         Normal    SuccessfulDelete               statefulset/postgres                          Delete Pod postgres-0 in StatefulSet postgres successful
+27m         Normal    Killing                        pod/postgres-0                                Stopping container linkerd-proxy
+27m         Normal    Killing                        pod/postgres-0                                Stopping container postgres-exporter
+27m         Normal    Killing                        pod/postgres-0                                Stopping container postgres
+27m         Warning   Unhealthy                      pod/postgres-0                                Readiness probe failed: Get "http://10.244.1.181:4191/ready": dial tcp 10.244.1.181:4191: connect: connection refused
+27m         Warning   Unhealthy                      pod/postgres-0                                Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+27m         Normal    Scheduled                      pod/postgres-0                                Successfully assigned benchmark-env/postgres-0 to mylab99-worker2
+27m         Normal    SuccessfulCreate               statefulset/postgres                          Create Pod postgres-0 in StatefulSet postgres successful
+27m         Normal    Injected                       statefulset/postgres                          Linkerd sidecar proxy injected
+27m         Normal    Created                        pod/postgres-0                                Container created
+27m         Normal    Started                        pod/postgres-0                                Container started
+27m         Normal    Pulled                         pod/postgres-0                                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/postgres-0                                Container started
+27m         Normal    Created                        pod/postgres-0                                Container created
+27m         Normal    Pulled                         pod/postgres-0                                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:00:32 +0000 UTC: 800264939cf2a0dbe0f9ebb51814e7c8cd2067d4de6b3a0e8574543143ea7012
+27m         Normal    Created                        pod/postgres-0                                Container created
+27m         Normal    Created                        pod/postgres-0                                Container created
+27m         Normal    Started                        pod/postgres-0                                Container started
+27m         Normal    Pulled                         pod/postgres-0                                Container image "prometheuscommunity/postgres-exporter:latest" already present on machine and can be accessed by the pod
+27m         Normal    Pulled                         pod/postgres-0                                Container image "postgres:15-alpine" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/postgres-0                                Container started
+27m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-qg6l4
+27m         Normal    Scheduled                      pod/app-worker-84676548c4-4dchw               Successfully assigned benchmark-env/app-worker-84676548c4-4dchw to mylab99-worker
+27m         Normal    SuccessfulCreate               replicaset/app-worker-84676548c4              Created pod: app-worker-84676548c4-4dchw
+27m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled up replica set pgbouncer-95b6b685c from 0 to 1
+27m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled up replica set app-worker-84676548c4 from 0 to 1
+27m         Normal    SuccessfulCreate               replicaset/pgbouncer-95b6b685c                Created pod: pgbouncer-95b6b685c-7f5c5
+27m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-c79847bbf from 0 to 1
+27m         Normal    Scheduled                      pod/pgbouncer-95b6b685c-7f5c5                 Successfully assigned benchmark-env/pgbouncer-95b6b685c-7f5c5 to mylab99-worker
+27m         Normal    Scheduled                      pod/app-backend-c79847bbf-qg6l4               Successfully assigned benchmark-env/app-backend-c79847bbf-qg6l4 to mylab99-worker3
+27m         Normal    Created                        pod/app-backend-c79847bbf-qg6l4               Container created
+27m         Normal    Created                        pod/pgbouncer-95b6b685c-7f5c5                 Container created
+27m         Warning   Unhealthy                      pod/keycloak-6c868577d8-b869m                 Readiness probe failed: HTTP probe failed with statuscode: 503
+27m         Normal    Started                        pod/app-worker-84676548c4-4dchw               Container started
+27m         Normal    Created                        pod/app-worker-84676548c4-4dchw               Container created
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4dchw               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/app-backend-c79847bbf-qg6l4               Container started
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-qg6l4               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Pulled                         pod/pgbouncer-95b6b685c-7f5c5                 Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/pgbouncer-95b6b685c-7f5c5                 Container started
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-qg6l4               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Pulled                         pod/pgbouncer-95b6b685c-7f5c5                 Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/app-backend-c79847bbf-qg6l4               Container started
+27m         Normal    Created                        pod/app-worker-84676548c4-4dchw               Container created
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4dchw               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-backend-c79847bbf-qg6l4               Container created
+27m         Normal    Created                        pod/pgbouncer-95b6b685c-7f5c5                 Container created
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:00:50 +0000 UTC: 27010873df310ed298d8e853f58e3f89ce9827fe8b88208dff9b1362b61bae89
+27m         Normal    Created                        pod/pgbouncer-95b6b685c-7f5c5                 Container created
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4dchw               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/app-worker-84676548c4-4dchw               Container started
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:00:50 +0000 UTC: cb3e2118f0ba5f10f761d1bef053b4b97c33100844dcc6cc09c25ea7a189cc0f
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:00:50 +0000 UTC: 78596d7abd3c0c96a04db544ddc944f7a1bb6661d4709e798954ef020621b52a
+27m         Normal    Started                        pod/app-worker-84676548c4-4dchw               Container started
+27m         Normal    Pulled                         pod/pgbouncer-95b6b685c-7f5c5                 Container image "edoburu/pgbouncer:latest" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-worker-84676548c4-4dchw               Container created
+27m         Normal    Started                        pod/pgbouncer-95b6b685c-7f5c5                 Container started
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-qg6l4               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/pgbouncer-95b6b685c-7f5c5                 Container created
+27m         Normal    Created                        pod/app-backend-c79847bbf-qg6l4               Container created
+27m         Normal    Started                        pod/app-backend-c79847bbf-qg6l4               Container started
+27m         Normal    Started                        pod/pgbouncer-95b6b685c-7f5c5                 Container started
+27m         Normal    Started                        pod/pgbouncer-95b6b685c-7f5c5                 Container started
+27m         Normal    Pulled                         pod/pgbouncer-95b6b685c-7f5c5                 Container image "prometheuscommunity/pgbouncer-exporter:latest" already present on machine and can be accessed by the pod
+27m         Normal    Killing                        pod/pgbouncer-6d7fddf7db-68kbg                Stopping container linkerd-proxy
+27m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled down replica set pgbouncer-6d7fddf7db from 1 to 0
+27m         Normal    Killing                        pod/pgbouncer-6d7fddf7db-68kbg                Stopping container pgbouncer-exporter
+27m         Normal    Killing                        pod/pgbouncer-6d7fddf7db-68kbg                Stopping container pgbouncer
+27m         Normal    SuccessfulDelete               replicaset/pgbouncer-6d7fddf7db               Deleted pod: pgbouncer-6d7fddf7db-68kbg
+27m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled down replica set app-backend-857cf98944 from 2 to 1
+27m         Normal    Scheduled                      pod/app-backend-c79847bbf-tkb4z               Successfully assigned benchmark-env/app-backend-c79847bbf-tkb4z to mylab99-worker
+27m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled up replica set app-worker-84676548c4 from 1 to 2
+27m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-c79847bbf from 1 to 2
+27m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled down replica set app-worker-c4b47b695 from 2 to 1
+27m         Normal    SuccessfulDelete               replicaset/app-backend-857cf98944             Deleted pod: app-backend-857cf98944-p48qv
+27m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-tkb4z
+27m         Normal    SuccessfulDelete               replicaset/app-worker-c4b47b695               Deleted pod: app-worker-c4b47b695-8kz4w
+27m         Normal    Killing                        pod/app-backend-857cf98944-p48qv              Stopping container app-backend
+27m         Normal    Killing                        pod/app-worker-c4b47b695-8kz4w                Stopping container app-worker
+27m         Normal    Killing                        pod/app-worker-c4b47b695-8kz4w                Stopping container linkerd-proxy
+27m         Normal    Killing                        pod/app-backend-857cf98944-p48qv              Stopping container linkerd-proxy
+27m         Normal    SuccessfulCreate               replicaset/app-worker-84676548c4              Created pod: app-worker-84676548c4-4qw2l
+27m         Warning   Unhealthy                      pod/app-worker-c4b47b695-8kz4w                Liveness probe failed: Get "http://10.244.3.170:4191/live": dial tcp 10.244.3.170:4191: connect: connection refused
+27m         Normal    Scheduled                      pod/app-worker-84676548c4-4qw2l               Successfully assigned benchmark-env/app-worker-84676548c4-4qw2l to mylab99-worker3
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4qw2l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-worker-84676548c4-4qw2l               Container created
+27m         Normal    Started                        pod/app-backend-c79847bbf-tkb4z               Container started
+27m         Normal    Created                        pod/app-backend-c79847bbf-tkb4z               Container created
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-tkb4z               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/app-worker-84676548c4-4qw2l               Container started
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:01:00 +0000 UTC: 93197cf7c15055dfb002edffd0ab642c916bd51a2d5445f512a213ffb5008fe2
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-tkb4z               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-worker-84676548c4-4qw2l               Container created
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4qw2l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Started                        pod/app-worker-84676548c4-4qw2l               Container started
+27m         Normal    Created                        pod/app-backend-c79847bbf-tkb4z               Container created
+27m         Normal    Started                        pod/app-worker-84676548c4-4qw2l               Container started
+27m         Normal    Started                        pod/app-backend-c79847bbf-tkb4z               Container started
+27m         Normal    Pulled                         pod/app-backend-c79847bbf-tkb4z               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-backend-c79847bbf-tkb4z               Container created
+27m         Normal    Pulled                         pod/app-worker-84676548c4-4qw2l               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/app-worker-84676548c4-4qw2l               Container created
+27m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:01:01 +0000 UTC: 683a2a65ee304ff7a2d3cd8ca986401d0c074131645993bf0bdfbfe1c7b7ccff
+27m         Normal    Started                        pod/app-backend-c79847bbf-tkb4z               Container started
+27m         Normal    SuccessfulDelete               replicaset/app-worker-c4b47b695               Deleted pod: app-worker-c4b47b695-k5s4l
+27m         Normal    Killing                        pod/app-worker-c4b47b695-k5s4l                Stopping container linkerd-proxy
+27m         Normal    Killing                        pod/app-backend-857cf98944-hhxdp              Stopping container app-backend
+27m         Normal    Killing                        pod/app-backend-857cf98944-hhxdp              Stopping container linkerd-proxy
+27m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled down replica set app-worker-c4b47b695 from 1 to 0
+27m         Normal    Killing                        pod/app-worker-c4b47b695-k5s4l                Stopping container app-worker
+27m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled down replica set app-backend-857cf98944 from 1 to 0
+27m         Normal    SuccessfulDelete               replicaset/app-backend-857cf98944             Deleted pod: app-backend-857cf98944-hhxdp
+27m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled up replica set holistic-orchestrator-6df47b868b from 0 to 1
+27m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-6df47b868b   Created pod: holistic-orchestrator-6df47b868b-2bgq6
+27m         Normal    Scheduled                      pod/holistic-orchestrator-6df47b868b-2bgq6    Successfully assigned benchmark-env/holistic-orchestrator-6df47b868b-2bgq6 to mylab99-worker2
+27m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled up replica set holistic-orchestrator-5f65f67f9c from 0 to 1
+27m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-6df47b868b   Deleted pod: holistic-orchestrator-6df47b868b-2bgq6
+27m         Normal    Pulled                         pod/holistic-orchestrator-6df47b868b-2bgq6    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Created                        pod/holistic-orchestrator-6df47b868b-2bgq6    Container created
+27m         Normal    Scheduled                      pod/holistic-orchestrator-5f65f67f9c-pnxkk    Successfully assigned benchmark-env/holistic-orchestrator-5f65f67f9c-pnxkk to mylab99-worker3
+27m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-5f65f67f9c   Created pod: holistic-orchestrator-5f65f67f9c-pnxkk
+27m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled down replica set holistic-orchestrator-6df47b868b from 1 to 0
+27m         Normal    Created                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container created
+27m         Normal    Started                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container started
+27m         Normal    Pulled                         pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+27m         Normal    Killing                        pod/holistic-orchestrator-6df47b868b-2bgq6    Stopping container linkerd-init
+27m         Normal    Started                        pod/holistic-orchestrator-6df47b868b-2bgq6    Container started
+26m         Normal    Pulled                         pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+26m         Normal    Created                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container created
+26m         Normal    Started                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container started
+26m         Normal    IssuedLeafCertificate          serviceaccount/holistic-orchestrator-sa       issued certificate for holistic-orchestrator-sa.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:01:13 +0000 UTC: f6d1c0b55a3299df5248945aa0223aef3537d255f4333b469e36807f3f1d0a9a
+26m         Normal    Created                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container created
+26m         Normal    Started                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container started
+26m         Normal    Pulled                         pod/holistic-orchestrator-5f65f67f9c-pnxkk    Container image "holistic-orchestrator:latest" already present on machine and can be accessed by the pod
+26m         Normal    Killing                        pod/holistic-orchestrator-6646dddbb7-v2mjh    Stopping container orchestrator
+26m         Normal    Killing                        pod/holistic-orchestrator-6646dddbb7-v2mjh    Stopping container linkerd-proxy
+26m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-6646dddbb7   Deleted pod: holistic-orchestrator-6646dddbb7-v2mjh
+26m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled down replica set holistic-orchestrator-6646dddbb7 from 1 to 0
+26m         Warning   Unhealthy                      pod/pgbouncer-6d7fddf7db-68kbg                Readiness probe failed: HTTP probe failed with statuscode: 502
+26m         Warning   Unhealthy                      pod/pgbouncer-6d7fddf7db-68kbg                Liveness probe failed: Get "http://10.244.2.161:4191/live": dial tcp 10.244.2.161:4191: connect: connection refused
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-qn8dk
+24m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-c79847bbf from 2 to 4
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-2mn6t
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-qn8dk               Successfully assigned benchmark-env/app-backend-c79847bbf-qn8dk to mylab99-worker2
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-2mn6t               Successfully assigned benchmark-env/app-backend-c79847bbf-2mn6t to mylab99-worker3
+24m         Normal    Started                        pod/app-backend-c79847bbf-qn8dk               Container started
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-qn8dk               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-qn8dk               Container created
+24m         Normal    Created                        pod/app-backend-c79847bbf-qn8dk               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-qn8dk               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-2mn6t               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-2mn6t               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-2mn6t               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-dfr9c               Successfully assigned benchmark-env/app-backend-c79847bbf-dfr9c to mylab99-worker2
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-dfr9c
+24m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-c79847bbf from 4 to 6
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-2mn6t               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-2mn6t               Container created
+24m         Normal    Started                        pod/app-backend-c79847bbf-2mn6t               Container started
+24m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:03:55 +0000 UTC: e394b73e64e781cf2cdc43cfa8452531b6611cd09c7c64b131b0435b793b0ad9
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-qn8dk               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-qn8dk               Container started
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-k6wrs
+24m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:03:55 +0000 UTC: a6e172eee4e7b6f620716f62001c9c22a19ee1e95dd6948adacbc0a978c97874
+24m         Normal    Created                        pod/app-backend-c79847bbf-qn8dk               Container created
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-k6wrs               Successfully assigned benchmark-env/app-backend-c79847bbf-k6wrs to mylab99-worker
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-2mn6t               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-dfr9c               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-dfr9c               Container created
+24m         Normal    Started                        pod/app-backend-c79847bbf-qn8dk               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-2mn6t               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-k6wrs               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-k6wrs               Container created
+24m         Normal    Started                        pod/app-backend-c79847bbf-k6wrs               Container started
+24m         Normal    Started                        pod/app-backend-c79847bbf-2mn6t               Container started
+24m         Normal    Started                        pod/app-backend-c79847bbf-dfr9c               Container started
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-96xkz               Successfully assigned benchmark-env/app-backend-c79847bbf-96xkz to mylab99-worker
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-dfr9c               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-96xkz
+24m         Normal    IssuedLeafCertificate          serviceaccount/default                        issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:03:57 +0000 UTC: 96c2d31fab588e6784c768ee0eaedb8a84a528111354d0d9aa40cd78650ee99e
+24m         Normal    SuccessfulCreate               replicaset/app-backend-c79847bbf              Created pod: app-backend-c79847bbf-v26mv
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-k6wrs               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-k6wrs               Container created
+24m         Normal    Started                        pod/app-backend-c79847bbf-k6wrs               Container started
+24m         Normal    Scheduled                      pod/app-backend-c79847bbf-v26mv               Successfully assigned benchmark-env/app-backend-c79847bbf-v26mv to mylab99-worker3
+24m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-c79847bbf from 6 to 8
+24m         Normal    Started                        pod/app-backend-c79847bbf-v26mv               Container started
+24m         Normal    Started                        pod/app-backend-c79847bbf-96xkz               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-dfr9c               Container created
+24m         Normal    Started                        pod/app-backend-c79847bbf-k6wrs               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-96xkz               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-96xkz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-dfr9c               Container started
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-k6wrs               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-k6wrs               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-v26mv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-v26mv               Container created
+24m         Normal    Created                        pod/app-backend-c79847bbf-v26mv               Container created
+24m         Normal    Created                        pod/app-backend-c79847bbf-dfr9c               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-dfr9c               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-v26mv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-v26mv               Container started
+24m         Normal    Started                        pod/app-backend-c79847bbf-96xkz               Container started
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-96xkz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/app-backend-c79847bbf-96xkz               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-v26mv               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-dfr9c               Container started
+24m         Normal    Started                        pod/app-backend-c79847bbf-96xkz               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-96xkz               Container created
+24m         Normal    Pulled                         pod/app-backend-c79847bbf-96xkz               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+24m         Normal    Started                        pod/app-backend-c79847bbf-v26mv               Container started
+24m         Normal    Created                        pod/app-backend-c79847bbf-v26mv               Container created
+23m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled down replica set app-backend-c79847bbf from 8 to 2
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-k6wrs
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-qg6l4
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-96xkz
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-2mn6t
+23m         Normal    Killing                        pod/app-backend-c79847bbf-96xkz               Stopping container app-backend
+23m         Normal    Killing                        pod/app-backend-c79847bbf-96xkz               Stopping container linkerd-proxy
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-v26mv
+23m         Normal    Killing                        pod/app-backend-c79847bbf-tkb4z               Stopping container linkerd-proxy
+23m         Normal    Killing                        pod/app-backend-c79847bbf-tkb4z               Stopping container app-backend
+23m         Warning   Unhealthy                      pod/app-backend-c79847bbf-k6wrs               Liveness probe failed: Get "http://10.244.3.177:4191/live": dial tcp 10.244.3.177:4191: connect: connection refused
+23m         Normal    Killing                        pod/app-backend-c79847bbf-k6wrs               Stopping container app-backend
+23m         Normal    Killing                        pod/app-backend-c79847bbf-k6wrs               Stopping container linkerd-proxy
+23m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-tkb4z
+23m         Normal    Killing                        pod/app-backend-c79847bbf-v26mv               Stopping container linkerd-proxy
+23m         Normal    Killing                        pod/app-backend-c79847bbf-2mn6t               Stopping container linkerd-proxy
+23m         Normal    Killing                        pod/app-backend-c79847bbf-2mn6t               Stopping container app-backend
+23m         Normal    Killing                        pod/app-backend-c79847bbf-v26mv               Stopping container app-backend
+23m         Normal    Killing                        pod/app-backend-c79847bbf-qg6l4               Stopping container linkerd-proxy
+23m         Normal    Killing                        pod/app-backend-c79847bbf-qg6l4               Stopping container app-backend
+21m         Normal    SuccessfulCreate               replicaset/app-worker-57bb9fdfbc              Created pod: app-worker-57bb9fdfbc-59rdd
+21m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-htz7l
+21m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-htz7l               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-htz7l to mylab99-worker3
+21m         Normal    Scheduled                      pod/pgbouncer-58f77dc74-5z2w6                 Successfully assigned benchmark-env/pgbouncer-58f77dc74-5z2w6 to mylab99-worker3
+21m         Normal    SuccessfulCreate               replicaset/pgbouncer-58f77dc74                Created pod: pgbouncer-58f77dc74-5z2w6
+21m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled up replica set pgbouncer-58f77dc74 from 0 to 1
+21m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled up replica set app-worker-57bb9fdfbc from 0 to 1
+21m         Normal    Scheduled                      pod/app-worker-57bb9fdfbc-59rdd               Successfully assigned benchmark-env/app-worker-57bb9fdfbc-59rdd to mylab99-worker
+21m         Normal    ScalingReplicaSet              deployment/app-backend                        Scaled up replica set app-backend-7f9bc4d8d from 0 to 1
+21m         Normal    Started                        pod/pgbouncer-58f77dc74-5z2w6                 Container started
+21m         Normal    Pulled                         pod/pgbouncer-58f77dc74-5z2w6                 Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-59rdd               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-htz7l               Container created
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-htz7l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-59rdd               Container created
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-59rdd               Container started
+21m         Normal    Created                        pod/pgbouncer-58f77dc74-5z2w6                 Container created
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-59rdd               Container started
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-htz7l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-htz7l               Container started
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-htz7l               Container created
+21m         Normal    Pulled                         pod/pgbouncer-58f77dc74-5z2w6                 Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/pgbouncer-58f77dc74-5z2w6                 Container created
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-59rdd               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-59rdd               Container created
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-htz7l               Container created
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-htz7l               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-htz7l               Container started
+21m         Normal    Started                        pod/pgbouncer-58f77dc74-5z2w6                 Container started
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-59rdd               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/pgbouncer-58f77dc74-5z2w6                 Container created
+21m         Normal    Pulled                         pod/pgbouncer-58f77dc74-5z2w6                 Container image "edoburu/pgbouncer:latest" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-htz7l               Container started
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-59rdd               Container created
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-59rdd               Container started
+21m         Normal    Pulled                         pod/pgbouncer-58f77dc74-5z2w6                 Container image "prometheuscommunity/pgbouncer-exporter:latest" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/pgbouncer-58f77dc74-5z2w6                 Container started
+21m         Normal    Created                        pod/pgbouncer-58f77dc74-5z2w6                 Container created
+21m         Normal    Started                        pod/pgbouncer-58f77dc74-5z2w6                 Container started
+21m         Normal    Killing                        pod/app-worker-84676548c4-4dchw               Stopping container app-worker
+21m         Warning   Unhealthy                      pod/app-worker-84676548c4-4dchw               Liveness probe failed: Get "http://10.244.3.174:4191/live": dial tcp 10.244.3.174:4191: connect: connection refused
+21m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled up replica set app-worker-57bb9fdfbc from 1 to 2
+21m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled down replica set app-worker-84676548c4 from 2 to 1
+21m         Normal    SuccessfulDelete               replicaset/app-worker-84676548c4              Deleted pod: app-worker-84676548c4-4dchw
+21m         Normal    Scheduled                      pod/app-worker-57bb9fdfbc-cwfqz               Successfully assigned benchmark-env/app-worker-57bb9fdfbc-cwfqz to mylab99-worker3
+21m         Normal    Killing                        pod/app-worker-84676548c4-4dchw               Stopping container linkerd-proxy
+21m         Normal    SuccessfulCreate               replicaset/app-worker-57bb9fdfbc              Created pod: app-worker-57bb9fdfbc-cwfqz
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-cwfqz               Container created
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-cwfqz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-cwfqz               Container created
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-cwfqz               Container started
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-cwfqz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Killing                        pod/app-backend-c79847bbf-qn8dk               Stopping container app-backend
+21m         Normal    Killing                        pod/app-backend-c79847bbf-qn8dk               Stopping container linkerd-proxy
+21m         Normal    Created                        pod/app-worker-57bb9fdfbc-cwfqz               Container created
+21m         Normal    Killing                        pod/pgbouncer-95b6b685c-7f5c5                 Stopping container linkerd-proxy
+21m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-8ksp8               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-8ksp8 to mylab99-worker
+21m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled down replica set pgbouncer-95b6b685c from 1 to 0
+21m         Normal    Pulled                         pod/app-worker-57bb9fdfbc-cwfqz               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-cwfqz               Container started
+21m         Normal    SuccessfulDelete               replicaset/pgbouncer-95b6b685c                Deleted pod: pgbouncer-95b6b685c-7f5c5
+21m         Normal    Killing                        pod/pgbouncer-95b6b685c-7f5c5                 Stopping container pgbouncer
+21m         Normal    Killing                        pod/pgbouncer-95b6b685c-7f5c5                 Stopping container pgbouncer-exporter
+21m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-8ksp8
+21m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-qn8dk
+21m         Normal    Started                        pod/app-worker-57bb9fdfbc-cwfqz               Container started
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-8ksp8               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-8ksp8               Container created
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-8ksp8               Container started
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-8ksp8               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-8ksp8               Container created
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-8ksp8               Container started
+21m         Normal    Created                        pod/app-backend-7f9bc4d8d-8ksp8               Container created
+21m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-8ksp8               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/app-backend-7f9bc4d8d-8ksp8               Container started
+21m         Normal    SuccessfulDelete               replicaset/app-worker-84676548c4              Deleted pod: app-worker-84676548c4-4qw2l
+21m         Normal    Killing                        pod/app-worker-84676548c4-4qw2l               Stopping container linkerd-proxy
+21m         Normal    Killing                        pod/app-worker-84676548c4-4qw2l               Stopping container app-worker
+21m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled down replica set app-worker-84676548c4 from 1 to 0
+21m         Normal    Killing                        pod/app-backend-c79847bbf-dfr9c               Stopping container linkerd-proxy
+21m         Normal    SuccessfulDelete               replicaset/app-backend-c79847bbf              Deleted pod: app-backend-c79847bbf-dfr9c
+21m         Normal    Killing                        pod/app-backend-c79847bbf-dfr9c               Stopping container app-backend
+21m         Normal    Scheduled                      pod/holistic-orchestrator-6c868f86bf-5qdx6    Successfully assigned benchmark-env/holistic-orchestrator-6c868f86bf-5qdx6 to mylab99-worker2
+21m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled up replica set holistic-orchestrator-6c868f86bf from 0 to 1
+21m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled down replica set holistic-orchestrator-6c868f86bf from 1 to 0
+21m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled up replica set holistic-orchestrator-55dfcdd7dc from 0 to 1
+21m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-6c868f86bf   Deleted pod: holistic-orchestrator-6c868f86bf-5qdx6
+21m         Normal    Scheduled                      pod/holistic-orchestrator-55dfcdd7dc-bqc46    Successfully assigned benchmark-env/holistic-orchestrator-55dfcdd7dc-bqc46 to mylab99-worker3
+21m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-55dfcdd7dc   Created pod: holistic-orchestrator-55dfcdd7dc-bqc46
+21m         Normal    Pulled                         pod/holistic-orchestrator-6c868f86bf-5qdx6    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-6c868f86bf   Created pod: holistic-orchestrator-6c868f86bf-5qdx6
+21m         Normal    Pulled                         pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Killing                        pod/holistic-orchestrator-6c868f86bf-5qdx6    Stopping container linkerd-init
+21m         Normal    Started                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container started
+21m         Normal    Created                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container created
+21m         Normal    Pulled                         pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+21m         Normal    Started                        pod/holistic-orchestrator-6c868f86bf-5qdx6    Container started
+21m         Normal    Created                        pod/holistic-orchestrator-6c868f86bf-5qdx6    Container created
+21m         Warning   Unhealthy                      pod/holistic-orchestrator-55dfcdd7dc-bqc46    Startup probe failed: HTTP probe failed with statuscode: 503
+21m         Normal    IssuedLeafCertificate          serviceaccount/holistic-orchestrator-sa       issued certificate for holistic-orchestrator-sa.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:06:52 +0000 UTC: 0a994c70903e47c8592ceae29e2fd18ec5afd1eb2968ed7d284d2490034fb6f7
+21m         Normal    Started                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container started
+21m         Normal    Created                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container created
+21m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled down replica set holistic-orchestrator-5f65f67f9c from 1 to 0
+21m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-5f65f67f9c   Deleted pod: holistic-orchestrator-5f65f67f9c-pnxkk
+21m         Normal    Killing                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Stopping container linkerd-proxy
+21m         Normal    Killing                        pod/holistic-orchestrator-5f65f67f9c-pnxkk    Stopping container orchestrator
+21m         Warning   Unhealthy                      pod/pgbouncer-95b6b685c-7f5c5                 Readiness probe failed: HTTP probe failed with statuscode: 502
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-clrwl               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-clrwl to mylab99-worker
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-clrwl
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-thhb4
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-thhb4               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-thhb4 to mylab99-worker2
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-clrwl               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-clrwl               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-thhb4               Container started
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-thhb4               Container created
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-thhb4               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-clrwl               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-clrwl               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-jpff2               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-jpff2 to mylab99-worker2
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-jpff2
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-58kdb               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-58kdb to mylab99-worker3
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-thhb4               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-thhb4               Container created
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-clrwl               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-clrwl               Container started
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-58kdb
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-jpff2               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-jpff2               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-thhb4               Container started
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-jpff2               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-58kdb               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-58kdb               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-58kdb               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-58kdb               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-clrwl               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-cjd8z
+19m         Normal    SuccessfulCreate               replicaset/app-backend-7f9bc4d8d              Created pod: app-backend-7f9bc4d8d-98m8t
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-jpff2               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-98m8t               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-98m8t to mylab99-worker3
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-jpff2               Container created
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-58kdb               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-clrwl               Container created
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-58kdb               Container created
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-thhb4               Container created
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-thhb4               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Normal    Scheduled                      pod/app-backend-7f9bc4d8d-cjd8z               Successfully assigned benchmark-env/app-backend-7f9bc4d8d-cjd8z to mylab99-worker
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-cjd8z               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-thhb4               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-cjd8z               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-98m8t               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-98m8t               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-jpff2               Container started
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-clrwl               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-jpff2               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-cjd8z               Container started
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-58kdb               Container created
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-58kdb               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-jpff2               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-98m8t               Container started
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-58kdb               Container started
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-jpff2               Container started
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-98m8t               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-cjd8z               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-98m8t               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-cjd8z               Container created
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-cjd8z               Container started
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-98m8t               Container created
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-cjd8z               Container created
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-cjd8z               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Warning   Unhealthy                      pod/app-backend-7f9bc4d8d-98m8t               Startup probe failed: HTTP probe failed with statuscode: 503
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-cjd8z               Container started
+19m         Normal    Started                        pod/app-backend-7f9bc4d8d-98m8t               Container started
+19m         Normal    Pulled                         pod/app-backend-7f9bc4d8d-98m8t               Container image "app-backend:latest" already present on machine and can be accessed by the pod
+19m         Normal    Created                        pod/app-backend-7f9bc4d8d-98m8t               Container created
+19m         Warning   Unhealthy                      pod/holistic-orchestrator-55dfcdd7dc-bqc46    Readiness probe failed: HTTP probe failed with statuscode: 502
+19m         Warning   BackOff                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Back-off restarting failed container orchestrator in pod holistic-orchestrator-55dfcdd7dc-bqc46_benchmark-env(07c5cd4b-7ab1-450a-be0c-74bf7138e9c3)
+19m         Normal    Created                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container created
+19m         Normal    Pulled                         pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container image "holistic-orchestrator:latest" already present on machine and can be accessed by the pod
+19m         Normal    Started                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Container started
+15m         Normal    SuccessfulCreate               replicaset/pgbouncer-766b6684f4               Created pod: pgbouncer-766b6684f4-wzsvs
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-58kdb               Stopping container linkerd-proxy
+15m         Normal    Scheduled                      pod/pgbouncer-766b6684f4-wzsvs                Successfully assigned benchmark-env/pgbouncer-766b6684f4-wzsvs to mylab99-worker
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-cjd8z               Stopping container app-backend
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-cjd8z               Stopping container linkerd-proxy
+15m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled up replica set pgbouncer-766b6684f4 from 0 to 1
+15m         Normal    Scheduled                      pod/app-backend-5b475c7676-2fvtw              Successfully assigned benchmark-env/app-backend-5b475c7676-2fvtw to mylab99-worker
+15m         Normal    ScalingReplicaSet              deployment/app-worker                         Scaled up replica set app-worker-55969687f5 from 0 to 1
+15m         Normal    SuccessfulCreate               replicaset/app-worker-55969687f5              Created pod: app-worker-55969687f5-bxlzt
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-58kdb               Stopping container app-backend
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-58kdb
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-cjd8z
+15m         Normal    Scheduled                      pod/app-worker-55969687f5-bxlzt               Successfully assigned benchmark-env/app-worker-55969687f5-bxlzt to mylab99-worker2
+15m         Normal    SuccessfulCreate               replicaset/app-backend-5b475c7676             Created pod: app-backend-5b475c7676-2fvtw
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-clrwl
+15m         Normal    Scheduled                      pod/app-backend-5b475c7676-5q5br              Successfully assigned benchmark-env/app-backend-5b475c7676-5q5br to mylab99-worker2
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-98m8t               Stopping container app-backend
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-98m8t               Stopping container linkerd-proxy
+15m         Normal    SuccessfulCreate               replicaset/app-backend-5b475c7676             Created pod: app-backend-5b475c7676-db6pl
+15m         Normal    SuccessfulCreate               replicaset/app-backend-5b475c7676             Created pod: app-backend-5b475c7676-5q5br
+15m         Normal    SuccessfulCreate               replicaset/app-backend-5b475c7676             Created pod: app-backend-5b475c7676-sfxqh
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-8ksp8               Stopping container app-backend
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-8ksp8               Stopping container linkerd-proxy
+15m         Warning   Unhealthy                      pod/app-backend-7f9bc4d8d-58kdb               Liveness probe failed: Get "http://10.244.2.177:4191/live": dial tcp 10.244.2.177:4191: connect: connection refused
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-htz7l               Stopping container app-backend
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-htz7l               Stopping container linkerd-proxy
+15m         Normal    Scheduled                      pod/app-backend-5b475c7676-db6pl              Successfully assigned benchmark-env/app-backend-5b475c7676-db6pl to mylab99-worker3
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-clrwl               Stopping container app-backend
+15m         Normal    Killing                        pod/app-backend-7f9bc4d8d-clrwl               Stopping container linkerd-proxy
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-98m8t
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-htz7l
+15m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-8ksp8
+15m         Normal    Pulled                         pod/app-backend-5b475c7676-5q5br              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    SuccessfulDelete               replicaset/app-backend-5b475c7676             Deleted pod: app-backend-5b475c7676-5q5br
+15m         Normal    Pulled                         pod/pgbouncer-766b6684f4-wzsvs                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Started                        pod/app-worker-55969687f5-bxlzt               Container started
+15m         Normal    Created                        pod/app-worker-55969687f5-bxlzt               Container created
+15m         Normal    Created                        pod/pgbouncer-766b6684f4-wzsvs                Container created
+15m         Normal    Pulled                         pod/app-worker-55969687f5-bxlzt               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Scheduled                      pod/app-backend-5b475c7676-sfxqh              Successfully assigned benchmark-env/app-backend-5b475c7676-sfxqh to mylab99-worker3
+15m         Normal    SuccessfulDelete               replicaset/app-backend-5b475c7676             Deleted pod: app-backend-5b475c7676-sfxqh
+15m         Normal    SuccessfulDelete               replicaset/app-backend-5b475c7676             Deleted pod: app-backend-5b475c7676-db6pl
+15m         Normal    Started                        pod/app-backend-5b475c7676-2fvtw              Container started
+15m         Normal    Pulled                         pod/app-backend-5b475c7676-db6pl              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Created                        pod/app-backend-5b475c7676-5q5br              Container created
+15m         Normal    Started                        pod/app-backend-5b475c7676-5q5br              Container started
+15m         Normal    Killing                        pod/app-backend-5b475c7676-5q5br              Stopping container linkerd-init
+15m         Normal    Created                        pod/app-backend-5b475c7676-2fvtw              Container created
+15m         Normal    Killing                        pod/app-backend-5b475c7676-db6pl              Stopping container linkerd-init
+15m         Normal    Started                        pod/pgbouncer-766b6684f4-wzsvs                Container started
+15m         Normal    Started                        pod/app-backend-5b475c7676-db6pl              Container started
+15m         Normal    Pulled                         pod/app-backend-5b475c7676-2fvtw              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Pulled                         pod/app-worker-55969687f5-bxlzt               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Created                        pod/app-backend-5b475c7676-db6pl              Container created
+15m         Normal    Created                        pod/pgbouncer-766b6684f4-wzsvs                Container created
+15m         Normal    Created                        pod/app-backend-5b475c7676-2fvtw              Container created
+15m         Warning   Unhealthy                      pod/app-worker-55969687f5-bxlzt               Startup probe failed: Get "http://10.244.1.190:4191/ready": dial tcp 10.244.1.190:4191: connect: connection refused
+15m         Normal    Created                        pod/app-worker-55969687f5-bxlzt               Container created
+15m         Normal    Pulled                         pod/app-backend-5b475c7676-2fvtw              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Pulled                         pod/pgbouncer-766b6684f4-wzsvs                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+15m         Normal    Started                        pod/app-worker-55969687f5-bxlzt               Container started
+15m         Normal    Created                        pod/pgbouncer-766b6684f4-wzsvs                Container created
+15m         Normal    Pulled                         pod/app-backend-5b475c7676-2fvtw              Container image "app-backend:latest" already present on machine and can be accessed by the pod
+15m         Normal    Pulled                         pod/pgbouncer-766b6684f4-wzsvs                Container image "edoburu/pgbouncer:latest" already present on machine and can be accessed by the pod
+15m         Normal    Started                        pod/pgbouncer-766b6684f4-wzsvs                Container started
+15m         Normal    Pulled                         pod/app-worker-55969687f5-bxlzt               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+15m         Normal    Started                        pod/app-backend-5b475c7676-2fvtw              Container started
+15m         Normal    Created                        pod/pgbouncer-766b6684f4-wzsvs                Container created
+15m         Normal    Created                        pod/app-backend-5b475c7676-2fvtw              Container created
+15m         Normal    Created                        pod/app-worker-55969687f5-bxlzt               Container created
+15m         Normal    Started                        pod/app-backend-5b475c7676-2fvtw              Container started
+15m         Normal    Started                        pod/app-worker-55969687f5-bxlzt               Container started
+15m         Normal    Started                        pod/pgbouncer-766b6684f4-wzsvs                Container started
+15m         Normal    Started                        pod/pgbouncer-766b6684f4-wzsvs                Container started
+15m         Normal    Pulled                         pod/pgbouncer-766b6684f4-wzsvs                Container image "prometheuscommunity/pgbouncer-exporter:latest" already present on machine and can be accessed by the pod
+14m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-thhb4
+14m         Normal    Killing                        pod/app-backend-7f9bc4d8d-thhb4               Stopping container app-backend
+14m         Normal    Killing                        pod/app-backend-7f9bc4d8d-thhb4               Stopping container linkerd-proxy
+14m         Normal    Created                        pod/app-backend-5b475c7676-lcgrf              Container created
+14m         Normal    Pulled                         pod/app-backend-5b475c7676-lcgrf              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    SuccessfulCreate               replicaset/app-backend-5b475c7676             Created pod: app-backend-5b475c7676-lcgrf
+14m         Normal    Scheduled                      pod/app-backend-5b475c7676-lcgrf              Successfully assigned benchmark-env/app-backend-5b475c7676-lcgrf to mylab99-worker3
+14m         Normal    SuccessfulCreate               replicaset/app-worker-55969687f5              Created pod: app-worker-55969687f5-9r925
+14m         Normal    Killing                        pod/app-worker-57bb9fdfbc-59rdd               Stopping container linkerd-proxy
+14m         Normal    Started                        pod/app-backend-5b475c7676-lcgrf              Container started
+14m         Normal    Pulled                         pod/app-backend-5b475c7676-lcgrf              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    Created                        pod/app-backend-5b475c7676-lcgrf              Container created
+14m         Normal    Scheduled                      pod/app-worker-55969687f5-9r925               Successfully assigned benchmark-env/app-worker-55969687f5-9r925 to mylab99-worker
+14m         Normal    SuccessfulDelete               replicaset/app-worker-57bb9fdfbc              Deleted pod: app-worker-57bb9fdfbc-59rdd
+14m         Normal    Killing                        pod/app-worker-57bb9fdfbc-59rdd               Stopping container app-worker
+14m         Normal    Created                        pod/app-worker-55969687f5-9r925               Container created
+14m         Normal    Pulled                         pod/app-worker-55969687f5-9r925               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    Pulled                         pod/app-worker-55969687f5-9r925               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    Created                        pod/app-worker-55969687f5-9r925               Container created
+14m         Normal    SuccessfulDelete               replicaset/pgbouncer-58f77dc74                Deleted pod: pgbouncer-58f77dc74-5z2w6
+14m         Normal    Killing                        pod/pgbouncer-58f77dc74-5z2w6                 Stopping container pgbouncer
+14m         Normal    Started                        pod/app-backend-5b475c7676-lcgrf              Container started
+14m         Normal    Pulled                         pod/app-backend-5b475c7676-lcgrf              Container image "app-backend:latest" already present on machine and can be accessed by the pod
+14m         Normal    Created                        pod/app-backend-5b475c7676-lcgrf              Container created
+14m         Normal    Started                        pod/app-worker-55969687f5-9r925               Container started
+14m         Normal    Killing                        pod/pgbouncer-58f77dc74-5z2w6                 Stopping container pgbouncer-exporter
+14m         Normal    Killing                        pod/pgbouncer-58f77dc74-5z2w6                 Stopping container linkerd-proxy
+14m         Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled down replica set pgbouncer-58f77dc74 from 1 to 0
+14m         Normal    Started                        pod/app-backend-5b475c7676-lcgrf              Container started
+14m         Normal    Created                        pod/app-worker-55969687f5-9r925               Container created
+14m         Normal    Pulled                         pod/app-worker-55969687f5-9r925               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+14m         Normal    Started                        pod/app-worker-55969687f5-9r925               Container started
+14m         Normal    Started                        pod/app-worker-55969687f5-9r925               Container started
+14m         Normal    Killing                        pod/app-backend-7f9bc4d8d-jpff2               Stopping container app-backend
+14m         Normal    Killing                        pod/app-backend-7f9bc4d8d-jpff2               Stopping container linkerd-proxy
+14m         Normal    SuccessfulDelete               replicaset/app-backend-7f9bc4d8d              Deleted pod: app-backend-7f9bc4d8d-jpff2
+14m         Normal    Scheduled                      pod/holistic-orchestrator-697d9dff88-q6f9r    Successfully assigned benchmark-env/holistic-orchestrator-697d9dff88-q6f9r to mylab99-worker3
+14m         Normal    SuccessfulDelete               replicaset/app-worker-57bb9fdfbc              Deleted pod: app-worker-57bb9fdfbc-cwfqz
+14m         Normal    ScalingReplicaSet              deployment/holistic-orchestrator              Scaled up replica set holistic-orchestrator-697d9dff88 from 0 to 1
+14m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-697d9dff88   Created pod: holistic-orchestrator-697d9dff88-q6f9r
+14m         Normal    Killing                        pod/app-worker-57bb9fdfbc-cwfqz               Stopping container app-worker
+14m         Normal    Killing                        pod/app-worker-57bb9fdfbc-cwfqz               Stopping container linkerd-proxy
+14m         Normal    Killing                        pod/holistic-orchestrator-697d9dff88-q6f9r    Stopping container linkerd-init
+14m         Normal    Created                        pod/holistic-orchestrator-697d9dff88-q6f9r    Container created
+14m         Normal    SuccessfulCreate               replicaset/holistic-orchestrator-7c6f5c8696   Created pod: holistic-orchestrator-7c6f5c8696-plbgm
+14m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-697d9dff88   Deleted pod: holistic-orchestrator-697d9dff88-q6f9r
+14m         Normal    Started                        pod/holistic-orchestrator-697d9dff88-q6f9r    Container started
+14m         Normal    Scheduled                      pod/holistic-orchestrator-7c6f5c8696-plbgm    Successfully assigned benchmark-env/holistic-orchestrator-7c6f5c8696-plbgm to mylab99-worker3
+14m         Normal    Created                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container created
+14m         Normal    Pulled                         pod/holistic-orchestrator-7c6f5c8696-plbgm    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    Pulled                         pod/holistic-orchestrator-697d9dff88-q6f9r    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    Created                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container created
+14m         Normal    Started                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container started
+14m         Normal    Pulled                         pod/holistic-orchestrator-7c6f5c8696-plbgm    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+14m         Normal    IssuedLeafCertificate          serviceaccount/holistic-orchestrator-sa       issued certificate for holistic-orchestrator-sa.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:13:32 +0000 UTC: 1d9c05c1ba9c7c343348b377a137333d204ca99e15cf653ebbe31b8d944a9692
+14m         Normal    Started                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container started
+14m         Normal    Killing                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Stopping container orchestrator
+14m         Normal    Killing                        pod/holistic-orchestrator-55dfcdd7dc-bqc46    Stopping container linkerd-proxy
+14m         Normal    SuccessfulDelete               replicaset/holistic-orchestrator-55dfcdd7dc   Deleted pod: holistic-orchestrator-55dfcdd7dc-bqc46
+14m         Warning   Unhealthy                      pod/holistic-orchestrator-55dfcdd7dc-bqc46    Liveness probe failed: Get "http://10.244.2.176:4191/live": dial tcp 10.244.2.176:4191: connect: connection refused
+14m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/app-backend-hpa-cpu   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+14m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/app-backend-hpa-cpu   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+14m         Warning   Unhealthy                      pod/pgbouncer-58f77dc74-5z2w6                 Readiness probe failed: HTTP probe failed with statuscode: 502
+12m         Warning   Unhealthy                      pod/holistic-orchestrator-7c6f5c8696-plbgm    Readiness probe failed: HTTP probe failed with statuscode: 502
+12m         Warning   BackOff                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Back-off restarting failed container orchestrator in pod holistic-orchestrator-7c6f5c8696-plbgm_benchmark-env(33c79b44-b975-4560-ba77-403be36314e9)
+11m         Normal    Started                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container started
+11m         Normal    Pulled                         pod/holistic-orchestrator-7c6f5c8696-plbgm    Container image "holistic-orchestrator:latest" already present on machine and can be accessed by the pod
+11m         Normal    Created                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Container created
+11m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/app-backend-hpa-cpu   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: missing request for cpu in container linkerd-proxy of Pod app-backend-5b475c7676-lcgrf
+9m31s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/app-backend-hpa-cpu   failed to get cpu utilization: missing request for cpu in container linkerd-proxy of Pod app-backend-5b475c7676-lcgrf
+9m8s        Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-pfhbg
+9m8s        Normal    Scheduled                      pod/app-backend-bbd775b7-xs7c7                Successfully assigned benchmark-env/app-backend-bbd775b7-xs7c7 to mylab99-worker
+9m8s        Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled up replica set pgbouncer-64c4bd575f from 0 to 1
+9m8s        Normal    SuccessfulCreate               replicaset/app-backend-bbd775b7               Created pod: app-backend-bbd775b7-xs7c7
+9m8s        Normal    SuccessfulCreate               replicaset/pgbouncer-64c4bd575f               Created pod: pgbouncer-64c4bd575f-kqzz9
+9m8s        Normal    Scheduled                      pod/pgbouncer-64c4bd575f-kqzz9                Successfully assigned benchmark-env/pgbouncer-64c4bd575f-kqzz9 to mylab99-worker3
+9m8s        Normal    Scheduled                      pod/app-worker-84b6bbc94d-pfhbg               Successfully assigned benchmark-env/app-worker-84b6bbc94d-pfhbg to mylab99-worker3
+9m7s        Normal    Created                        pod/app-backend-bbd775b7-xs7c7                Container created
+9m7s        Normal    Pulled                         pod/app-worker-84b6bbc94d-pfhbg               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m7s        Normal    Pulled                         pod/pgbouncer-64c4bd575f-kqzz9                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m7s        Normal    Created                        pod/pgbouncer-64c4bd575f-kqzz9                Container created
+9m7s        Normal    Started                        pod/pgbouncer-64c4bd575f-kqzz9                Container started
+9m7s        Normal    Created                        pod/app-worker-84b6bbc94d-pfhbg               Container created
+9m7s        Normal    Started                        pod/app-worker-84b6bbc94d-pfhbg               Container started
+9m7s        Normal    Started                        pod/app-backend-bbd775b7-xs7c7                Container started
+9m7s        Normal    Pulled                         pod/app-backend-bbd775b7-xs7c7                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m6s        Normal    Created                        pod/pgbouncer-64c4bd575f-kqzz9                Container created
+9m6s        Normal    Pulled                         pod/app-worker-84b6bbc94d-pfhbg               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m6s        Normal    Created                        pod/app-backend-bbd775b7-xs7c7                Container created
+9m6s        Normal    Started                        pod/pgbouncer-64c4bd575f-kqzz9                Container started
+9m6s        Normal    Started                        pod/app-backend-bbd775b7-xs7c7                Container started
+9m6s        Normal    Pulled                         pod/pgbouncer-64c4bd575f-kqzz9                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m6s        Normal    Pulled                         pod/app-backend-bbd775b7-xs7c7                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+9m6s        Normal    Started                        pod/app-worker-84b6bbc94d-pfhbg               Container started
+9m6s        Normal    Created                        pod/app-worker-84b6bbc94d-pfhbg               Container created
+9m5s        Normal    Created                        pod/app-backend-bbd775b7-xs7c7                Container created
+9m5s        Normal    Started                        pod/pgbouncer-64c4bd575f-kqzz9                Container started
+9m5s        Normal    Pulled                         pod/pgbouncer-64c4bd575f-kqzz9                Container image "edoburu/pgbouncer:latest" already present on machine and can be accessed by the pod
+9m5s        Normal    Pulled                         pod/app-worker-84b6bbc94d-pfhbg               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+9m5s        Normal    Created                        pod/app-worker-84b6bbc94d-pfhbg               Container created
+9m5s        Normal    Started                        pod/app-worker-84b6bbc94d-pfhbg               Container started
+9m5s        Normal    Created                        pod/pgbouncer-64c4bd575f-kqzz9                Container created
+9m5s        Normal    Started                        pod/pgbouncer-64c4bd575f-kqzz9                Container started
+9m5s        Normal    Pulled                         pod/pgbouncer-64c4bd575f-kqzz9                Container image "prometheuscommunity/pgbouncer-exporter:latest" already present on machine and can be accessed by the pod
+9m5s        Normal    Created                        pod/pgbouncer-64c4bd575f-kqzz9                Container created
+9m5s        Normal    Pulled                         pod/app-backend-bbd775b7-xs7c7                Container image "app-backend:latest" already present on machine and can be accessed by the pod
+9m5s        Normal    Started                        pod/app-backend-bbd775b7-xs7c7                Container started
+8m58s       Normal    Scheduled                      pod/app-backend-bbd775b7-w42tv                Successfully assigned benchmark-env/app-backend-bbd775b7-w42tv to mylab99-worker3
+8m58s       Normal    Killing                        pod/app-backend-5b475c7676-2fvtw              Stopping container linkerd-proxy
+8m58s       Normal    Killing                        pod/app-backend-5b475c7676-2fvtw              Stopping container app-backend
+8m58s       Normal    Pulled                         pod/app-backend-bbd775b7-w42tv                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m58s       Normal    SuccessfulCreate               replicaset/app-backend-bbd775b7               Created pod: app-backend-bbd775b7-w42tv
+8m58s       Normal    SuccessfulDelete               replicaset/app-backend-5b475c7676             Deleted pod: app-backend-5b475c7676-2fvtw
+8m57s       Normal    Created                        pod/app-backend-bbd775b7-w42tv                Container created
+8m57s       Normal    Killing                        pod/app-worker-55969687f5-bxlzt               Stopping container app-worker
+8m57s       Normal    Killing                        pod/app-worker-55969687f5-bxlzt               Stopping container linkerd-proxy
+8m57s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-2nwrq               Successfully assigned benchmark-env/app-worker-84b6bbc94d-2nwrq to mylab99-worker
+8m57s       Normal    Killing                        pod/pgbouncer-766b6684f4-wzsvs                Stopping container pgbouncer-exporter
+8m57s       Normal    Started                        pod/app-backend-bbd775b7-w42tv                Container started
+8m57s       Normal    Killing                        pod/pgbouncer-766b6684f4-wzsvs                Stopping container pgbouncer
+8m57s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-2nwrq
+8m57s       Normal    SuccessfulDelete               replicaset/pgbouncer-766b6684f4               Deleted pod: pgbouncer-766b6684f4-wzsvs
+8m57s       Normal    Killing                        pod/pgbouncer-766b6684f4-wzsvs                Stopping container linkerd-proxy
+8m57s       Normal    SuccessfulDelete               replicaset/app-worker-55969687f5              Deleted pod: app-worker-55969687f5-bxlzt
+8m57s       Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled down replica set pgbouncer-766b6684f4 from 1 to 0
+8m56s       Normal    Started                        pod/app-worker-84b6bbc94d-2nwrq               Container started
+8m56s       Normal    Started                        pod/app-backend-bbd775b7-w42tv                Container started
+8m56s       Normal    Created                        pod/app-backend-bbd775b7-w42tv                Container created
+8m56s       Normal    Pulled                         pod/app-backend-bbd775b7-w42tv                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m56s       Normal    Created                        pod/app-worker-84b6bbc94d-2nwrq               Container created
+8m56s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2nwrq               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m55s       Normal    Started                        pod/app-worker-84b6bbc94d-2nwrq               Container started
+8m55s       Normal    Created                        pod/app-worker-84b6bbc94d-2nwrq               Container created
+8m55s       Normal    Pulled                         pod/app-backend-bbd775b7-w42tv                Container image "app-backend:latest" already present on machine and can be accessed by the pod
+8m55s       Normal    Created                        pod/app-backend-bbd775b7-w42tv                Container created
+8m55s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2nwrq               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m55s       Normal    Started                        pod/app-backend-bbd775b7-w42tv                Container started
+8m54s       Normal    Created                        pod/app-worker-84b6bbc94d-2nwrq               Container created
+8m54s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2nwrq               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+8m54s       Normal    Started                        pod/app-worker-84b6bbc94d-2nwrq               Container started
+8m47s       Normal    SuccessfulDelete               replicaset/app-backend-5b475c7676             Deleted pod: app-backend-5b475c7676-lcgrf
+8m47s       Normal    Killing                        pod/app-backend-5b475c7676-lcgrf              Stopping container app-backend
+8m47s       Normal    Killing                        pod/app-backend-5b475c7676-lcgrf              Stopping container linkerd-proxy
+8m46s       Normal    Scheduled                      pod/holistic-orchestrator-54b9dc85df-b4wng    Successfully assigned benchmark-env/holistic-orchestrator-54b9dc85df-b4wng to mylab99-worker2
+8m46s       Normal    SuccessfulCreate               replicaset/holistic-orchestrator-54b9dc85df   Created pod: holistic-orchestrator-54b9dc85df-b4wng
+8m46s       Normal    Killing                        pod/app-worker-55969687f5-9r925               Stopping container linkerd-proxy
+8m46s       Normal    Killing                        pod/app-worker-55969687f5-9r925               Stopping container app-worker
+8m46s       Normal    SuccessfulDelete               replicaset/app-worker-55969687f5              Deleted pod: app-worker-55969687f5-9r925
+8m45s       Normal    Scheduled                      pod/holistic-orchestrator-857bc98d67-vffh2    Successfully assigned benchmark-env/holistic-orchestrator-857bc98d67-vffh2 to mylab99-worker3
+8m45s       Normal    SuccessfulCreate               replicaset/holistic-orchestrator-857bc98d67   Created pod: holistic-orchestrator-857bc98d67-vffh2
+8m45s       Normal    Created                        pod/holistic-orchestrator-54b9dc85df-b4wng    Container created
+8m45s       Normal    Started                        pod/holistic-orchestrator-54b9dc85df-b4wng    Container started
+8m45s       Normal    Killing                        pod/holistic-orchestrator-54b9dc85df-b4wng    Stopping container linkerd-init
+8m45s       Normal    Pulled                         pod/holistic-orchestrator-54b9dc85df-b4wng    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m45s       Normal    SuccessfulDelete               replicaset/holistic-orchestrator-54b9dc85df   Deleted pod: holistic-orchestrator-54b9dc85df-b4wng
+8m44s       Normal    Created                        pod/holistic-orchestrator-857bc98d67-vffh2    Container created
+8m44s       Normal    Started                        pod/holistic-orchestrator-857bc98d67-vffh2    Container started
+8m44s       Normal    Pulled                         pod/holistic-orchestrator-857bc98d67-vffh2    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m43s       Normal    Created                        pod/holistic-orchestrator-857bc98d67-vffh2    Container created
+8m43s       Normal    Started                        pod/holistic-orchestrator-857bc98d67-vffh2    Container started
+8m43s       Normal    Pulled                         pod/holistic-orchestrator-857bc98d67-vffh2    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+8m43s       Normal    IssuedLeafCertificate          serviceaccount/holistic-orchestrator-sa       issued certificate for holistic-orchestrator-sa.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:19:29 +0000 UTC: d7c049f00cb0d23caa45cf16017fc433408b1af15b789ee24a14b09f085de642
+8m39s       Normal    Killing                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Stopping container linkerd-proxy
+8m39s       Normal    SuccessfulDelete               replicaset/holistic-orchestrator-7c6f5c8696   Deleted pod: holistic-orchestrator-7c6f5c8696-plbgm
+8m39s       Normal    Killing                        pod/holistic-orchestrator-7c6f5c8696-plbgm    Stopping container orchestrator
+8m29s       Warning   Unhealthy                      pod/pgbouncer-766b6684f4-wzsvs                Readiness probe failed: HTTP probe failed with statuscode: 502
+8m26s       Warning   Unhealthy                      pod/pgbouncer-766b6684f4-wzsvs                Liveness probe failed: Get "http://10.244.3.183:4191/live": dial tcp 10.244.3.183:4191: connect: connection refused
+7m20s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-84qx9               Successfully assigned benchmark-env/app-worker-84b6bbc94d-84qx9 to mylab99-worker
+7m20s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-dcjjr
+7m20s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-84qx9
+7m20s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-mxx6l
+7m20s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-dcjjr               Successfully assigned benchmark-env/app-worker-84b6bbc94d-dcjjr to mylab99-worker3
+7m20s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-mxx6l               Successfully assigned benchmark-env/app-worker-84b6bbc94d-mxx6l to mylab99-worker2
+7m19s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-4cshp
+7m19s       Normal    Started                        pod/app-worker-84b6bbc94d-mxx6l               Container started
+7m19s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-ftmkr               Successfully assigned benchmark-env/app-worker-84b6bbc94d-ftmkr to mylab99-worker
+7m19s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-2p5hm               Successfully assigned benchmark-env/app-worker-84b6bbc94d-2p5hm to mylab99-worker2
+7m19s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-8nntn
+7m19s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-pjcrq
+7m19s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-pjcrq               Successfully assigned benchmark-env/app-worker-84b6bbc94d-pjcrq to mylab99-worker3
+7m19s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              Created pod: app-worker-84b6bbc94d-2p5hm
+7m19s       Normal    SuccessfulCreate               replicaset/app-worker-84b6bbc94d              (combined from similar events): Created pod: app-worker-84b6bbc94d-ftmkr
+7m19s       Normal    Pulled                         pod/app-worker-84b6bbc94d-mxx6l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m19s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-8nntn               Successfully assigned benchmark-env/app-worker-84b6bbc94d-8nntn to mylab99-worker
+7m19s       Normal    Scheduled                      pod/app-worker-84b6bbc94d-4cshp               Successfully assigned benchmark-env/app-worker-84b6bbc94d-4cshp to mylab99-worker2
+7m19s       Normal    Created                        pod/app-worker-84b6bbc94d-mxx6l               Container created
+7m18s       Normal    Created                        pod/app-worker-84b6bbc94d-mxx6l               Container created
+7m18s       Normal    Pulled                         pod/app-worker-84b6bbc94d-mxx6l               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m18s       Normal    Created                        pod/app-worker-84b6bbc94d-2p5hm               Container created
+7m18s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2p5hm               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m18s       Normal    Pulled                         pod/app-worker-84b6bbc94d-8nntn               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m18s       Normal    Created                        pod/app-worker-84b6bbc94d-84qx9               Container created
+7m18s       Normal    Pulled                         pod/app-worker-84b6bbc94d-dcjjr               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m18s       Normal    Created                        pod/app-worker-84b6bbc94d-dcjjr               Container created
+7m18s       Normal    Pulled                         pod/app-worker-84b6bbc94d-84qx9               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m17s       Normal    Pulled                         pod/app-worker-84b6bbc94d-ftmkr               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-8nntn               Container started
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-2p5hm               Container started
+7m17s       Normal    Pulled                         pod/app-worker-84b6bbc94d-4cshp               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m17s       Normal    Created                        pod/app-worker-84b6bbc94d-4cshp               Container created
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-4cshp               Container started
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-pjcrq               Container started
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-84qx9               Container started
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-dcjjr               Container started
+7m17s       Normal    Created                        pod/app-worker-84b6bbc94d-pjcrq               Container created
+7m17s       Normal    Pulled                         pod/app-worker-84b6bbc94d-pjcrq               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m17s       Normal    Started                        pod/app-worker-84b6bbc94d-mxx6l               Container started
+7m17s       Normal    Created                        pod/app-worker-84b6bbc94d-8nntn               Container created
+7m16s       Normal    Created                        pod/app-worker-84b6bbc94d-4cshp               Container created
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-pjcrq               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-8nntn               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Started                        pod/app-worker-84b6bbc94d-ftmkr               Container started
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2p5hm               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Created                        pod/app-worker-84b6bbc94d-2p5hm               Container created
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-4cshp               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Created                        pod/app-worker-84b6bbc94d-ftmkr               Container created
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-mxx6l               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m16s       Normal    Created                        pod/app-worker-84b6bbc94d-8nntn               Container created
+7m16s       Normal    Created                        pod/app-worker-84b6bbc94d-mxx6l               Container created
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-dcjjr               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Pulled                         pod/app-worker-84b6bbc94d-84qx9               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m15s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-2p5hm               Startup probe failed: HTTP probe failed with statuscode: 503
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-8nntn               Container started
+7m15s       Normal    Created                        pod/app-worker-84b6bbc94d-84qx9               Container created
+7m15s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-pjcrq               Startup probe failed: Get "http://10.244.2.188:4191/ready": dial tcp 10.244.2.188:4191: connect: connection refused
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-mxx6l               Container started
+7m15s       Normal    Created                        pod/app-worker-84b6bbc94d-dcjjr               Container created
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-2p5hm               Container started
+7m15s       Normal    Created                        pod/app-worker-84b6bbc94d-pjcrq               Container created
+7m15s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-4cshp               Startup probe failed: HTTP probe failed with statuscode: 503
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-4cshp               Container started
+7m15s       Normal    Pulled                         pod/app-worker-84b6bbc94d-ftmkr               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-pjcrq               Container started
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-84qx9               Container started
+7m15s       Normal    Started                        pod/app-worker-84b6bbc94d-dcjjr               Container started
+7m15s       Normal    Created                        pod/app-worker-84b6bbc94d-ftmkr               Container created
+7m14s       Normal    Pulled                         pod/app-worker-84b6bbc94d-ftmkr               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m14s       Normal    Created                        pod/app-worker-84b6bbc94d-2p5hm               Container created
+7m14s       Normal    Pulled                         pod/app-worker-84b6bbc94d-2p5hm               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m14s       Normal    Created                        pod/app-worker-84b6bbc94d-84qx9               Container created
+7m14s       Normal    Pulled                         pod/app-worker-84b6bbc94d-84qx9               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m14s       Normal    Created                        pod/app-worker-84b6bbc94d-ftmkr               Container created
+7m14s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-8nntn               Startup probe failed: HTTP probe failed with statuscode: 503
+7m14s       Normal    Pulled                         pod/app-worker-84b6bbc94d-dcjjr               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m14s       Normal    Started                        pod/app-worker-84b6bbc94d-ftmkr               Container started
+7m14s       Normal    Pulled                         pod/app-worker-84b6bbc94d-pjcrq               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m14s       Normal    Created                        pod/app-worker-84b6bbc94d-pjcrq               Container created
+7m13s       Normal    Created                        pod/app-worker-84b6bbc94d-8nntn               Container created
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-pjcrq               Container started
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-2p5hm               Container started
+7m13s       Normal    Pulled                         pod/app-worker-84b6bbc94d-4cshp               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m13s       Normal    Created                        pod/app-worker-84b6bbc94d-4cshp               Container created
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-4cshp               Container started
+7m13s       Normal    Pulled                         pod/app-worker-84b6bbc94d-8nntn               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-84qx9               Container started
+7m13s       Normal    Created                        pod/app-worker-84b6bbc94d-dcjjr               Container created
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-dcjjr               Container started
+7m13s       Normal    Started                        pod/app-worker-84b6bbc94d-ftmkr               Container started
+7m12s       Normal    Started                        pod/app-worker-84b6bbc94d-8nntn               Container started
+5m55s       Warning   BackOff                        pod/holistic-orchestrator-857bc98d67-vffh2    Back-off restarting failed container orchestrator in pod holistic-orchestrator-857bc98d67-vffh2_benchmark-env(e5857235-9217-498f-8e76-22f99cc900a9)
+5m51s       Normal    Created                        pod/holistic-orchestrator-857bc98d67-vffh2    Container created
+5m51s       Normal    Started                        pod/holistic-orchestrator-857bc98d67-vffh2    Container started
+5m51s       Normal    Pulled                         pod/holistic-orchestrator-857bc98d67-vffh2    Container image "holistic-orchestrator:latest" already present on machine and can be accessed by the pod
+4m22s       Normal    Killing                        pod/app-worker-84b6bbc94d-ftmkr               Stopping container linkerd-proxy
+4m22s       Normal    SuccessfulCreate               replicaset/app-backend-6f7b6f8c4f             Created pod: app-backend-6f7b6f8c4f-29zjb
+4m22s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-84qx9
+4m22s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-ftmkr
+4m22s       Normal    Scheduled                      pod/pgbouncer-846d56b77c-rndjc                Successfully assigned benchmark-env/pgbouncer-846d56b77c-rndjc to mylab99-worker
+4m22s       Normal    SuccessfulCreate               replicaset/pgbouncer-846d56b77c               Created pod: pgbouncer-846d56b77c-rndjc
+4m22s       Normal    Scheduled                      pod/app-backend-6f7b6f8c4f-29zjb              Successfully assigned benchmark-env/app-backend-6f7b6f8c4f-29zjb to mylab99-worker2
+4m22s       Normal    Killing                        pod/app-worker-84b6bbc94d-ftmkr               Stopping container app-worker
+4m22s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-5cprt               Successfully assigned benchmark-env/app-worker-85c6b64c8b-5cprt to mylab99-worker3
+4m22s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-5cprt
+4m22s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-zgwdh
+4m22s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-zgwdh               Successfully assigned benchmark-env/app-worker-85c6b64c8b-zgwdh to mylab99-worker
+4m22s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-j6d6w
+4m22s       Normal    ScalingReplicaSet              deployment/pgbouncer                          Scaled up replica set pgbouncer-846d56b77c from 0 to 1
+4m22s       Normal    Killing                        pod/app-worker-84b6bbc94d-84qx9               Stopping container linkerd-proxy
+4m22s       Normal    Killing                        pod/app-worker-84b6bbc94d-84qx9               Stopping container app-worker
+4m22s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-84qx9               Readiness probe failed: HTTP probe failed with statuscode: 502
+4m22s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-j6d6w               Successfully assigned benchmark-env/app-worker-85c6b64c8b-j6d6w to mylab99-worker2
+4m22s       Normal    Injected                       deployment/pgbouncer                          Linkerd sidecar proxy injected
+4m21s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-4h5qs               Successfully assigned benchmark-env/app-worker-85c6b64c8b-4h5qs to mylab99-worker3
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-mxx6l
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-8nntn               Stopping container linkerd-proxy
+4m21s       Normal    Created                        pod/app-backend-6f7b6f8c4f-29zjb              Container created
+4m21s       Normal    Pulled                         pod/app-backend-6f7b6f8c4f-29zjb              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-dcjjr               Stopping container linkerd-proxy
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-dcjjr               Stopping container app-worker
+4m21s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-whczn
+4m21s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-4h5qs
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-8nntn
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-pjcrq
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-mxx6l               Stopping container linkerd-proxy
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-mxx6l               Stopping container app-worker
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-dcjjr
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-pfhbg               Stopping container linkerd-proxy
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-pfhbg               Stopping container app-worker
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-pfhbg
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-pjcrq               Stopping container linkerd-proxy
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-pjcrq               Stopping container app-worker
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-4cshp
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-8nntn               Stopping container app-worker
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-85c6b64c8b              Deleted pod: app-worker-85c6b64c8b-whczn
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-85c6b64c8b              Deleted pod: app-worker-85c6b64c8b-j6d6w
+4m21s       Normal    Pulled                         pod/pgbouncer-846d56b77c-rndjc                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m21s       Normal    Created                        pod/pgbouncer-846d56b77c-rndjc                Container created
+4m21s       Normal    Started                        pod/pgbouncer-846d56b77c-rndjc                Container started
+4m21s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-whczn               Successfully assigned benchmark-env/app-worker-85c6b64c8b-whczn to mylab99-worker
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-4cshp               Stopping container linkerd-proxy
+4m21s       Normal    Killing                        pod/app-worker-84b6bbc94d-4cshp               Stopping container app-worker
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-85c6b64c8b              Deleted pod: app-worker-85c6b64c8b-4h5qs
+4m21s       Normal    SuccessfulDelete               replicaset/app-worker-85c6b64c8b              Deleted pod: app-worker-85c6b64c8b-5cprt
+4m20s       Normal    Pulled                         pod/app-worker-85c6b64c8b-j6d6w               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m20s       Normal    Started                        pod/app-backend-6f7b6f8c4f-29zjb              Container started
+4m20s       Normal    Pulled                         pod/app-worker-85c6b64c8b-zgwdh               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m20s       Normal    Created                        pod/app-worker-85c6b64c8b-5cprt               Container created
+4m20s       Normal    Pulled                         pod/app-worker-85c6b64c8b-5cprt               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m20s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-mxx6l               Liveness probe failed: Get "http://10.244.1.193:4191/live": dial tcp 10.244.1.193:4191: connect: connection refused
+4m20s       Normal    Created                        pod/app-worker-85c6b64c8b-j6d6w               Container created
+4m19s       Normal    Started                        pod/app-worker-85c6b64c8b-zgwdh               Container started
+4m19s       Normal    Pulled                         pod/app-worker-85c6b64c8b-whczn               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m19s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-4cshp               Liveness probe failed: Get "http://10.244.1.195:4191/live": dial tcp 10.244.1.195:4191: connect: no route to host
+4m19s       Normal    Killing                        pod/app-worker-85c6b64c8b-whczn               Stopping container linkerd-init
+4m19s       Normal    Started                        pod/app-worker-85c6b64c8b-j6d6w               Container started
+4m19s       Normal    Started                        pod/app-worker-85c6b64c8b-whczn               Container started
+4m19s       Normal    Pulled                         pod/pgbouncer-846d56b77c-rndjc                Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m19s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-dcjjr               Liveness probe failed: Get "http://10.244.2.187:4191/live": dial tcp 10.244.2.187:4191: connect: connection refused
+4m19s       Normal    Killing                        pod/app-worker-85c6b64c8b-5cprt               Stopping container linkerd-init
+4m19s       Normal    Killing                        pod/app-worker-85c6b64c8b-j6d6w               Stopping container linkerd-init
+4m19s       Normal    Pulled                         pod/app-worker-85c6b64c8b-4h5qs               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m19s       Normal    Created                        pod/app-worker-85c6b64c8b-4h5qs               Container created
+4m19s       Normal    Started                        pod/app-worker-85c6b64c8b-5cprt               Container started
+4m19s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-pjcrq               Liveness probe failed: Get "http://10.244.2.188:4191/live": dial tcp 10.244.2.188:4191: connect: connection refused
+4m19s       Normal    Created                        pod/app-worker-85c6b64c8b-zgwdh               Container created
+4m19s       Normal    Created                        pod/app-worker-85c6b64c8b-whczn               Container created
+4m18s       Normal    Killing                        pod/app-worker-85c6b64c8b-4h5qs               Stopping container linkerd-init
+4m18s       Normal    Started                        pod/app-worker-85c6b64c8b-4h5qs               Container started
+4m18s       Normal    Pulled                         pod/app-backend-6f7b6f8c4f-29zjb              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m18s       Normal    Started                        pod/pgbouncer-846d56b77c-rndjc                Container started
+4m18s       Normal    Pulled                         pod/app-worker-85c6b64c8b-zgwdh               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m18s       Normal    Created                        pod/app-backend-6f7b6f8c4f-29zjb              Container created
+4m18s       Normal    Created                        pod/pgbouncer-846d56b77c-rndjc                Container created
+4m17s       Normal    Started                        pod/pgbouncer-846d56b77c-rndjc                Container started
+4m17s       Normal    Created                        pod/pgbouncer-846d56b77c-rndjc                Container created
+4m17s       Normal    Started                        pod/app-backend-6f7b6f8c4f-29zjb              Container started
+4m17s       Warning   Unhealthy                      pod/app-backend-6f7b6f8c4f-29zjb              Startup probe failed: HTTP probe failed with statuscode: 503
+4m17s       Normal    Created                        pod/app-worker-85c6b64c8b-zgwdh               Container created
+4m17s       Normal    Started                        pod/app-worker-85c6b64c8b-zgwdh               Container started
+4m17s       Normal    Created                        pod/pgbouncer-846d56b77c-rndjc                Container created
+4m17s       Normal    Pulled                         pod/pgbouncer-846d56b77c-rndjc                Container image "prometheuscommunity/pgbouncer-exporter:latest" already present on machine and can be accessed by the pod
+4m17s       Normal    Started                        pod/pgbouncer-846d56b77c-rndjc                Container started
+4m17s       Normal    Pulled                         pod/pgbouncer-846d56b77c-rndjc                Container image "edoburu/pgbouncer:latest" already present on machine and can be accessed by the pod
+4m16s       Normal    Pulled                         pod/app-backend-6f7b6f8c4f-29zjb              Container image "app-backend:latest" already present on machine and can be accessed by the pod
+4m16s       Normal    Pulled                         pod/app-worker-85c6b64c8b-zgwdh               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+4m16s       Normal    Started                        pod/app-backend-6f7b6f8c4f-29zjb              Container started
+4m16s       Normal    Created                        pod/app-backend-6f7b6f8c4f-29zjb              Container created
+4m15s       Normal    Created                        pod/app-worker-85c6b64c8b-zgwdh               Container created
+4m15s       Normal    Started                        pod/app-worker-85c6b64c8b-zgwdh               Container started
+4m9s        Normal    SuccessfulCreate               replicaset/app-backend-6f7b6f8c4f             Created pod: app-backend-6f7b6f8c4f-rrtvh
+4m9s        Normal    SuccessfulDelete               replicaset/pgbouncer-64c4bd575f               Deleted pod: pgbouncer-64c4bd575f-kqzz9
+4m9s        Normal    SuccessfulDelete               replicaset/app-backend-bbd775b7               Deleted pod: app-backend-bbd775b7-xs7c7
+4m9s        Normal    Scheduled                      pod/app-backend-6f7b6f8c4f-rrtvh              Successfully assigned benchmark-env/app-backend-6f7b6f8c4f-rrtvh to mylab99-worker3
+4m9s        Normal    Killing                        pod/app-backend-bbd775b7-xs7c7                Stopping container app-backend
+4m9s        Normal    Injected                       deployment/app-backend                        Linkerd sidecar proxy injected
+4m9s        Normal    ScalingReplicaSet              deployment/app-backend                        (combined from similar events): Scaled down replica set app-backend-bbd775b7 from 2 to 1
+4m9s        Normal    Killing                        pod/app-backend-bbd775b7-xs7c7                Stopping container linkerd-proxy
+4m9s        Normal    ScalingReplicaSet              deployment/pgbouncer                          (combined from similar events): Scaled down replica set pgbouncer-64c4bd575f from 1 to 0
+4m9s        Normal    Killing                        pod/pgbouncer-64c4bd575f-kqzz9                Stopping container linkerd-proxy
+4m9s        Normal    Killing                        pod/pgbouncer-64c4bd575f-kqzz9                Stopping container pgbouncer
+4m9s        Normal    Killing                        pod/pgbouncer-64c4bd575f-kqzz9                Stopping container pgbouncer-exporter
+4m8s        Normal    Scheduled                      pod/app-worker-85c6b64c8b-r8m69               Successfully assigned benchmark-env/app-worker-85c6b64c8b-r8m69 to mylab99-worker3
+4m8s        Normal    Created                        pod/app-backend-6f7b6f8c4f-rrtvh              Container created
+4m8s        Normal    Killing                        pod/app-worker-84b6bbc94d-2nwrq               Stopping container linkerd-proxy
+4m8s        Normal    Killing                        pod/app-worker-84b6bbc94d-2nwrq               Stopping container app-worker
+4m8s        Normal    Started                        pod/app-backend-6f7b6f8c4f-rrtvh              Container started
+4m8s        Normal    Pulled                         pod/app-backend-6f7b6f8c4f-rrtvh              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m8s        Warning   Unhealthy                      pod/app-backend-bbd775b7-xs7c7                Readiness probe failed: Get "http://10.244.3.186:8080/healthz": dial tcp 10.244.3.186:8080: connect: connection refused
+4m8s        Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-r8m69
+4m8s        Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              Deleted pod: app-worker-84b6bbc94d-2nwrq
+4m7s        Normal    Pulled                         pod/app-worker-85c6b64c8b-r8m69               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m7s        Normal    Created                        pod/app-backend-6f7b6f8c4f-rrtvh              Container created
+4m7s        Normal    Started                        pod/app-worker-85c6b64c8b-r8m69               Container started
+4m7s        Normal    Created                        pod/app-worker-85c6b64c8b-r8m69               Container created
+4m7s        Normal    Pulled                         pod/app-backend-6f7b6f8c4f-rrtvh              Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m7s        Normal    Started                        pod/app-backend-6f7b6f8c4f-rrtvh              Container started
+4m6s        Normal    Pulled                         pod/app-worker-85c6b64c8b-r8m69               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+4m6s        Normal    Created                        pod/app-worker-85c6b64c8b-r8m69               Container created
+4m6s        Normal    Started                        pod/app-backend-6f7b6f8c4f-rrtvh              Container started
+4m6s        Normal    Started                        pod/app-worker-85c6b64c8b-r8m69               Container started
+4m6s        Normal    Created                        pod/app-backend-6f7b6f8c4f-rrtvh              Container created
+4m6s        Normal    Pulled                         pod/app-backend-6f7b6f8c4f-rrtvh              Container image "app-backend:latest" already present on machine and can be accessed by the pod
+4m5s        Normal    Started                        pod/app-worker-85c6b64c8b-r8m69               Container started
+4m5s        Normal    Pulled                         pod/app-worker-85c6b64c8b-r8m69               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+4m5s        Normal    Created                        pod/app-worker-85c6b64c8b-r8m69               Container created
+3m58s       Normal    SuccessfulDelete               replicaset/app-backend-bbd775b7               Deleted pod: app-backend-bbd775b7-w42tv
+3m58s       Warning   Unhealthy                      pod/app-backend-bbd775b7-w42tv                Liveness probe failed: Get "http://10.244.2.185:4191/live": dial tcp 10.244.2.185:4191: connect: connection refused
+3m58s       Normal    Killing                        pod/app-backend-bbd775b7-w42tv                Stopping container app-backend
+3m58s       Normal    Killing                        pod/app-backend-bbd775b7-w42tv                Stopping container linkerd-proxy
+3m57s       Normal    Killing                        pod/app-worker-84b6bbc94d-2p5hm               Stopping container app-worker
+3m57s       Normal    Killing                        pod/app-worker-84b6bbc94d-2p5hm               Stopping container linkerd-proxy
+3m57s       Normal    SuccessfulDelete               replicaset/app-worker-84b6bbc94d              (combined from similar events): Deleted pod: app-worker-84b6bbc94d-2p5hm
+3m57s       Warning   Unhealthy                      pod/app-worker-84b6bbc94d-2p5hm               Readiness probe failed: HTTP probe failed with statuscode: 502
+3m56s       Normal    Injected                       deployment/holistic-orchestrator              Linkerd sidecar proxy injected
+3m56s       Normal    Scheduled                      pod/holistic-orchestrator-574bc9d794-nknfg    Successfully assigned benchmark-env/holistic-orchestrator-574bc9d794-nknfg to mylab99-worker3
+3m56s       Normal    SuccessfulCreate               replicaset/holistic-orchestrator-574bc9d794   Created pod: holistic-orchestrator-574bc9d794-nknfg
+3m56s       Normal    Scheduled                      pod/holistic-orchestrator-57964c46d9-wszr6    Successfully assigned benchmark-env/holistic-orchestrator-57964c46d9-wszr6 to mylab99-worker
+3m56s       Normal    Pulled                         pod/holistic-orchestrator-57964c46d9-wszr6    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+3m56s       Normal    SuccessfulDelete               replicaset/holistic-orchestrator-57964c46d9   Deleted pod: holistic-orchestrator-57964c46d9-wszr6
+3m56s       Normal    SuccessfulCreate               replicaset/holistic-orchestrator-57964c46d9   Created pod: holistic-orchestrator-57964c46d9-wszr6
+3m55s       Normal    Created                        pod/holistic-orchestrator-574bc9d794-nknfg    Container created
+3m55s       Normal    Killing                        pod/holistic-orchestrator-57964c46d9-wszr6    Stopping container linkerd-init
+3m55s       Normal    Started                        pod/holistic-orchestrator-57964c46d9-wszr6    Container started
+3m55s       Normal    Created                        pod/holistic-orchestrator-57964c46d9-wszr6    Container created
+3m55s       Normal    Started                        pod/holistic-orchestrator-574bc9d794-nknfg    Container started
+3m55s       Normal    Pulled                         pod/holistic-orchestrator-574bc9d794-nknfg    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+3m54s       Normal    Pulled                         pod/holistic-orchestrator-574bc9d794-nknfg    Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+3m54s       Normal    Created                        pod/holistic-orchestrator-574bc9d794-nknfg    Container created
+3m54s       Normal    Started                        pod/holistic-orchestrator-574bc9d794-nknfg    Container started
+3m54s       Normal    IssuedLeafCertificate          serviceaccount/holistic-orchestrator-sa       issued certificate for holistic-orchestrator-sa.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:24:18 +0000 UTC: 08536ee4b1f2cbbf8437e58c8fc1be504cf866544253ef837a7c6aaa8d97a693
+3m53s       Normal    Created                        pod/holistic-orchestrator-574bc9d794-nknfg    Container created
+3m53s       Normal    Pulled                         pod/holistic-orchestrator-574bc9d794-nknfg    Container image "holistic-orchestrator:latest" already present on machine and can be accessed by the pod
+3m53s       Normal    Started                        pod/holistic-orchestrator-574bc9d794-nknfg    Container started
+3m50s       Normal    SuccessfulDelete               replicaset/holistic-orchestrator-857bc98d67   Deleted pod: holistic-orchestrator-857bc98d67-vffh2
+3m50s       Normal    ScalingReplicaSet              deployment/holistic-orchestrator              (combined from similar events): Scaled down replica set holistic-orchestrator-857bc98d67 from 1 to 0
+3m50s       Normal    Killing                        pod/holistic-orchestrator-857bc98d67-vffh2    Stopping container orchestrator
+3m50s       Normal    Killing                        pod/holistic-orchestrator-857bc98d67-vffh2    Stopping container linkerd-proxy
+3m42s       Warning   Unhealthy                      pod/pgbouncer-64c4bd575f-kqzz9                Readiness probe failed: HTTP probe failed with statuscode: 502
+3m38s       Warning   Unhealthy                      pod/pgbouncer-64c4bd575f-kqzz9                Liveness probe failed: Get "http://10.244.2.183:4191/live": dial tcp 10.244.2.183:4191: connect: connection refused
+3m37s       Warning   Unhealthy                      pod/pgbouncer-64c4bd575f-kqzz9                Readiness probe failed: dial tcp 10.244.2.183:6432: connect: connection refused
+3m37s       Warning   Unhealthy                      pod/pgbouncer-64c4bd575f-kqzz9                Readiness probe failed: Get "http://10.244.2.183:9127/metrics": dial tcp 10.244.2.183:9127: connect: connection refused
+2m31s       Normal    ScalingReplicaSet              deployment/app-worker                         (combined from similar events): Scaled up replica set app-worker-85c6b64c8b from 2 to 10
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-wmrh5               Successfully assigned benchmark-env/app-worker-85c6b64c8b-wmrh5 to mylab99-worker3
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-vlwwf               Successfully assigned benchmark-env/app-worker-85c6b64c8b-vlwwf to mylab99-worker2
+2m30s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-mb79w
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-84twv               Successfully assigned benchmark-env/app-worker-85c6b64c8b-84twv to mylab99-worker2
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-q5pdv               Successfully assigned benchmark-env/app-worker-85c6b64c8b-q5pdv to mylab99-worker3
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-jp85q               Successfully assigned benchmark-env/app-worker-85c6b64c8b-jp85q to mylab99-worker
+2m30s       Normal    Injected                       deployment/app-worker                         Linkerd sidecar proxy injected
+2m30s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              (combined from similar events): Created pod: app-worker-85c6b64c8b-q5pdv
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-mb79w               Successfully assigned benchmark-env/app-worker-85c6b64c8b-mb79w to mylab99-worker2
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-gcdlz               Successfully assigned benchmark-env/app-worker-85c6b64c8b-gcdlz to mylab99-worker3
+2m30s       Normal    Scheduled                      pod/app-worker-85c6b64c8b-bkwmj               Successfully assigned benchmark-env/app-worker-85c6b64c8b-bkwmj to mylab99-worker
+2m30s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-gcdlz
+2m30s       Normal    SuccessfulCreate               replicaset/app-worker-85c6b64c8b              Created pod: app-worker-85c6b64c8b-bkwmj
+2m29s       Normal    Pulled                         pod/app-worker-85c6b64c8b-mb79w               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m29s       Normal    Started                        pod/app-worker-85c6b64c8b-mb79w               Container started
+2m29s       Normal    Pulled                         pod/app-worker-85c6b64c8b-bkwmj               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m29s       Normal    Created                        pod/app-worker-85c6b64c8b-bkwmj               Container created
+2m29s       Normal    Started                        pod/app-worker-85c6b64c8b-bkwmj               Container started
+2m29s       Normal    Started                        pod/app-worker-85c6b64c8b-gcdlz               Container started
+2m29s       Normal    Created                        pod/app-worker-85c6b64c8b-gcdlz               Container created
+2m29s       Normal    Pulled                         pod/app-worker-85c6b64c8b-gcdlz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m29s       Normal    Created                        pod/app-worker-85c6b64c8b-vlwwf               Container created
+2m29s       Normal    Pulled                         pod/app-worker-85c6b64c8b-vlwwf               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m29s       Normal    Created                        pod/app-worker-85c6b64c8b-mb79w               Container created
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-84twv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Created                        pod/app-worker-85c6b64c8b-wmrh5               Container created
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-wmrh5               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-q5pdv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Created                        pod/app-worker-85c6b64c8b-q5pdv               Container created
+2m28s       Normal    Started                        pod/app-worker-85c6b64c8b-vlwwf               Container started
+2m28s       Normal    Created                        pod/app-worker-85c6b64c8b-bkwmj               Container created
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-bkwmj               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-gcdlz               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Created                        pod/app-worker-85c6b64c8b-jp85q               Container created
+2m28s       Normal    Pulled                         pod/app-worker-85c6b64c8b-jp85q               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m28s       Normal    Started                        pod/app-worker-85c6b64c8b-84twv               Container started
+2m28s       Normal    Created                        pod/app-worker-85c6b64c8b-84twv               Container created
+2m27s       Normal    IssuedLeafCertificate          serviceaccount/default                        (combined from similar events): issued certificate for default.benchmark-env.serviceaccount.identity.linkerd.cluster.local until 2026-12-08 12:25:45 +0000 UTC: c743ca183a50da890000c780f8e53003f6b69f2f98c7ffb322227f4422573c50
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-bkwmj               Container started
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-jp85q               Container started
+2m27s       Normal    Pulled                         pod/app-worker-85c6b64c8b-jp85q               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m27s       Normal    Created                        pod/app-worker-85c6b64c8b-jp85q               Container created
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-jp85q               Container started
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-gcdlz               Container started
+2m27s       Normal    Created                        pod/app-worker-85c6b64c8b-gcdlz               Container created
+2m27s       Normal    Pulled                         pod/app-worker-85c6b64c8b-q5pdv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-q5pdv               Container started
+2m27s       Normal    Pulled                         pod/app-worker-85c6b64c8b-wmrh5               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-wmrh5               Container started
+2m27s       Normal    Started                        pod/app-worker-85c6b64c8b-mb79w               Container started
+2m27s       Normal    Pulled                         pod/app-worker-85c6b64c8b-mb79w               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m27s       Normal    Created                        pod/app-worker-85c6b64c8b-mb79w               Container created
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-vlwwf               Container created
+2m26s       Normal    Pulled                         pod/app-worker-85c6b64c8b-jp85q               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m26s       Normal    Pulled                         pod/app-worker-85c6b64c8b-bkwmj               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m26s       Normal    Started                        pod/app-worker-85c6b64c8b-vlwwf               Container started
+2m26s       Normal    Pulled                         pod/app-worker-85c6b64c8b-84twv               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-84twv               Container created
+2m26s       Normal    Started                        pod/app-worker-85c6b64c8b-84twv               Container started
+2m26s       Normal    Pulled                         pod/app-worker-85c6b64c8b-vlwwf               Container image "cr.l5d.io/linkerd/proxy:edge-26.10.1" already present on machine and can be accessed by the pod
+2m26s       Normal    Started                        pod/app-worker-85c6b64c8b-q5pdv               Container started
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-wmrh5               Container created
+2m26s       Normal    Started                        pod/app-worker-85c6b64c8b-wmrh5               Container started
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-q5pdv               Container created
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-jp85q               Container created
+2m26s       Normal    Created                        pod/app-worker-85c6b64c8b-bkwmj               Container created
+2m25s       Warning   Unhealthy                      pod/app-worker-85c6b64c8b-84twv               Startup probe failed: HTTP probe failed with statuscode: 503
+2m25s       Normal    Started                        pod/app-worker-85c6b64c8b-jp85q               Container started
+2m25s       Normal    Started                        pod/app-worker-85c6b64c8b-gcdlz               Container started
+2m25s       Normal    Started                        pod/app-worker-85c6b64c8b-bkwmj               Container started
+2m25s       Normal    Pulled                         pod/app-worker-85c6b64c8b-mb79w               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m25s       Normal    Created                        pod/app-worker-85c6b64c8b-mb79w               Container created
+2m25s       Normal    Created                        pod/app-worker-85c6b64c8b-gcdlz               Container created
+2m25s       Normal    Pulled                         pod/app-worker-85c6b64c8b-gcdlz               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m25s       Warning   Unhealthy                      pod/app-worker-85c6b64c8b-wmrh5               Startup probe failed: HTTP probe failed with statuscode: 503
+2m25s       Normal    Started                        pod/app-worker-85c6b64c8b-mb79w               Container started
+2m24s       Normal    Started                        pod/app-worker-85c6b64c8b-84twv               Container started
+2m24s       Normal    Pulled                         pod/app-worker-85c6b64c8b-84twv               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m24s       Normal    Created                        pod/app-worker-85c6b64c8b-84twv               Container created
+2m24s       Normal    Created                        pod/app-worker-85c6b64c8b-q5pdv               Container created
+2m24s       Normal    Started                        pod/app-worker-85c6b64c8b-q5pdv               Container started
+2m24s       Normal    Created                        pod/app-worker-85c6b64c8b-vlwwf               Container created
+2m24s       Normal    Pulled                         pod/app-worker-85c6b64c8b-q5pdv               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m24s       Normal    Started                        pod/app-worker-85c6b64c8b-vlwwf               Container started
+2m24s       Normal    Pulled                         pod/app-worker-85c6b64c8b-vlwwf               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m23s       Normal    Created                        pod/app-worker-85c6b64c8b-wmrh5               Container created
+2m23s       Normal    Pulled                         pod/app-worker-85c6b64c8b-wmrh5               Container image "app-worker:latest" already present on machine and can be accessed by the pod
+2m23s       Normal    Started                        pod/app-worker-85c6b64c8b-wmrh5               Container started
+2m2s        Warning   ProbeWarning                   pod/app-frontend-5b99cb6f78-c59mt             Readiness probe warning: Probe terminated redirects, Response body: <!DOCTYPE html><html id="__next_error__"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-879f858537244e02.js"/><script src="/_next/static/chunks/fd9d1056-9b32e80441d60ad7.js" async=""></script><script src="/_next/static/chunks/23-4f0d4df477957be7.js" async=""></script><script src="/_next/static/chunks/main-app-6de3c3100b91a0a9.js" async=""></script><title>Microservices Latency Benchmark Console</title><meta name="description" content="High-Complexity Distributed Microservices Latency Benchmark Studio under Linkerd Service Mesh"/><script src="/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js" noModule=""></script></head><body><script src="/_next/static/chunks/webpack-879f858537244e02.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/css/93c4b8e69e5059b3.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"2:I[5751,[],\"\"]\n5:I[9275,[],\"\"]\n6:I[1343,[],\"\"]\n8:I[6130,[],\"\"]\n9:[]\n0:[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/93c4b8e69e5059b3.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"$L2\",null,{\"buildId\":\"LC05SoGpdhapuHUBAvO9S\",\"assetPrefix\":\"\",\"initialCanonicalUrl\":\"/\",\"initialTree\":[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"__PAGE__\",{},[[\"$L3\",\"$L4\"],null],null]},[[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[\"$\",\"body\",null,{\"className\":\"bg-slate-950 text-slate-100 antialiased\",\"children\":[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L6\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],\"notFoundStyles\":[],\"styles\":null}]}]}],null],null],\"couldBeIntercepted\":false,\"initialHead\":[false,\"$L7\"],\"globalErrorComponent\":\"$"])</script><script>self.__next_f.push([1,"8\",\"missingSlots\":\"$W9\"}]]\n4:E{\"digest\":\"NEXT_REDIRECT;replace;/dashboard;307;\"}\n"])</script><script>self.__next_f.push([1,"7:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Microservices Latency Benchmark Console\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"High-Complexity Distributed Microservices Latency Benchmark Studio under Linkerd Service Mesh\"}]]\n3:null\n"])</script></body></html>
+91s         Warning   ProbeWarning                   pod/app-frontend-5b99cb6f78-v6qlj             Liveness probe warning: Probe terminated redirects, Response body: <!DOCTYPE html><html id="__next_error__"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-879f858537244e02.js"/><script src="/_next/static/chunks/fd9d1056-9b32e80441d60ad7.js" async=""></script><script src="/_next/static/chunks/23-4f0d4df477957be7.js" async=""></script><script src="/_next/static/chunks/main-app-6de3c3100b91a0a9.js" async=""></script><title>Microservices Latency Benchmark Console</title><meta name="description" content="High-Complexity Distributed Microservices Latency Benchmark Studio under Linkerd Service Mesh"/><script src="/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js" noModule=""></script></head><body><script src="/_next/static/chunks/webpack-879f858537244e02.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/css/93c4b8e69e5059b3.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"2:I[5751,[],\"\"]\n5:I[9275,[],\"\"]\n6:I[1343,[],\"\"]\n8:I[6130,[],\"\"]\n9:[]\n0:[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/93c4b8e69e5059b3.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"$L2\",null,{\"buildId\":\"LC05SoGpdhapuHUBAvO9S\",\"assetPrefix\":\"\",\"initialCanonicalUrl\":\"/\",\"initialTree\":[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"__PAGE__\",{},[[\"$L3\",\"$L4\"],null],null]},[[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[\"$\",\"body\",null,{\"className\":\"bg-slate-950 text-slate-100 antialiased\",\"children\":[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L6\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],\"notFoundStyles\":[],\"styles\":null}]}]}],null],null],\"couldBeIntercepted\":false,\"initialHead\":[false,\"$L7\"],\"globalErrorComponent\":\"$"])</script><script>self.__next_f.push([1,"8\",\"missingSlots\":\"$W9\"}]]\n4:E{\"digest\":\"NEXT_REDIRECT;replace;/dashboard;307;\"}\n"])</script><script>self.__next_f.push([1,"7:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Microservices Latency Benchmark Console\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"High-Complexity Distributed Microservices Latency Benchmark Studio under Linkerd Service Mesh\"}]]\n3:null\n"])</script></body></html>

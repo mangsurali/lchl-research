@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: linkerd-benchmark-proxies
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      linkerd.io/control-plane-ns: linkerd
+  namespaceSelector:
+    matchNames:
+      - benchmark-env
+  podMetricsEndpoints:
+  - port: linkerd-admin
+    interval: 10s
+    scrapeTimeout: 10s
+    path: /metrics

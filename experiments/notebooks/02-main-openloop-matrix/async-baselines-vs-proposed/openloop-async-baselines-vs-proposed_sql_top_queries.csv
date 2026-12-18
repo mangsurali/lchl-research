@@ -1,0 +1,19 @@
+config,short_q,calls_mean,total_exec_ms_mean,mean_exec_ms,max_exec_ms
+B0-static,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",39663.5,7912.273,0.20075,10.055
+B0-static,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",39663.5,2142.19375,0.05475,10.345
+B0-static,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",40048.666666666664,1727.4589999999998,0.043333333333333335,4.413
+B0-static,"SELECT 1 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalo...",38508.0,1689.998,0.044,6.243
+B0-static,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3684.0,149274.17575,40.25275,490.658
+B1-hpa-cpu,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",38407.25,7894.6,0.20575,22.385
+B1-hpa-cpu,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",38407.5,2141.886,0.05575,19.142
+B1-hpa-cpu,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",38407.25,1718.07925,0.045,9.049
+B1-hpa-cpu,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3722.25,152516.538,40.8765,557.667
+P0-orch-legacy,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",22201.75,4785.07425,0.216,37.448
+P0-orch-legacy,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",22202.25,4466.956249999999,0.207,118.025
+P0-orch-legacy,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",20285.666666666668,885.9073333333332,0.043666666666666666,20.452
+P0-orch-legacy,"SELECT 1 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalo...",27950.0,1237.112,0.044,9.49
+P0-orch-legacy,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",2862.0,830017.14575,287.114,13521.572
+P1-orch-tiered,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",31513.0,6915.64975,0.21925,31.144
+P1-orch-tiered,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",31513.0,2115.53,0.06775,102.647
+P1-orch-tiered,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catal...",31513.0,1438.3385,0.0455,16.354
+P1-orch-tiered,"SELECT id, sku, stock_quantity, unit_price FROM products WHERE id = ...",3369.0,1188440.0625,352.14099999999996,15027.945

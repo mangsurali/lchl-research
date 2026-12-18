@@ -1,0 +1,1 @@
+{"t":"2026-12-06T09:26:05.217338585Z","unix_ms":1796549165217,"pressure":{},"bottleneck":"passthrough","capacity_available":false,"actions":null,"shedding":false,"admission_cap":0,"edge_p95_ms":0,"arrival_rps":0,"success_rps":0,"reject_rps":0,"pool_size":25,"pool_target":0,"pgb_txn_rate":0,"pgb_xact_ms":0,"backend_replicas":0,"worker_replicas":0}

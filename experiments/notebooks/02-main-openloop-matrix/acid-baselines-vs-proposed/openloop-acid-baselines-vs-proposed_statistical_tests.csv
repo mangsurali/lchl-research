@@ -1,0 +1,16 @@
+Comparison,Metric,P1-orch-tiered_mean,Other_mean,Delta_%,MWU_p,Cliffs_Delta
+P1-orch-tiered vs B0-static,goodput_total,6154.2,2306.0,166.9,0.1508,0.6
+P1-orch-tiered vs B0-static,total_success,7934.2,3665.8,116.4,0.1508,0.6
+P1-orch-tiered vs B0-static,errors_5xx,2442.8,39902.0,-93.9,0.0079,-1.0
+P1-orch-tiered vs B0-static,p50_2xx_ms,413.55,583.75,-29.2,0.3095,-0.44
+P1-orch-tiered vs B0-static,p95_2xx_ms,2989.59,4650.2,-35.7,0.0079,-1.0
+P1-orch-tiered vs B1-hpa-cpu,goodput_total,6154.2,2245.4,174.1,0.0952,0.68
+P1-orch-tiered vs B1-hpa-cpu,total_success,7934.2,3930.6,101.9,0.1508,0.6
+P1-orch-tiered vs B1-hpa-cpu,errors_5xx,2442.8,40958.0,-94.0,0.0079,-1.0
+P1-orch-tiered vs B1-hpa-cpu,p50_2xx_ms,413.55,620.3,-33.3,0.3095,-0.44
+P1-orch-tiered vs B1-hpa-cpu,p95_2xx_ms,2989.59,4732.25,-36.8,0.0079,-1.0
+P1-orch-tiered vs P0-orch-legacy,goodput_total,6154.2,2402.8,156.1,0.1508,0.6
+P1-orch-tiered vs P0-orch-legacy,total_success,7934.2,4694.2,69.0,0.1508,0.6
+P1-orch-tiered vs P0-orch-legacy,errors_5xx,2442.8,2.6,93853.8,0.1732,0.56
+P1-orch-tiered vs P0-orch-legacy,p50_2xx_ms,413.55,961.92,-57.0,0.0079,-1.0
+P1-orch-tiered vs P0-orch-legacy,p95_2xx_ms,2989.59,4212.12,-29.0,0.0079,-1.0

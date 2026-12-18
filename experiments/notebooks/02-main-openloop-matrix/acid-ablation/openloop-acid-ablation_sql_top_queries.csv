@@ -1,0 +1,26 @@
+config,short_q,calls_mean,total_exec_ms_mean,mean_exec_ms,max_exec_ms
+A1-no-tier2,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",8588.2,2463.4678,0.28759999999999997,22.176
+A1-no-tier2,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",8589.6,1532.9576000000002,0.1752,28.974
+A1-no-tier2,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",8587.8,469.7532,0.055200000000000006,10.843
+A1-no-tier2,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",8642.6,664.7396000000001,0.07680000000000001,17.654
+A1-no-tier2,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",8592.0,2282192.6215999997,265.307,2973.705
+A2-no-tier3,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",7011.2,2315.5958,0.3646,19.1
+A2-no-tier3,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",7013.0,911.5995999999999,0.14679999999999999,23.122
+A2-no-tier3,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",7010.0,454.14939999999996,0.0758,15.43
+A2-no-tier3,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",7180.8,583.9654,0.0806,9.609
+A2-no-tier3,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",7018.2,2424185.5954,353.8878,7887.321
+A3-no-tier4,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",3832.0,1823.2408000000003,0.484,34.811
+A3-no-tier4,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",3833.6,1144.4587999999999,0.2798,44.87
+A3-no-tier4,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",3829.8,434.13620000000003,0.1166,23.221
+A3-no-tier4,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",4164.8,349.0218,0.0828,20.331
+A3-no-tier4,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",3842.6,2079396.5758000002,538.5402,11847.877
+A4-tier4-only,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",10156.75,2784.7735000000002,0.27375,15.718
+A4-tier4-only,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",10157.75,1109.403,0.10925,13.987
+A4-tier4-only,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",10156.25,498.865,0.049,7.64
+A4-tier4-only,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",10195.0,803.47675,0.0785,7.788
+A4-tier4-only,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",10160.0,2218910.631,218.50775,2037.968
+P1-orch-tiered,"INSERT INTO order_items (order_id, product_id, quantity, unit_price,...",8173.2,2519.3898,0.3118,16.906
+P1-orch-tiered,"INSERT INTO orders (order_uuid, user_id, total_amount, status, hash_...",8174.0,935.393,0.1204,13.522
+P1-orch-tiered,"INSERT INTO stock_audit_ledger (product_id, order_id, delta, previou...",8172.8,474.5658,0.0602,9.938
+P1-orch-tiered,"SELECT id, sku, name, stock_quantity, unit_price, version, created_a...",8271.6,692.9766,0.0822,16.276
+P1-orch-tiered,"UPDATE products SET stock_quantity = stock_quantity - $2, version = ...",8178.6,3166799.7751999996,378.86,5732.473

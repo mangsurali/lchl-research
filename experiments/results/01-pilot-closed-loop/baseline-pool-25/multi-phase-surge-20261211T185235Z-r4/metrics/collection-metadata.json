@@ -1,0 +1,209 @@
+{
+  "experiment_id": "multi-phase-surge-20261211T185235Z-r4",
+  "namespace": "benchmark-env",
+  "prometheus_url": "http://prometheus.10.160.4.43.sslip.io",
+  "start_epoch": 1797015155.0,
+  "end_epoch": 1797015279.0,
+  "step": 1.0,
+  "discovered_services": [
+    "app-backend",
+    "app-frontend",
+    "app-worker",
+    "infrastructure",
+    "keycloak",
+    "pgbouncer",
+    "postgres",
+    "redis"
+  ],
+  "discovered_pods": {
+    "app-backend": [
+      "app-backend-58d56d955-5kgcf",
+      "app-backend-58d56d955-sb9nc"
+    ],
+    "app-frontend": [
+      "app-frontend-bccc5569b-dqkbw",
+      "app-frontend-bccc5569b-s7vns"
+    ],
+    "app-worker": [
+      "app-worker-c47d8bc9b-kp4sv",
+      "app-worker-c47d8bc9b-l4mpt"
+    ],
+    "keycloak": [
+      "keycloak-6c868577d8-b869m"
+    ],
+    "pgbouncer": [
+      "pgbouncer-84d5c454fb-g78vp"
+    ],
+    "postgres": [
+      "postgres-0"
+    ],
+    "redis": [
+      "redis-56474d85c-fc8zz"
+    ],
+    "infrastructure": [
+      "infrastructure"
+    ]
+  },
+  "metrics_status": {
+    "CPU_USAGE": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "CPU_THROTTLED_SECONDS": {
+      "status": "ok",
+      "rows": 0
+    },
+    "CPU_THROTTLED_RATIO": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "MEMORY_WORKING_SET_BYTES": {
+      "status": "ok",
+      "rows": 1625
+    },
+    "NETWORK_RX_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 1105
+    },
+    "NETWORK_TX_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 1105
+    },
+    "FS_READ_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "FS_WRITE_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "FS_READ_OPS_PER_SEC": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "FS_WRITE_OPS_PER_SEC": {
+      "status": "ok",
+      "rows": 1396
+    },
+    "CONTAINER_IO_PRESSURE_WAITING_SEC": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "CONTAINER_RESTARTS": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_REQUEST_RATE": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_SUCCESS_RATE": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_LATENCY_P95": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_LATENCY_P50": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_LATENCY_P99": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "LINKERD_TCP_CONNECTIONS": {
+      "status": "ok",
+      "rows": 1250
+    },
+    "PGBOUNCER_CLIENTS_WAITING": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PGBOUNCER_CLIENTS_ACTIVE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PGBOUNCER_SERVER_ACTIVE_POOLS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PGBOUNCER_AVG_WAIT_TIME_MS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_ACTIVE_CONNECTIONS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_LOCK_WAITING_SESSIONS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_IO_WAITING_SESSIONS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_DISK_BLOCKS_READ_RATE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_BUFFER_HITS_RATE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_BUFFER_CACHE_HIT_RATIO": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_DISK_READ_TIME_MS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_DISK_WRITE_TIME_MS": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_TRANSACTIONS_COMMIT_RATE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_TRANSACTIONS_ROLLBACK_RATE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "PG_DEADLOCKS_RATE": {
+      "status": "ok",
+      "rows": 125
+    },
+    "NODE_DISK_IO_UTILIZATION": {
+      "status": "ok",
+      "rows": 125
+    },
+    "NODE_DISK_READ_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 125
+    },
+    "NODE_DISK_WRITE_BYTES_PER_SEC": {
+      "status": "ok",
+      "rows": 125
+    },
+    "REDIS_CACHE_HIT_RATIO": {
+      "status": "ok",
+      "rows": 125
+    },
+    "REDIS_OPERATIONS_PER_SEC": {
+      "status": "ok",
+      "rows": 125
+    },
+    "REDIS_STREAM_BACKLOG_LENGTH": {
+      "status": "ok",
+      "rows": 125
+    },
+    "REDIS_STREAM_PENDING_UNACKED": {
+      "status": "ok",
+      "rows": 125
+    }
+  }
+}

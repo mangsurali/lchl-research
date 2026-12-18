@@ -1,0 +1,16 @@
+scenario,phase_name,phase_short,p50_mean,p95_mean,p99_mean,be_replicas_max
+async-order,Warmup Baseline,Warmup,63.0,75.39,76.79,2.0
+async-order,Instant Step Spike,StepSpike,92.53,130.18,137.18,2.0
+async-order,Step-Down Oscillation,Oscillation,199.84,281.69,295.83,2.0
+async-order,Secondary Super-Spike,SuperSpike,363.4,667.13,742.69,7.1
+async-order,Cooldown Recovery,Cooldown,51.37,63.58,66.57,7.4
+acid-order,Warmup Baseline,Warmup,249.88,379.1,390.94,2.0
+acid-order,Instant Step Spike,StepSpike,829.49,1357.26,1408.04,6.3
+acid-order,Step-Down Oscillation,Oscillation,327.92,1439.34,1556.67,8.0
+acid-order,Secondary Super-Spike,SuperSpike,197.16,1715.71,2263.92,8.0
+acid-order,Cooldown Recovery,Cooldown,155.99,266.45,277.06,8.0
+sync-order,Warmup Baseline,Warmup,53.04,65.93,68.26,2.0
+sync-order,Instant Step Spike,StepSpike,71.77,111.27,118.4,2.0
+sync-order,Step-Down Oscillation,Oscillation,159.77,225.06,236.66,2.0
+sync-order,Secondary Super-Spike,SuperSpike,218.2,321.81,361.65,2.0
+sync-order,Cooldown Recovery,Cooldown,30.99,39.47,43.19,2.0

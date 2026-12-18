@@ -1,0 +1,39 @@
+# Node.js dependencies & Next.js build caches
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+build/
+dist/
+
+# Local environment secrets
+*.env.local
+**/.env.local
+
+# Python caches & virtualenvs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Compiled Go binaries & test outputs
+app-architecture/backend/api
+app-architecture/worker/worker
+app-architecture/orchestrator/orchestrator
+app-architecture/autoscaler/autoscaler
+*.test
+*.out
+
+# Newly generated experiment outputs (keeps archived 170-run reference dataset intact)
+experiments/results/custom-runs/
+experiments/results/openloop-matrix-runs/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

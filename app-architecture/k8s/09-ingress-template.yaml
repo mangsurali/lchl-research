@@ -1,0 +1,98 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: benchmark-gateway
+  namespace: benchmark-env
+  annotations:
+    ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    # 1. Unified Gateway Host
+    - host: bench.HOST_IP.sslip.io
+      http:
+        paths:
+          # Backend Core API via Holistic Orchestrator Gateway
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: holistic-orchestrator
+                port:
+                  number: 8080
+          - path: /healthz
+            pathType: Exact
+            backend:
+              service:
+                name: app-backend
+                port:
+                  number: 8080
+          - path: /metrics
+            pathType: Exact
+            backend:
+              service:
+                name: app-backend
+                port:
+                  number: 8080
+
+          # Keycloak Authentication
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080
+          - path: /realms
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080
+
+          # Frontend Interactive Studio
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-frontend
+                port:
+                  number: 3000
+
+    # 2. Dedicated Subdomain: Backend API
+    - host: bench-backend.HOST_IP.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-backend
+                port:
+                  number: 8080
+
+    # 3. Dedicated Subdomain: Frontend Studio
+    - host: bench-frontend.HOST_IP.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-frontend
+                port:
+                  number: 3000
+
+    # 4. Dedicated Subdomain: Keycloak Identity
+    - host: bench-keycloak.HOST_IP.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080
